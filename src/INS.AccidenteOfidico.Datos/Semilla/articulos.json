@@ -1,0 +1,232 @@
+[
+  {
+    "slug": "campo",
+    "titulo": "Prevención en zonas rurales y campo",
+    "resumen": "Guía completa para trabajadores agrícolas y personas que viven en áreas rurales",
+    "categoria": "Prevención",
+    "minutosLectura": 8,
+    "destacado": true,
+    "introduccion": "Las zonas rurales de Colombia presentan mayor riesgo de encuentros con serpientes por la cercanía a sus hábitats naturales. Esta guía está pensada para agricultores, trabajadores del campo y residentes de áreas rurales.",
+    "secciones": [
+      {
+        "titulo": "Antes de salir al campo",
+        "puntos": [
+          "Use botas de caña alta de cuero o caucho grueso",
+          "Vista pantalón largo de tela gruesa, preferiblemente dentro de las botas",
+          "Lleve un palo o vara para revisar el camino",
+          "Porte una linterna si saldrá de madrugada o al atardecer",
+          "Informe a alguien su ruta y hora aproximada de regreso",
+          "Lleve un teléfono celular cargado"
+        ]
+      },
+      {
+        "titulo": "Durante el trabajo en el campo",
+        "puntos": [
+          "Nunca introduzca las manos en huecos, troncos caídos o entre piedras sin revisar primero",
+          "Use herramientas de mango largo para mover objetos en el suelo",
+          "Revise con el palo antes de pisar en zonas con hojarasca o vegetación densa",
+          "Haga ruido al caminar para alertar a las serpientes de su presencia",
+          "Preste especial atención cerca de cuerpos de agua y zonas húmedas",
+          "En épocas de cosecha, extreme las precauciones al manipular cultivos"
+        ]
+      },
+      {
+        "titulo": "Zonas de mayor riesgo",
+        "puntos": [
+          "Cultivos de caña, plátano, palma y cacao (refugio ideal para serpientes)",
+          "Bordes de ríos, quebradas y zonas inundables",
+          "Áreas con acumulación de escombros o materiales",
+          "Gallineros y corrales (atraen roedores que son presa de serpientes)",
+          "Bodegas y lugares de almacenamiento poco frecuentados"
+        ]
+      },
+      {
+        "titulo": "Al regresar a casa",
+        "puntos": [
+          "Revise sus botas y ropa antes de quitárselas",
+          "Sacuda bien las prendas que dejó en el campo",
+          "Inspeccione herramientas y equipos antes de guardarlos",
+          "Mantenga limpia y despejada el área alrededor de su vivienda"
+        ]
+      }
+    ],
+    "pendienteValidacion": true
+  },
+  {
+    "slug": "hogar",
+    "titulo": "Protege tu hogar de las serpientes",
+    "resumen": "Medidas prácticas para mantener tu casa y patio libres de serpientes",
+    "categoria": "Prevención",
+    "minutosLectura": 6,
+    "destacado": false,
+    "introduccion": "Tu hogar puede ser un lugar seguro frente a las serpientes si aplicas las medidas correctas. Aprende a identificar y eliminar lo que atrae a estos animales.",
+    "secciones": [
+      {
+        "titulo": "Mantenimiento del exterior",
+        "puntos": [
+          "Mantenga el pasto corto (máximo 10 cm)",
+          "Elimine pilas de leña, escombros y materiales acumulados",
+          "Selle grietas y huecos en paredes, cimientos y pisos",
+          "Instale mallas metálicas en desagües y ventilaciones",
+          "Mantenga limpios los alrededores de la casa (mínimo 2 metros)",
+          "Pode arbustos y ramas que toquen paredes o techos"
+        ]
+      },
+      {
+        "titulo": "Control de presas",
+        "puntos": [
+          "Elimine fuentes de alimento para roedores (granos expuestos, basura)",
+          "Use recipientes herméticos para almacenar alimentos",
+          "Controle las poblaciones de ranas e insectos cerca de la vivienda",
+          "Mantenga los gallineros alejados y bien cerrados",
+          "Recoja regularmente las frutas caídas de los árboles"
+        ]
+      },
+      {
+        "titulo": "Precauciones nocturnas",
+        "puntos": [
+          "Use linterna al salir de noche, especialmente en zonas rurales",
+          "Revise con luz debajo de camas, muebles y en rincones oscuros",
+          "Mantenga las puertas cerradas durante la noche",
+          "Instale cortinas o mallas en las puertas si debe dejarlas abiertas",
+          "Eleve las camas del suelo al menos 30 cm"
+        ]
+      }
+    ],
+    "pendienteValidacion": true
+  },
+  {
+    "slug": "excursion",
+    "titulo": "Guía para excursionistas y campistas",
+    "resumen": "Todo lo que debes saber antes de adentrarte en la naturaleza",
+    "categoria": "Prevención",
+    "minutosLectura": 7,
+    "destacado": false,
+    "introduccion": "Explorar la naturaleza colombiana es una experiencia increíble, pero requiere preparación. Sigue estas recomendaciones para disfrutarla de forma segura.",
+    "secciones": [
+      {
+        "titulo": "Planificación del viaje",
+        "puntos": [
+          "Averigüe qué especies de serpientes habitan en la zona",
+          "Empaque un botiquín con información de emergencias locales",
+          "Lleve botas altas y polainas protectoras",
+          "Incluya una linterna con baterías extra",
+          "Informe su itinerario a familiares o autoridades",
+          "Guarde los números de emergencia y de hospitales cercanos"
+        ]
+      },
+      {
+        "titulo": "Durante la caminata",
+        "puntos": [
+          "Camine por senderos establecidos siempre que sea posible",
+          "Observe bien dónde pisa, especialmente al cruzar troncos",
+          "No se siente directamente en el suelo sin revisar",
+          "Mantenga distancia de arbustos densos y rocas",
+          "Haga ruido para alertar a la fauna de su presencia",
+          "Nunca moleste ni intente capturar serpientes"
+        ]
+      },
+      {
+        "titulo": "Al acampar",
+        "puntos": [
+          "Elija terreno despejado, alejado de cuerpos de agua y rocas",
+          "Revise el área completamente antes de instalar la carpa",
+          "Mantenga la carpa cerrada en todo momento",
+          "No deje comida expuesta que atraiga roedores",
+          "Sacuda botas, ropa y sacos de dormir antes de usarlos",
+          "Use linterna para cualquier desplazamiento nocturno"
+        ]
+      }
+    ],
+    "pendienteValidacion": true
+  },
+  {
+    "slug": "ninos",
+    "titulo": "Enseñando a los niños sobre serpientes",
+    "resumen": "Cómo educar a los más pequeños de forma segura y sin generar miedo excesivo",
+    "categoria": "Educación",
+    "minutosLectura": 5,
+    "destacado": false,
+    "introduccion": "Enseñar a los niños sobre las serpientes de forma positiva les ayuda a mantenerse seguros sin desarrollar miedos innecesarios. El conocimiento es la mejor protección.",
+    "secciones": [
+      {
+        "titulo": "Reglas básicas para enseñar",
+        "puntos": [
+          "Nunca tocar ninguna serpiente, sin importar su tamaño o color",
+          "Alejarse lentamente si ven una serpiente",
+          "Avisar de inmediato a un adulto",
+          "No meter manos ni pies en huecos o lugares oscuros",
+          "Usar siempre calzado cerrado en áreas naturales",
+          "Mirar bien el suelo mientras caminan"
+        ]
+      },
+      {
+        "titulo": "Cómo comunicar sin generar miedo excesivo",
+        "puntos": [
+          "Explique que las serpientes son animales importantes para el ecosistema",
+          "Use libros y videos educativos apropiados para su edad",
+          "Enfatice que las serpientes no atacan, solo se defienden",
+          "Practique escenarios de qué hacer si encuentran una",
+          "Visite zoológicos o serpentarios para observarlas de forma segura",
+          "Responda sus preguntas con honestidad y calma"
+        ]
+      },
+      {
+        "titulo": "Señales de alerta para padres y cuidadores",
+        "puntos": [
+          "Niños que juegan en zonas con vegetación densa sin supervisión",
+          "Tendencia a explorar huecos, piedras o troncos caídos",
+          "Falta de calzado adecuado en zonas rurales",
+          "Desconocimiento de qué hacer ante un encuentro",
+          "Miedo paralizante que impide reaccionar correctamente"
+        ]
+      }
+    ],
+    "pendienteValidacion": true
+  },
+  {
+    "slug": "trabajo",
+    "titulo": "Seguridad laboral en zonas de riesgo",
+    "resumen": "Protocolos y equipamiento para trabajadores en áreas con serpientes",
+    "categoria": "Laboral",
+    "minutosLectura": 10,
+    "destacado": false,
+    "introduccion": "Las personas que trabajan en agricultura, construcción y actividades al aire libre tienen mayor exposición al riesgo de mordedura. Los empleadores deben garantizar condiciones seguras.",
+    "secciones": [
+      {
+        "titulo": "Obligaciones del empleador",
+        "puntos": [
+          "Entregar equipos de protección personal adecuados (botas, polainas)",
+          "Capacitar a los trabajadores en prevención y primeros auxilios",
+          "Mantener un botiquín de emergencia y un protocolo de evacuación",
+          "Identificar los hospitales cercanos con antiveneno disponible",
+          "Establecer un sistema de comunicación de emergencias",
+          "Documentar y reportar todos los incidentes"
+        ]
+      },
+      {
+        "titulo": "Equipamiento recomendado",
+        "puntos": [
+          "Botas de caucho o cuero de caña alta (mínimo 40 cm)",
+          "Polainas protectoras para trabajar en vegetación densa",
+          "Guantes de cuero grueso para manipular materiales",
+          "Herramientas de mango largo para mover objetos",
+          "Linternas para trabajar con poca visibilidad",
+          "Radios o celulares para comunicación de emergencia"
+        ]
+      },
+      {
+        "titulo": "Protocolo ante una mordedura",
+        "puntos": [
+          "Activar de inmediato el protocolo de emergencia",
+          "No perder tiempo intentando capturar o matar la serpiente",
+          "Inmovilizar al trabajador y mantenerlo en calma",
+          "Trasladarlo al hospital más cercano con antiveneno",
+          "Avisar a los familiares y a la ARL correspondiente",
+          "Documentar el incidente para prevenir casos futuros"
+        ]
+      }
+    ],
+    "pendienteValidacion": true
+  }
+]

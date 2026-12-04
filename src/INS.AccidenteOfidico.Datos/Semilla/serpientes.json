@@ -1,0 +1,291 @@
+[
+  {
+    "slug": "bothrops-asper",
+    "grupo": "Serpiente",
+    "nombresComunes": [
+      "Talla equis",
+      "Mapaná",
+      "Peloegato"
+    ],
+    "nombreCientifico": "Bothrops asper",
+    "nivelRiesgo": "G1",
+    "etiquetaNivel": "Alta peligrosidad",
+    "descripcionRiesgo": "Especie que muerde frecuentemente y está asociada con envenenamientos graves y potencialmente mortales",
+    "tipoVeneno": "Hemotóxico",
+    "descripcionVeneno": "Afecta la sangre y sistema circulatorio, causando hemorragias y alteraciones en la coagulación",
+    "tamanoPromedio": "1,5 a 2,5 metros",
+    "actividad": "Crepuscular",
+    "descripcionActividad": "Activa al amanecer y atardecer",
+    "sintomas": [
+      "Dolor intenso local",
+      "Edema progresivo",
+      "Sangrado en el sitio de mordedura",
+      "Equimosis",
+      "Necrosis tisular",
+      "Coagulopatía",
+      "Sangrado de encías"
+    ],
+    "identificacion": "Serpiente grande de 1,5 a 2,5 metros. Cabeza triangular, pupilas verticales. Color café con manchas oscuras en forma de X. Escamas aquilladas.",
+    "departamentos": [
+      "05",
+      "27",
+      "76",
+      "23",
+      "70",
+      "13",
+      "47",
+      "20",
+      "54",
+      "68"
+    ],
+    "habitat": "Bosques húmedos, zonas agrícolas, bordes de ríos y quebradas",
+    "comportamiento": "Serpiente principalmente terrestre, aunque los juveniles pueden trepar. Es defensiva cuando se siente amenazada y puede hacer advertencias moviendo la cola contra la hojarasca. Prefiere huir antes que atacar, pero si es molestada puede morder varias veces.",
+    "alimentacion": "Roedores, aves, lagartijas, ranas y otros pequeños vertebrados",
+    "antivenenoRecomendado": "Antiveneno polivalente INS",
+    "pasosSiLaEncuentra": [
+      "Aléjese lentamente sin hacer movimientos bruscos",
+      "No intente matarla o capturarla: esto aumenta el riesgo de mordedura",
+      "Mantenga al menos 2 metros de distancia",
+      "Si está en su propiedad, contacte a las autoridades ambientales para su reubicación",
+      "Recuerde: las serpientes no atacan, solo se defienden cuando se sienten amenazadas"
+    ],
+    "imagen": null,
+    "pendienteValidacion": true
+  },
+  {
+    "slug": "bothrops-atrox",
+    "grupo": "Serpiente",
+    "nombresComunes": [
+      "Taya X",
+      "Mapaná rabiseca"
+    ],
+    "nombreCientifico": "Bothrops atrox",
+    "nivelRiesgo": "G1",
+    "etiquetaNivel": "Alta peligrosidad",
+    "descripcionRiesgo": "Especie que muerde frecuentemente y está asociada con envenenamientos graves y potencialmente mortales",
+    "tipoVeneno": "Hemotóxico",
+    "descripcionVeneno": "Afecta la sangre y sistema circulatorio, causando hemorragias y alteraciones en la coagulación",
+    "tamanoPromedio": "1 a 2 metros",
+    "actividad": "Crepuscular",
+    "descripcionActividad": "Activa al amanecer y atardecer",
+    "sintomas": [
+      "Dolor intenso",
+      "Edema progresivo",
+      "Sangrado local y sistémico",
+      "Necrosis",
+      "Coagulopatía"
+    ],
+    "identificacion": "Serpiente mediana a grande, de 1 a 2 metros. Color café grisáceo con manchas triangulares. Muy similar a B. asper, pero de distribución amazónica.",
+    "departamentos": [
+      "91",
+      "18",
+      "86",
+      "50",
+      "95",
+      "97",
+      "94",
+      "99"
+    ],
+    "habitat": "Selvas amazónicas, ríos y quebradas, zonas inundables",
+    "comportamiento": "Similar a Bothrops asper pero adaptada a ambientes amazónicos. Puede encontrarse cerca de cuerpos de agua y zonas inundables. Se considera agresiva cuando se siente amenazada.",
+    "alimentacion": "Roedores, aves, ranas y peces",
+    "antivenenoRecomendado": "Antiveneno polivalente INS",
+    "pasosSiLaEncuentra": [
+      "En zonas amazónicas, use siempre botas altas y pantalón largo",
+      "Tenga especial cuidado cerca de ríos y quebradas",
+      "Use linterna en la noche: es más activa en horarios crepusculares",
+      "No nade en aguas desconocidas sin verificar primero",
+      "Informe a las comunidades locales sobre los avistamientos"
+    ],
+    "imagen": null,
+    "pendienteValidacion": true
+  },
+  {
+    "slug": "micrurus-mipartitus",
+    "grupo": "Serpiente",
+    "nombresComunes": [
+      "Coral verdadera"
+    ],
+    "nombreCientifico": "Micrurus mipartitus",
+    "nivelRiesgo": "G1",
+    "etiquetaNivel": "Alta peligrosidad",
+    "descripcionRiesgo": "Especie que muerde frecuentemente y está asociada con envenenamientos graves y potencialmente mortales",
+    "tipoVeneno": "Neurotóxico",
+    "descripcionVeneno": "Afecta el sistema nervioso, puede causar parálisis muscular y dificultad respiratoria",
+    "tamanoPromedio": "60 a 80 cm",
+    "actividad": "Nocturna",
+    "descripcionActividad": "Activa principalmente durante la noche",
+    "sintomas": [
+      "Dolor local leve",
+      "Ptosis palpebral",
+      "Dificultad para hablar",
+      "Parálisis muscular progresiva",
+      "Insuficiencia respiratoria"
+    ],
+    "identificacion": "Serpiente delgada de 60 a 80 cm. Anillos rojos, negros y blancos o amarillos alternados. Cabeza pequeña y redondeada, sin fosetas.",
+    "departamentos": [
+      "05",
+      "25",
+      "15",
+      "68",
+      "17",
+      "66",
+      "63",
+      "76"
+    ],
+    "habitat": "Bosques húmedos, hojarasca, suelos con materia orgánica",
+    "comportamiento": "Serpiente tímida y poco agresiva. Pasa la mayor parte del tiempo enterrada o bajo la hojarasca. Tiene boca pequeña y colmillos cortos, por lo que necesita morder y masticar para inyectar el veneno.",
+    "alimentacion": "Otras serpientes pequeñas, lagartijas y anfibios",
+    "antivenenoRecomendado": "Antiveneno anticoral INS",
+    "pasosSiLaEncuentra": [
+      "No la toque por curiosidad: su pequeño tamaño puede ser engañoso",
+      "No intente determinar si es coral verdadera o falsa: trate como peligrosas todas las serpientes de colores vivos",
+      "Aléjese inmediatamente si la ve",
+      "Use botas altas cuando camine en hojarasca",
+      "Revise bien antes de levantar troncos o piedras"
+    ],
+    "imagen": null,
+    "pendienteValidacion": true
+  },
+  {
+    "slug": "lachesis-muta",
+    "grupo": "Serpiente",
+    "nombresComunes": [
+      "Verrugosa",
+      "Surucucú"
+    ],
+    "nombreCientifico": "Lachesis muta",
+    "nivelRiesgo": "G3",
+    "etiquetaNivel": "Poco frecuente pero peligrosa",
+    "descripcionRiesgo": "Especie que muerde rara vez pero puede causar envenenamientos graves y potencialmente mortales",
+    "tipoVeneno": "Hemotóxico",
+    "descripcionVeneno": "Afecta la sangre y sistema circulatorio, causando hemorragias y alteraciones en la coagulación",
+    "tamanoPromedio": "2 a 3,5 metros",
+    "actividad": "Nocturna",
+    "descripcionActividad": "Activa principalmente durante la noche",
+    "sintomas": [
+      "Dolor intenso",
+      "Edema masivo",
+      "Hipotensión",
+      "Bradicardia",
+      "Diarrea",
+      "Coagulopatía severa",
+      "Choque"
+    ],
+    "identificacion": "Serpiente muy grande, de hasta 3,5 metros. Color amarillo naranja con manchas romboidales oscuras. Escamas muy aquilladas que le dan aspecto verrugoso.",
+    "departamentos": [
+      "91",
+      "18",
+      "86",
+      "95",
+      "97",
+      "27"
+    ],
+    "habitat": "Selvas húmedas primarias, bosques densos",
+    "comportamiento": "Serpiente tímida y poco agresiva a pesar de su gran tamaño. Rara vez se encuentra, porque habita en selvas primarias poco perturbadas. Es principalmente nocturna.",
+    "alimentacion": "Roedores grandes, zarigüeyas y otros mamíferos medianos",
+    "antivenenoRecomendado": "Antiveneno polivalente INS",
+    "pasosSiLaEncuentra": [
+      "Es muy raro verla: si la encuentra, está en un hábitat muy silvestre",
+      "Mantenga distancia: puede alcanzar hasta un tercio de su longitud al atacar",
+      "No entre en pánico: es poco probable que ataque si no la molesta",
+      "Aléjese con calma y avise a guías o autoridades locales",
+      "Nunca la acorrale: déjele siempre una vía de escape"
+    ],
+    "imagen": null,
+    "pendienteValidacion": true
+  },
+  {
+    "slug": "crotalus-durissus",
+    "grupo": "Serpiente",
+    "nombresComunes": [
+      "Cascabel"
+    ],
+    "nombreCientifico": "Crotalus durissus",
+    "nivelRiesgo": "G1",
+    "etiquetaNivel": "Alta peligrosidad",
+    "descripcionRiesgo": "Especie que muerde frecuentemente y está asociada con envenenamientos graves y potencialmente mortales",
+    "tipoVeneno": "Neurotóxico",
+    "descripcionVeneno": "Afecta el sistema nervioso, puede causar parálisis muscular y dificultad respiratoria",
+    "tamanoPromedio": "1 a 1,5 metros",
+    "actividad": "Crepuscular",
+    "descripcionActividad": "Activa al amanecer y atardecer",
+    "sintomas": [
+      "Ptosis palpebral",
+      "Visión borrosa",
+      "Dificultad para tragar",
+      "Parálisis muscular",
+      "Insuficiencia respiratoria",
+      "Dolor muscular generalizado"
+    ],
+    "identificacion": "Serpiente robusta de 1 a 1,5 metros. Cascabel en la cola, cabeza triangular con fosetas loreales. Coloración variable, generalmente en tonos pardos.",
+    "departamentos": [
+      "44",
+      "20",
+      "47",
+      "08",
+      "13",
+      "23",
+      "70",
+      "41",
+      "73"
+    ],
+    "habitat": "Zonas secas, sabanas, matorrales áridos",
+    "comportamiento": "Serpiente relativamente tranquila que prefiere huir. Usa su cascabel como advertencia antes de atacar. Es importante prestar atención al sonido característico del cascabel.",
+    "alimentacion": "Principalmente roedores y pequeños mamíferos",
+    "antivenenoRecomendado": "Antiveneno anticrotálico INS",
+    "pasosSiLaEncuentra": [
+      "Si escucha el sonido del cascabel, deténgase de inmediato y ubique la serpiente",
+      "Retroceda lentamente en dirección opuesta",
+      "Nunca ignore el sonido de advertencia del cascabel",
+      "No intente manipularla: su veneno neurotóxico es muy peligroso",
+      "Mantenga una distancia segura de al menos 3 metros"
+    ],
+    "imagen": null,
+    "pendienteValidacion": true
+  },
+  {
+    "slug": "porthidium-nasutum",
+    "grupo": "Serpiente",
+    "nombresComunes": [
+      "Patoco",
+      "Patoquilla"
+    ],
+    "nombreCientifico": "Porthidium nasutum",
+    "nivelRiesgo": "G2",
+    "etiquetaNivel": "Peligrosidad media",
+    "descripcionRiesgo": "Especie que muerde frecuentemente pero rara vez causa envenenamientos graves",
+    "tipoVeneno": "Hemotóxico",
+    "descripcionVeneno": "Afecta la sangre y sistema circulatorio, causando hemorragias y alteraciones en la coagulación",
+    "tamanoPromedio": "40 a 60 cm",
+    "actividad": "Nocturna",
+    "descripcionActividad": "Activa principalmente durante la noche",
+    "sintomas": [
+      "Dolor local moderado",
+      "Edema localizado",
+      "Equimosis",
+      "Sangrado leve"
+    ],
+    "identificacion": "Serpiente pequeña, de 40 a 60 cm. Nariz respingada característica. Color café con manchas oscuras rectangulares.",
+    "departamentos": [
+      "27",
+      "76",
+      "52",
+      "19",
+      "05"
+    ],
+    "habitat": "Bosques húmedos, hojarasca, zonas agrícolas",
+    "comportamiento": "Serpiente pequeña y terrestre. Se camufla muy bien con la hojarasca. Aunque su veneno es menos potente, las mordeduras son frecuentes porque es difícil de ver.",
+    "alimentacion": "Ranas, lagartijas y pequeños roedores",
+    "antivenenoRecomendado": "Antiveneno polivalente INS",
+    "pasosSiLaEncuentra": [
+      "Su pequeño tamaño la hace difícil de ver: camine con precaución",
+      "Revise bien antes de sentarse en el suelo del bosque",
+      "Use calzado cerrado incluso en caminatas cortas",
+      "Su mordedura, aunque menos grave, requiere atención médica",
+      "No subestime a las serpientes pequeñas"
+    ],
+    "imagen": null,
+    "pendienteValidacion": true
+  }
+]

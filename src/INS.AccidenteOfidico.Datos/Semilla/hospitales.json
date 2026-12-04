@@ -1,0 +1,128 @@
+[
+  {
+    "nombre": "Hospital Amazónico de Leticia",
+    "codigoMunicipio": "91001",
+    "direccion": "Calle 11 # 10-43",
+    "horario": "24 horas",
+    "nivelAtencion": 2,
+    "antivenenos": [
+      "Polivalente"
+    ],
+    "telefono": null,
+    "codigoREPS": null,
+    "latitud": null,
+    "longitud": null,
+    "pendienteValidacion": true
+  },
+  {
+    "nombre": "Hospital San Jerónimo de Montería",
+    "codigoMunicipio": "23001",
+    "direccion": "Calle 31 # 14-78",
+    "horario": "24 horas",
+    "nivelAtencion": 2,
+    "antivenenos": [
+      "Polivalente"
+    ],
+    "telefono": null,
+    "codigoREPS": null,
+    "latitud": null,
+    "longitud": null,
+    "pendienteValidacion": true
+  },
+  {
+    "nombre": "Hospital Rosario Pumarejo de López",
+    "codigoMunicipio": "20001",
+    "direccion": "Calle 17 # 12-85",
+    "horario": "24 horas",
+    "nivelAtencion": 3,
+    "antivenenos": [
+      "Polivalente",
+      "Anticrotalico"
+    ],
+    "telefono": null,
+    "codigoREPS": null,
+    "latitud": null,
+    "longitud": null,
+    "pendienteValidacion": true
+  },
+  {
+    "nombre": "Hospital Universitario de Santander",
+    "codigoMunicipio": "68001",
+    "direccion": "Carrera 33 # 28-126",
+    "horario": "24 horas",
+    "nivelAtencion": 4,
+    "antivenenos": [
+      "Polivalente",
+      "Anticoral"
+    ],
+    "telefono": null,
+    "codigoREPS": null,
+    "latitud": null,
+    "longitud": null,
+    "pendienteValidacion": true
+  },
+  {
+    "nombre": "Hospital Regional de Villavicencio",
+    "codigoMunicipio": "50001",
+    "direccion": "Carrera 37A # 28-53",
+    "horario": "24 horas",
+    "nivelAtencion": 3,
+    "antivenenos": [
+      "Polivalente",
+      "Anticrotalico"
+    ],
+    "telefono": null,
+    "codigoREPS": null,
+    "latitud": null,
+    "longitud": null,
+    "pendienteValidacion": true
+  },
+  {
+    "nombre": "Hospital San José de Montería",
+    "codigoMunicipio": "23001",
+    "direccion": "Carrera 14 # 22-200",
+    "horario": "24 horas",
+    "nivelAtencion": 3,
+    "antivenenos": [
+      "Polivalente"
+    ],
+    "telefono": null,
+    "codigoREPS": null,
+    "latitud": null,
+    "longitud": null,
+    "pendienteValidacion": true
+  },
+  {
+    "nombre": "Hospital Universitario del Valle",
+    "codigoMunicipio": "76001",
+    "direccion": "Calle 5 # 36-08",
+    "horario": "24 horas",
+    "nivelAtencion": 4,
+    "antivenenos": [
+      "Polivalente",
+      "Anticoral"
+    ],
+    "telefono": null,
+    "codigoREPS": null,
+    "latitud": null,
+    "longitud": null,
+    "pendienteValidacion": true
+  },
+  {
+    "nombre": "Hospital Universitario San Vicente Fundación",
+    "codigoMunicipio": "05001",
+    "direccion": "Calle 64 # 51D-154",
+    "horario": "24 horas",
+    "nivelAtencion": 4,
+    "antivenenos": [
+      "Polivalente",
+      "Anticoral",
+      "Anticrotalico"
+    ],
+    "telefono": null,
+    "codigoREPS": null,
+    "latitud": null,
+    "longitud": null,
+    "pendienteValidacion": true
+  }
+]

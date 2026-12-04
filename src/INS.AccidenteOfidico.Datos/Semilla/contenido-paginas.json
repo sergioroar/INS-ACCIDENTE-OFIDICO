@@ -1,0 +1,166 @@
+{
+  "primeros-auxilios": {
+    "mensaje": "Las primeras 2 horas son fundamentales para el tratamiento. Busque atención médica inmediata.",
+    "pasos": [
+      [
+        "Actúe rápido",
+        "El tiempo es crítico. Los primeros 30 minutos son fundamentales para el pronóstico del paciente."
+      ],
+      [
+        "Evalúe la situación",
+        "Identifique los síntomas: dolor, hinchazón, sangrado, náuseas. Anote la hora exacta de la mordedura."
+      ],
+      [
+        "Llame a emergencias",
+        "Contacte la línea 123 o el centro de salud más cercano. Informe que es una mordedura de serpiente."
+      ],
+      [
+        "Traslado seguro",
+        "Traslade al paciente en posición horizontal, con la extremidad afectada inmovilizada y a nivel del corazón."
+      ]
+    ],
+    "hacer": [
+      "Mantener la calma y tranquilizar al paciente",
+      "Inmovilizar la extremidad afectada a nivel del corazón",
+      "Retirar anillos, pulseras o ropa ajustada",
+      "Lavar la herida con agua y jabón suavemente",
+      "Marcar el borde del edema con la hora",
+      "Trasladar inmediatamente al centro de salud más cercano",
+      "Si es posible, tomar foto de la serpiente (sin arriesgarse)",
+      "Registrar la hora de la mordedura"
+    ],
+    "noHacer": [
+      "NO hacer torniquetes ni ligaduras",
+      "NO succionar el veneno con la boca",
+      "NO realizar cortes o incisiones",
+      "NO aplicar hielo, fuego o descargas eléctricas",
+      "NO dar bebidas alcohólicas",
+      "NO aplicar remedios caseros (tierra, café, etc.)",
+      "NO esperar a que aparezcan síntomas",
+      "NO intentar capturar o matar la serpiente"
+    ],
+    "sintomasLocales": [
+      "Dolor intenso en el sitio de la mordedura",
+      "Hinchazón progresiva (edema)",
+      "Enrojecimiento y calor local",
+      "Sangrado por las marcas de los colmillos",
+      "Ampollas o necrosis en casos severos"
+    ],
+    "sintomasSistemicos": [
+      "Náuseas, vómitos y mareos",
+      "Sudoración excesiva",
+      "Dificultad para respirar",
+      "Sangrado por encías o heridas previas",
+      "Alteración del estado de conciencia"
+    ]
+  },
+  "prevencion": {
+    "destacado": [
+      "Muchos accidentes ofídicos se pueden prevenir",
+      "Con medidas simples de precaución se reduce el riesgo de mordeduras"
+    ],
+    "campo": {
+      "titulo": "En el campo y zonas rurales",
+      "descripcion": "La mayoría de mordeduras ocurren durante actividades agrícolas o al caminar por zonas con vegetación",
+      "grupos": [
+        [
+          "Caminar con precaución",
+          [
+            "Use botas de cuero o caucho que cubran hasta la rodilla",
+            "Camine por senderos despejados durante el día",
+            "Revise el terreno antes de dar cada paso en zonas de vegetación"
+          ]
+        ],
+        [
+          "Usar linterna de noche",
+          [
+            "Las serpientes son más activas al atardecer y en la noche",
+            "Ilumine bien el camino antes de dar cada paso",
+            "Evite caminar descalzo o con sandalias"
+          ]
+        ],
+        [
+          "Vestimenta apropiada",
+          [
+            "Use pantalones largos y gruesos",
+            "Lleve guantes de cuero para trabajos agrícolas",
+            "Evite colores brillantes que puedan atraer insectos (alimento de serpientes)"
+          ]
+        ],
+        [
+          "Observar antes de actuar",
+          [
+            "Revise troncos, piedras y grietas antes de meter las manos",
+            "No levante objetos del suelo sin antes verificar qué hay debajo",
+            "Observe el suelo al sentarse en el campo"
+          ]
+        ]
+      ]
+    },
+    "hogar": {
+      "titulo": "En el hogar",
+      "descripcion": "Las serpientes pueden acercarse a las viviendas buscando alimento, agua o refugio",
+      "grupos": [
+        [
+          "Mantener el hogar limpio",
+          [
+            "Elimine escombros, basura y materiales acumulados",
+            "Corte el césped y la maleza regularmente",
+            "Selle grietas y agujeros en paredes y pisos"
+          ]
+        ],
+        [
+          "Control del entorno",
+          [
+            "Mantenga alejados los criaderos de roedores (atraen serpientes)",
+            "Almacene la leña lejos de la casa y elevada del suelo",
+            "Revise zapatos y ropa antes de usarlos"
+          ]
+        ],
+        [
+          "Precauciones adicionales",
+          [
+            "Use toldillo en las camas, especialmente en zonas rurales",
+            "Instale mallas en ventanas y puertas",
+            "Tenga cuidado al mover objetos almacenados por tiempo prolongado"
+          ]
+        ]
+      ]
+    },
+    "recuerde": "Las serpientes NO atacan, se defienden. La mayoría de mordeduras ocurren cuando la persona pisa o molesta accidentalmente a la serpiente. Si ve una serpiente, aléjese lentamente y no intente capturarla ni matarla. Las serpientes cumplen un papel importante en el ecosistema controlando plagas de roedores."
+  },
+  "guia-reporte": [
+    {
+      "titulo": "Asegurar el área",
+      "texto": "Aléjese del animal y asegúrese de que no haya más personas en riesgo."
+    },
+    {
+      "titulo": "Buscar atención médica",
+      "texto": "Llame al 123 o diríjase de inmediato al hospital más cercano si hay síntomas."
+    },
+    {
+      "titulo": "Acceder al formulario",
+      "texto": "Una vez en un lugar seguro, entre a la sección Reportar incidente desde el menú."
+    },
+    {
+      "titulo": "Seleccionar tipo de animal",
+      "texto": "Elija si fue serpiente, escorpión, araña u otro animal ponzoñoso."
+    },
+    {
+      "titulo": "Ubicación del incidente",
+      "texto": "Marque en el mapa el lugar exacto donde ocurrió o permita la geolocalización."
+    },
+    {
+      "titulo": "Detalles del animal",
+      "texto": "Complete los campos específicos según el tipo de animal (color, tamaño, características)."
+    },
+    {
+      "titulo": "Información del paciente",
+      "texto": "Ingrese los datos de la persona afectada: edad, género, parte del cuerpo afectada y gravedad."
+    },
+    {
+      "titulo": "Enviar reporte",
+      "texto": "Revise la información y envíe el reporte. Esto ayuda a la vigilancia epidemiológica."
+    }
+  ]
+}

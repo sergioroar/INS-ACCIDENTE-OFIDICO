@@ -1,0 +1,140 @@
+[
+  {
+    "termino": "Accidente ofídico",
+    "categoria": "General",
+    "definicion": "Lesión causada por la mordedura de una serpiente, que puede o no incluir envenenamiento.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Antiveneno (antiofídico)",
+    "categoria": "Tratamiento",
+    "definicion": "Suero que contiene anticuerpos específicos para neutralizar el veneno de serpientes, escorpiones o arañas. Es el único tratamiento efectivo contra el envenenamiento y debe ser administrado por personal médico calificado.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Citotóxico",
+    "categoria": "Veneno",
+    "definicion": "Veneno que destruye células y tejidos locales, causando necrosis, ampollas y daño tisular extenso en el área de la mordedura.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Hemotóxico",
+    "categoria": "Veneno",
+    "definicion": "Veneno que afecta la sangre y el sistema cardiovascular, causando hemorragias, alteraciones en la coagulación y daño a los vasos sanguíneos. Común en víboras como Bothrops.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Neurotóxico",
+    "categoria": "Veneno",
+    "definicion": "Veneno que ataca el sistema nervioso, causando parálisis, dificultad respiratoria, alteraciones visuales y, en casos graves, paro respiratorio. Común en serpientes coral (Micrurus).",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Edema",
+    "categoria": "Síntomas",
+    "definicion": "Hinchazón causada por acumulación de líquido en los tejidos. Es uno de los síntomas más comunes tras una mordedura o picadura de un animal ponzoñoso.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Necrosis",
+    "categoria": "Síntomas",
+    "definicion": "Muerte de tejido que puede ocurrir en el sitio de la mordedura por venenos citotóxicos. Requiere tratamiento médico urgente.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Coagulopatía",
+    "categoria": "Síntomas",
+    "definicion": "Alteración en la capacidad de la sangre para coagular. Puede causar sangrado prolongado o excesivo.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Parestesia",
+    "categoria": "Síntomas",
+    "definicion": "Sensación de hormigueo, entumecimiento o pinchazos que puede aparecer en el área afectada o extenderse a otras partes del cuerpo.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Síndrome compartimental",
+    "categoria": "Síntomas",
+    "definicion": "Complicación grave en la que la presión aumenta dentro de un compartimento muscular y compromete la circulación.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Hematuria",
+    "categoria": "Síntomas",
+    "definicion": "Presencia de sangre en la orina. Signo de envenenamiento sistémico grave.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Equimosis",
+    "categoria": "Síntomas",
+    "definicion": "Moretones o manchas de color morado causadas por sangrado bajo la piel.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Foseta loreal",
+    "categoria": "Anatomía",
+    "definicion": "Órgano termosensorial ubicado entre el ojo y la fosa nasal en las víboras de foseta (como Bothrops). Les permite detectar presas de sangre caliente.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Escamas aquilladas",
+    "categoria": "Anatomía",
+    "definicion": "Escamas con una cresta central elevada. Característica de identificación en algunas serpientes venenosas.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Quelíceros",
+    "categoria": "Anatomía",
+    "definicion": "Apéndices en forma de colmillos que tienen las arañas, a través de los cuales inyectan veneno.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Telson",
+    "categoria": "Anatomía",
+    "definicion": "Estructura en forma de bulbo al final de la cola del escorpión que contiene las glándulas venenosas y el aguijón.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Mordedura seca",
+    "categoria": "General",
+    "definicion": "Mordedura de serpiente venenosa en la que no se inyecta veneno. Ocurre en aproximadamente 20 a 30 % de los casos.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Ofidismo",
+    "categoria": "Condición",
+    "definicion": "Conjunto de manifestaciones clínicas causadas por el envenenamiento por mordedura de serpiente.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Escorpionismo",
+    "categoria": "Condición",
+    "definicion": "Envenenamiento causado por la picadura de escorpiones, con síntomas que varían según la especie y la cantidad de veneno inyectado.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Loxoscelismo",
+    "categoria": "Condición",
+    "definicion": "Envenenamiento causado por la mordedura de arañas del género Loxosceles (araña de rincón o violinista), caracterizado por necrosis de la piel.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Inmunoterapia",
+    "categoria": "Tratamiento",
+    "definicion": "Uso de antivenenos para neutralizar los efectos del veneno mediante la administración de anticuerpos específicos.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Vipéridos",
+    "categoria": "Taxonomía",
+    "definicion": "Familia de serpientes venenosas que incluye a las víboras. En Colombia: Bothrops, Crotalus, Lachesis y Porthidium.",
+    "pendienteValidacion": true
+  },
+  {
+    "termino": "Elápidos",
+    "categoria": "Taxonomía",
+    "definicion": "Familia de serpientes venenosas que incluye a las corales (Micrurus). Tienen veneno predominantemente neurotóxico.",
+    "pendienteValidacion": true
+  }
+]

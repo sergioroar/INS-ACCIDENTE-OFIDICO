@@ -1,5 +1,8 @@
+using INS.AccidenteOfidico.Datos;
+using INS.AccidenteOfidico.Datos.Semilla;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Testcontainers.MsSql;
 
@@ -18,7 +21,17 @@ public class FabricaAplicativo : WebApplicationFactory<Program>, IAsyncLifetime
 
     public string CadenaConexion => _sql.GetConnectionString();
 
-    public async Task InitializeAsync() => await _sql.StartAsync();
+    public async Task InitializeAsync()
+    {
+        await _sql.StartAsync();
+        await using var db = CrearDbContext();
+        await db.Database.MigrateAsync();
+        await CargadorSemilla.CargarAsync(db, RutaSemilla, default);
+    }
+
+    /// <summary>Contexto nuevo sobre la base del contenedor.</summary>
+    public AplicativoDbContext CrearDbContext() =>
+        new(new DbContextOptionsBuilder<AplicativoDbContext>().UseSqlServer(CadenaConexion).Options);
 
     public new async Task DisposeAsync()
     {

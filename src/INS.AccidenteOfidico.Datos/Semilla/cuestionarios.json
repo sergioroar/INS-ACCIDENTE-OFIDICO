@@ -1,0 +1,166 @@
+[
+  {
+    "titulo": "Conocimientos básicos",
+    "descripcion": "Pon a prueba tus conocimientos fundamentales",
+    "pendienteValidacion": true,
+    "preguntas": [
+      {
+        "pregunta": "¿Cuál es el primer paso ante una mordedura de serpiente?",
+        "opciones": [
+          "Succionar el veneno",
+          "Mantener la calma e inmovilizar la extremidad",
+          "Aplicar torniquete",
+          "Cortar la herida"
+        ],
+        "correcta": "B",
+        "explicacion": "Mantener la calma reduce la frecuencia cardíaca y retrasa la dispersión del veneno. Inmovilizar ayuda de la misma forma."
+      },
+      {
+        "pregunta": "¿Qué tipo de veneno tienen las serpientes coral (Micrurus)?",
+        "opciones": [
+          "Hemotóxico",
+          "Citotóxico",
+          "Neurotóxico",
+          "No son venenosas"
+        ],
+        "correcta": "C",
+        "explicacion": "Las corales tienen veneno neurotóxico que afecta el sistema nervioso y puede causar parálisis respiratoria."
+      },
+      {
+        "pregunta": "¿Cuánto tiempo tienes aproximadamente para recibir antiveneno?",
+        "opciones": [
+          "30 minutos",
+          "1 a 2 horas",
+          "4 a 6 horas idealmente",
+          "24 horas"
+        ],
+        "correcta": "C",
+        "explicacion": "Aunque el antiveneno puede ser efectivo hasta 24 horas después, funciona mejor en las primeras 4 a 6 horas."
+      },
+      {
+        "pregunta": "¿Qué porcentaje de mordeduras de serpientes venenosas son mordeduras secas (sin veneno)?",
+        "opciones": [
+          "1 a 5 %",
+          "10 a 15 %",
+          "20 a 30 %",
+          "50 %"
+        ],
+        "correcta": "C",
+        "explicacion": "Aproximadamente el 20 a 30 % de las mordeduras defensivas no inyectan veneno, pero siempre deben tratarse como si lo hubieran hecho."
+      },
+      {
+        "pregunta": "¿Cuál es el número de emergencias en Colombia?",
+        "opciones": [
+          "911",
+          "123",
+          "112",
+          "100"
+        ],
+        "correcta": "B",
+        "explicacion": "El 123 es la línea única de emergencias en Colombia. Memorízalo."
+      }
+    ]
+  },
+  {
+    "titulo": "Identificación de serpientes",
+    "descripcion": "Aprende a distinguir las especies peligrosas",
+    "pendienteValidacion": true,
+    "preguntas": [
+      {
+        "pregunta": "¿Qué característica distingue a las víboras de foseta (Bothrops, Crotalus)?",
+        "opciones": [
+          "Tienen cascabel",
+          "Tienen foseta loreal entre el ojo y la nariz",
+          "Son de color verde",
+          "Son pequeñas"
+        ],
+        "correcta": "B",
+        "explicacion": "La foseta loreal es un órgano termorreceptor propio de estas víboras que detecta el calor."
+      },
+      {
+        "pregunta": "¿A qué grupo de importancia médica pertenece Bothrops asper (talla X)?",
+        "opciones": [
+          "G5, sin peligro",
+          "G3, moderado",
+          "G1, máxima peligrosidad",
+          "G4, bajo"
+        ],
+        "correcta": "C",
+        "explicacion": "Bothrops asper está en G1 por su alta frecuencia de mordeduras y su capacidad de causar envenenamiento grave o mortal."
+      },
+      {
+        "pregunta": "¿Cuál es la serpiente venenosa más grande de Colombia?",
+        "opciones": [
+          "Bothrops asper",
+          "Crotalus durissus",
+          "Lachesis muta (verrugosa)",
+          "Micrurus mipartitus"
+        ],
+        "correcta": "C",
+        "explicacion": "Lachesis muta puede superar los 3 metros de longitud y es la víbora más grande de América."
+      },
+      {
+        "pregunta": "¿Cómo puedes diferenciar una coral verdadera de una falsa coral?",
+        "opciones": [
+          "Las falsas son más grandes",
+          "Las verdaderas tienen anillos completos y cabeza pequeña negra",
+          "Las falsas tienen colmillos",
+          "No hay diferencia"
+        ],
+        "correcta": "B",
+        "explicacion": "Las corales verdaderas (Micrurus) tienen anillos que rodean todo el cuerpo y una cabeza pequeña y negra, poco diferenciada del cuello."
+      }
+    ]
+  },
+  {
+    "titulo": "Prevención avanzada",
+    "descripcion": "Estrategias para evitar encuentros peligrosos",
+    "pendienteValidacion": true,
+    "preguntas": [
+      {
+        "pregunta": "¿En qué momento del día son más activas la mayoría de serpientes venenosas en Colombia?",
+        "opciones": [
+          "Mediodía",
+          "Amanecer y atardecer o noche",
+          "Madrugada",
+          "Todo el día igual"
+        ],
+        "correcta": "B",
+        "explicacion": "La mayoría son crepusculares o nocturnas y evitan el calor del mediodía."
+      },
+      {
+        "pregunta": "¿Qué tipo de calzado se recomienda en zonas de riesgo?",
+        "opciones": [
+          "Sandalias",
+          "Zapatos deportivos",
+          "Botas de caña alta",
+          "Cualquier calzado cerrado"
+        ],
+        "correcta": "C",
+        "explicacion": "Las botas de caña alta protegen la mayor parte de la pierna, donde ocurren la mayoría de mordeduras."
+      },
+      {
+        "pregunta": "¿Qué hacer si encuentras una serpiente en tu camino?",
+        "opciones": [
+          "Matarla inmediatamente",
+          "Retroceder lentamente y alejarse",
+          "Correr rápidamente",
+          "Intentar identificarla de cerca"
+        ],
+        "correcta": "B",
+        "explicacion": "Las serpientes solo atacan si se sienten amenazadas. Alejarse lentamente evita provocarlas."
+      },
+      {
+        "pregunta": "¿Cuál de estas prácticas atrae serpientes a las viviendas?",
+        "opciones": [
+          "Tener gatos",
+          "Acumular escombros y basura",
+          "Usar luces LED",
+          "Plantar flores"
+        ],
+        "correcta": "B",
+        "explicacion": "Los escombros y la basura atraen roedores, que a su vez atraen a las serpientes que se alimentan de ellos."
+      }
+    ]
+  }
+]

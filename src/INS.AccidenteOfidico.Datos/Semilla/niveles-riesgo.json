@@ -1,0 +1,60 @@
+{
+  "serpiente": [
+    [
+      "G1",
+      "Muerden frecuentemente, envenenamiento grave y potencialmente mortal"
+    ],
+    [
+      "G2",
+      "Muerden frecuentemente pero rara vez causan casos graves"
+    ],
+    [
+      "G3",
+      "Muerden rara vez pero pueden causar casos mortales"
+    ],
+    [
+      "G4",
+      "Muerden rara vez, sin envenenamientos significativos"
+    ],
+    [
+      "G5",
+      "Sin mordeduras ni envenenamientos documentados"
+    ]
+  ],
+  "escorpion": [
+    [
+      "Bajo",
+      "Síntomas leves y localizados"
+    ],
+    [
+      "Moderado",
+      "Causa síntomas locales importantes"
+    ],
+    [
+      "Alto",
+      "Puede causar síntomas graves"
+    ],
+    [
+      "MuyAlto",
+      "Requiere atención médica inmediata"
+    ]
+  ],
+  "arana": [
+    [
+      "Bajo",
+      "Mordedura poco peligrosa"
+    ],
+    [
+      "Moderado",
+      "Causa dolor y síntomas locales"
+    ],
+    [
+      "Alto",
+      "Puede causar necrosis y síntomas graves"
+    ],
+    [
+      "MuyAlto",
+      "Requiere atención médica inmediata"
+    ]
+  ]
+}

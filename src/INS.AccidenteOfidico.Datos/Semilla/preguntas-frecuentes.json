@@ -1,0 +1,80 @@
+[
+  {
+    "categoria": "Prevencion",
+    "pregunta": "¿Cómo puedo evitar mordeduras de serpiente en zonas rurales?",
+    "respuesta": "Use botas altas y pantalones gruesos, mire siempre dónde pisa, use linterna de noche, no meta las manos en huecos o grietas y mantenga limpia el área alrededor de su vivienda.",
+    "pendienteValidacion": true
+  },
+  {
+    "categoria": "Prevencion",
+    "pregunta": "¿Qué hacer para prevenir picaduras de escorpión en casa?",
+    "respuesta": "Sacuda la ropa y los zapatos antes de usarlos, revise la cama antes de acostarse, selle grietas en las paredes, mantenga limpia la casa y elimine escombros donde puedan esconderse.",
+    "pendienteValidacion": true
+  },
+  {
+    "categoria": "Prevencion",
+    "pregunta": "¿Las serpientes atacan sin provocación?",
+    "respuesta": "No. Las serpientes son animales tímidos que solo muerden en defensa propia. La mayoría de los accidentes ocurren cuando se las pisa o se intenta capturarlas.",
+    "pendienteValidacion": true
+  },
+  {
+    "categoria": "Emergencia",
+    "pregunta": "¿Qué hacer inmediatamente después de una mordedura de serpiente?",
+    "respuesta": "Mantenga la calma, inmovilice el miembro afectado, retire anillos y pulseras, llame al 123 y trasládese de inmediato al centro de salud más cercano. NO haga torniquetes ni succione el veneno.",
+    "pendienteValidacion": true
+  },
+  {
+    "categoria": "Emergencia",
+    "pregunta": "¿Cuánto tiempo tengo para llegar al hospital?",
+    "respuesta": "Las primeras 2 horas son críticas. El antiveneno es más efectivo cuando se administra temprano. Busque atención médica de inmediato, aunque no aparezcan síntomas.",
+    "pendienteValidacion": true
+  },
+  {
+    "categoria": "Emergencia",
+    "pregunta": "¿Debo capturar o fotografiar el animal que me picó?",
+    "respuesta": "Solo si puede hacerlo de forma segura y rápida. La identificación ayuda al tratamiento, pero nunca retrase la atención médica ni se arriesgue a otra mordedura.",
+    "pendienteValidacion": true
+  },
+  {
+    "categoria": "Emergencia",
+    "pregunta": "¿Funcionan los remedios caseros?",
+    "respuesta": "NO. Los remedios caseros pueden empeorar la situación. El único tratamiento efectivo es el antiveneno administrado en un hospital.",
+    "pendienteValidacion": true
+  },
+  {
+    "categoria": "Identificacion",
+    "pregunta": "¿Cómo diferenciar una serpiente venenosa de una no venenosa?",
+    "respuesta": "Las serpientes venenosas suelen tener cabeza triangular, fosetas loreales, pupilas verticales y colores brillantes. Sin embargo, no todas cumplen estas características. Use el catálogo del aplicativo para una identificación segura.",
+    "pendienteValidacion": true
+  },
+  {
+    "categoria": "Identificacion",
+    "pregunta": "¿Todos los escorpiones son peligrosos?",
+    "respuesta": "No. Los más peligrosos tienen la cola de color oscuro, el aguijón negro y tenazas pequeñas. Los de tenazas grandes y cola clara suelen ser menos tóxicos.",
+    "pendienteValidacion": true
+  },
+  {
+    "categoria": "Identificacion",
+    "pregunta": "¿Qué arañas son realmente peligrosas en Colombia?",
+    "respuesta": "Las más peligrosas son la araña de rincón (Loxosceles), la viuda negra (Latrodectus) y algunas tarántulas. Consulte el catálogo para más detalles.",
+    "pendienteValidacion": true
+  },
+  {
+    "categoria": "Tratamiento",
+    "pregunta": "¿Todos los hospitales tienen antiveneno?",
+    "respuesta": "No. Use la sección Hospitales del aplicativo para encontrar centros de salud con antiveneno disponible en su región.",
+    "pendienteValidacion": true
+  },
+  {
+    "categoria": "Tratamiento",
+    "pregunta": "¿El antiveneno tiene efectos secundarios?",
+    "respuesta": "Puede causar reacciones alérgicas en algunas personas. Por eso debe administrarlo solo personal médico capacitado que pueda manejar posibles complicaciones.",
+    "pendienteValidacion": true
+  },
+  {
+    "categoria": "Tratamiento",
+    "pregunta": "¿Cuánto tiempo dura la recuperación?",
+    "respuesta": "Depende de la gravedad del envenenamiento. Puede variar de días a semanas. Algunos casos requieren hospitalización prolongada y fisioterapia.",
+    "pendienteValidacion": true
+  }
+]
