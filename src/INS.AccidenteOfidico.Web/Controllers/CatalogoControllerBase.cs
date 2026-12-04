@@ -18,6 +18,12 @@ public abstract class CatalogoControllerBase(ICatalogoService catalogo) : Contro
         return vista;
     }
 
+    protected async Task<IActionResult> FichaAsync(GrupoAnimal grupo, int id, CancellationToken ct)
+    {
+        var especie = await catalogo.ObtenerAsync(grupo, id, ct);
+        return especie is null ? NoEncontrado("No encontramos esa especie") : View("_Ficha", especie);
+    }
+
     protected async Task<IActionResult> CatalogoAsync(
         GrupoAnimal grupo, string titulo, string introduccion, string mensajeVacio,
         string? nivel, string? q, CancellationToken ct)

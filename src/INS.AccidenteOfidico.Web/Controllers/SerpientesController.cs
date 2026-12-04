@@ -11,9 +11,5 @@ public class SerpientesController(ICatalogoService catalogo) : CatalogoControlle
             "Conozca las especies de importancia médica, cómo reconocerlas y qué hacer si se encuentra con una.",
             "No se encontraron serpientes con esos filtros.", nivel, q, ct);
 
-    public async Task<IActionResult> Detalle(int id, CancellationToken ct)
-    {
-        var especie = await Catalogo.ObtenerAsync(GrupoAnimal.Serpiente, id, ct);
-        return especie is null ? NoEncontrado("No encontramos esa especie") : View(especie);
-    }
+    public Task<IActionResult> Detalle(int id, CancellationToken ct) => FichaAsync(GrupoAnimal.Serpiente, id, ct);
 }

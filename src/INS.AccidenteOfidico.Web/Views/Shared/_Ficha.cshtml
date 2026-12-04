@@ -2,9 +2,10 @@
 @{
     var nombre = Model.NombresComunes.FirstOrDefault() ?? Model.NombreCientifico;
     ViewData["Title"] = nombre;
-    var imagen = string.IsNullOrWhiteSpace(Model.Imagen) ? "/img/serpiente-generica.svg" : Model.Imagen;
+    var imagen = string.IsNullOrWhiteSpace(Model.Imagen) ? Etiquetas.ImagenGenerica(Model.Grupo) : Model.Imagen;
+    var catalogo = ViewContext.RouteData.Values["controller"];
 }
-<p><a href="/Serpientes">← Volver al catálogo</a></p>
+<p><a href="/@catalogo">← Volver al catálogo</a></p>
 <article class="ficha">
     <header class="ficha__encabezado">
         <img src="@imagen" alt="@nombre" width="480" height="300" />
@@ -50,7 +51,7 @@
             }
             @if (Model.Sintomas.Count > 0)
             {
-                <h3>Síntomas de la mordedura</h3>
+                <h3>Síntomas</h3>
                 <ul>@foreach (var s in Model.Sintomas) { <li>@s</li> }</ul>
             }
         </section>

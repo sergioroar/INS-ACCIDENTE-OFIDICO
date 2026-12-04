@@ -11,6 +11,13 @@ public static class Etiquetas
         _ => nivel.ToString(),
     };
 
+    public static string ImagenGenerica(GrupoAnimal grupo) => grupo switch
+    {
+        GrupoAnimal.Escorpion => "/img/escorpion-generico.svg",
+        GrupoAnimal.Arana => "/img/arana-generica.svg",
+        _ => "/img/serpiente-generica.svg",
+    };
+
     public static string ClaseNivel(NivelRiesgo nivel) => nivel switch
     {
         NivelRiesgo.G1 or NivelRiesgo.MuyAlto => "nivel--critico",

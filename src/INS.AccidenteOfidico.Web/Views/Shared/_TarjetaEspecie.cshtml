@@ -1,8 +1,8 @@
-@model (INS.AccidenteOfidico.Aplicacion.Catalogo.EspecieResumenDto Especie, string Controlador)
+@model (INS.AccidenteOfidico.Aplicacion.Catalogo.EspecieResumenDto Especie, string Controlador, INS.AccidenteOfidico.Dominio.GrupoAnimal Grupo)
 @{
     var e = Model.Especie;
     var nombre = e.NombresComunes.Split(',')[0].Trim();
-    var imagen = string.IsNullOrWhiteSpace(e.Imagen) ? "/img/serpiente-generica.svg" : e.Imagen;
+    var imagen = string.IsNullOrWhiteSpace(e.Imagen) ? Etiquetas.ImagenGenerica(Model.Grupo) : e.Imagen;
 }
 <article class="tarjeta-especie">
     <img src="@imagen" alt="@nombre" width="320" height="200" loading="lazy" />
