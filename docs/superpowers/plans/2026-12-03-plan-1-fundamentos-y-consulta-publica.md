@@ -68,11 +68,11 @@ Es el primer paso mínimo del PETIC ("elaborar lista de requerimientos") y cubre
 **Interfaces:**
 - Produce: identificadores de historia `HU-xx` que citan las pruebas de todos los planes en su nombre o comentario (`// HU-05`).
 
-- [ ] **Paso 1: Escribir las historias de usuario** con el formato "Como [rol] quiero [acción] para [propósito]", cada una con criterios de aceptación Dado, Cuando, Entonces. Una historia por cada vista del inventario (sección 2), por cada rol del diseño (sección 5.4) y por cada función de las secciones 6.2 a 6.4.
-- [ ] **Paso 2: Escribir los requerimientos no funcionales** (`RNF-xx`) copiando los valores del diseño: seguridad del PETIC, contraseña mínima de 10 caracteres, bloqueo tras 5 intentos, OWASP ASVS nivel 2, cobertura de 80 % en la capa de aplicación, NTC 5854, cultura es-CO, alojamiento en IIS.
-- [ ] **Paso 3: Escribir la matriz de trazabilidad** con columnas Historia, Plan, Tarea, Prueba. Las filas de los planes 2 a 5 quedan con plan asignado y tarea "por definir".
-- [ ] **Paso 4: Verificar** que cada vista del inventario y cada rol del diseño tenga al menos una historia (lista de comprobación al final del documento).
-- [ ] **Paso 5: Commit** `docs: especificación de requerimientos con historias de usuario`.
+- [x] **Paso 1: Escribir las historias de usuario** con el formato "Como [rol] quiero [acción] para [propósito]", cada una con criterios de aceptación Dado, Cuando, Entonces. Una historia por cada vista del inventario (sección 2), por cada rol del diseño (sección 5.4) y por cada función de las secciones 6.2 a 6.4.
+- [x] **Paso 2: Escribir los requerimientos no funcionales** (`RNF-xx`) copiando los valores del diseño: seguridad del PETIC, contraseña mínima de 10 caracteres, bloqueo tras 5 intentos, OWASP ASVS nivel 2, cobertura de 80 % en la capa de aplicación, NTC 5854, cultura es-CO, alojamiento en IIS.
+- [x] **Paso 3: Escribir la matriz de trazabilidad** con columnas Historia, Plan, Tarea, Prueba. Las filas de los planes 2 a 5 quedan con plan asignado y tarea "por definir".
+- [x] **Paso 4: Verificar** que cada vista del inventario y cada rol del diseño tenga al menos una historia (lista de comprobación al final del documento).
+- [x] **Paso 5: Commit** `docs: especificación de requerimientos con historias de usuario`.
 
 ---
 

@@ -1,0 +1,253 @@
+# 02. Especificación de requerimientos
+
+**Aplicativo:** aplicativo de accidente ofídico y otros animales ponzoñosos (INS)
+**Versión del documento:** 1.0, 3 de diciembre de 2026
+**Elaboró:** Sergio Daniel Sánchez Pulido, SISP
+**Fuentes:** inventario del prototipo (`01-inventario-prototipo-base44.md`), diseño (`superpowers/specs/2026-12-03-aplicativo-accidente-ofidico-net-design.md`), PETIC 2017 a 2023 del INS
+
+Este documento corresponde al primer paso mínimo para nuevos desarrollos del PETIC: la lista de requerimientos expresada en historias de usuario. Cada historia tiene un identificador `HU-xx` que citan las pruebas automáticas.
+
+## 1. Roles
+
+| Rol | Descripción | Acceso |
+|---|---|---|
+| Visitante | Cualquier persona que entra al aplicativo | Sin cuenta |
+| Reportante | Persona de la comunidad que reporta incidentes | Cuenta propia con celular |
+| Referente | Profesional de vigilancia de una entidad territorial o del INS | Cuenta institucional |
+| Administrador de contenido | Profesional de la Dirección de Producción o de la SISP | Cuenta institucional |
+| Administrador del sistema | Profesional de la OTIC | Cuenta institucional |
+
+## 2. Historias de usuario
+
+Las historias marcadas con "Plan" indican en qué entrega se construyen (ver hoja de ruta).
+
+### 2.1 Visitante
+
+**HU-01. Inicio.** Plan 1.
+Como visitante quiero ver en la página de inicio los accesos a primeros auxilios, identificación de serpientes, hospitales y prevención, para encontrar rápido lo que necesito.
+- Dado que entro a `/`, entonces veo cuatro accesos que llevan a Primeros auxilios, Serpientes, Hospitales y Prevención.
+- Dado que entro a `/`, entonces veo los enlaces al Libro digital de serpientes y al Geovisor de ofidismo del INS.
+- Dado que no hay reportes verificados, entonces no se muestran cifras ni gráficos de demostración.
+
+**HU-02. Emergencias a un toque.** Plan 1.
+Como visitante quiero llamar al 123 o a la línea toxicológica del INS desde cualquier pantalla, para no perder tiempo si alguien fue mordido.
+- Dado que estoy en cualquier página, incluidas las de error, entonces veo un botón "Emergencias: 123" que marca `123` y un botón "Línea Toxicológica INS: 018000 916012" que marca `018000916012`.
+
+**HU-03. Catálogo de serpientes.** Plan 1.
+Como visitante quiero ver las serpientes de importancia médica y filtrarlas por grupo, para saber cuáles son peligrosas.
+- Dado que entro a Serpientes, entonces veo la definición de los grupos G1 a G5 y una tarjeta por especie con nombre común, nombre científico, nivel y departamentos.
+- Cuando elijo un grupo, entonces solo veo las especies de ese grupo.
+- Cuando busco un nombre sin tildes o con mayúsculas ("mapana", "BOTHROPS"), entonces encuentro la especie.
+- Dado que una especie no tiene imagen, entonces veo una ilustración genérica con texto alternativo.
+
+**HU-04. Ficha de especie.** Plan 1.
+Como visitante quiero ver la ficha de una serpiente, para reconocerla y saber qué hacer si la encuentro.
+- Dado que abro una especie, entonces veo las pestañas General (peligrosidad, veneno, tamaño, actividad, síntomas, identificación), Hábitat (distribución, hábitat, comportamiento, alimentación) y Seguridad (antiveneno recomendado, pasos si la encuentro, qué hacer si me muerde).
+- Dado que abro una especie que no existe, entonces veo "No encontramos esa especie" con los botones de emergencia.
+
+**HU-05. Catálogo de escorpiones.** Plan 1.
+Como visitante quiero ver los escorpiones de importancia médica por nivel de riesgo, para saber cuáles son peligrosos.
+- Dado que entro a Escorpiones, entonces veo la definición de los niveles Bajo, Moderado, Alto y Muy alto y el buscador.
+- Dado que no hay especies cargadas, entonces veo "No se encontraron escorpiones".
+
+**HU-06. Catálogo de arañas.** Plan 1.
+Igual a HU-05 para arañas, con el mensaje "No se encontraron arañas".
+
+**HU-07. Primeros auxilios.** Plan 1.
+Como visitante quiero saber qué hacer y qué no hacer ante una mordedura, para actuar bien en los primeros minutos.
+- Dado que entro a Primeros auxilios, entonces veo el llamado al 123, los cuatro pasos de emergencia, ocho acciones que sí se deben hacer, ocho que no y los signos locales y sistémicos de envenenamiento.
+
+**HU-08. Hospitales con antiveneno.** Plan 1.
+Como visitante quiero encontrar hospitales con antiveneno en mi departamento, para saber a dónde ir.
+- Dado que entro a Hospitales, entonces veo cada hospital con municipio, dirección, horario, nivel de atención y antivenenos disponibles, y el número de resultados.
+- Cuando filtro por departamento o por "solo con antiveneno", entonces la lista se ajusta.
+- Dado que un hospital tiene teléfono, entonces puedo llamarlo con un toque. Dado que tiene coordenadas, entonces puedo abrir la ruta.
+- Dado que mi departamento no tiene hospitales registrados, entonces veo un mensaje y los botones de emergencia.
+
+**HU-09. Prevención.** Plan 1.
+Como visitante quiero conocer las medidas de prevención en el campo y en el hogar, para evitar accidentes.
+- Dado que entro a Prevención, entonces veo las medidas para el campo y zonas rurales y para el hogar, y el mensaje de que las serpientes se defienden, no atacan.
+
+**HU-10. Centro de ayuda.** Plan 1.
+Como visitante quiero consultar un glosario, preguntas frecuentes y la guía de reporte, para resolver mis dudas.
+- Dado que entro al Centro de ayuda, entonces veo tres pestañas: Glosario, Preguntas frecuentes (13, en cuatro grupos) y Guía de reporte (8 pasos).
+- Cuando busco un término sin tildes, entonces lo encuentro.
+- Dado que el glosario reúne los términos del centro de ayuda y del centro educativo, entonces ningún término aparece dos veces.
+
+**HU-11. Artículos educativos.** Plan 1.
+Como visitante quiero leer guías de prevención según mi situación, para aprender a protegerme.
+- Dado que entro al Centro educativo, entonces veo los artículos con categoría y tiempo de lectura, con uno destacado.
+- Dado que abro un artículo que no existe, entonces veo un mensaje de no encontrado con los botones de emergencia.
+
+**HU-12. Cuestionarios.** Plan 1.
+Como visitante quiero responder cuestionarios cortos, para comprobar lo que sé.
+- Dado que respondo un cuestionario y lo envío, entonces veo cuántas respuestas acerté y la respuesta correcta de cada pregunta.
+- Dado que dejo una pregunta sin responder, entonces cuenta como incorrecta.
+
+**HU-13. Avisos.** Plan 1.
+Como visitante quiero ver avisos del INS vigentes, con su fecha y fuente, para estar informado.
+- Dado que hay avisos vigentes, entonces los veo con título, nivel (Urgente, Media, Info), texto, fecha, departamento y fuente.
+- Dado que un aviso venció, entonces no se muestra.
+
+**HU-14. Contenido en validación.** Plan 1.
+Como visitante quiero saber si un contenido todavía no ha sido validado por el INS, para usarlo con cautela.
+- Dado que una página muestra contenido pendiente de validación, entonces veo el aviso "Contenido en validación por el INS".
+
+**HU-15. Instalación y consulta sin conexión.** Plan 2.
+Como visitante quiero instalar el aplicativo en mi teléfono y consultar primeros auxilios, prevención, el catálogo de serpientes y los hospitales de mi departamento aunque no tenga señal, para usarlo en el campo.
+- Dado que visité esas páginas con conexión, cuando pierdo la señal, entonces puedo volver a abrirlas.
+- Dado que estoy sin conexión y abro una página que no visité, entonces veo un aviso de sin conexión con los botones de emergencia.
+
+**HU-26. Tablero de inicio.** Plan 3.
+Como visitante quiero ver cifras de los reportes verificados, para conocer la situación de mi región.
+- Dado que hay reportes verificados, entonces veo total de casos, casos graves, departamentos afectados, tendencia mensual y casos por departamento.
+- Las cifras no incluyen datos personales ni reportes sin verificar.
+
+**HU-27. Mapa de incidentes.** Plan 3.
+Como visitante quiero ver un mapa con los reportes verificados por municipio, filtrable por tipo de animal y departamento.
+- Dado que veo el mapa, entonces cada marcador representa un municipio con su número de reportes, nunca un punto exacto.
+
+### 2.2 Reportante
+
+**HU-16. Registro.** Plan 2.
+Como persona de la comunidad quiero crear una cuenta con mi nombre y celular, para reportar incidentes.
+- Dado que me registro, entonces debo aceptar la política de tratamiento de datos personales. Sin aceptarla, no puedo crear la cuenta.
+- La contraseña debe tener al menos 10 caracteres.
+- Dado que el celular ya está registrado, entonces se me indica sin revelar datos de esa cuenta.
+
+**HU-17. Inicio de sesión.** Plan 2.
+Como reportante quiero iniciar sesión, para enviar reportes.
+- Dado que fallo la contraseña 5 veces, entonces la cuenta se bloquea por 15 minutos.
+
+**HU-18. Reporte de incidente.** Plan 2.
+Como reportante quiero registrar un incidente con un animal ponzoñoso, para contribuir a la vigilancia.
+- Campos obligatorios: tipo de animal, fecha, departamento, municipio, gravedad y autorización de tratamiento de datos.
+- Campos opcionales: hora aproximada, área de ocurrencia (cabecera, centro poblado, rural disperso), ubicación, edad, género, parte del cuerpo, hospital (lista del directorio u "Otro"), descripción.
+- El municipio se elige de una lista filtrada por departamento, con código DIVIPOLA.
+- Cuando envío el reporte, entonces veo un número de reporte y el estado "Recibido".
+
+**HU-19. Campos por tipo de animal.** Plan 2.
+Como reportante quiero que el formulario me pida los datos del animal que me afectó.
+- Serpiente: color o patrón, tamaño (< 30 cm, 30 a 100 cm, > 100 cm), especie si la conozco, grupo de importancia médica.
+- Escorpión: color general, color de la cola, color del aguijón, tamaño (< 5 cm, 5 a 10 cm, > 10 cm), tenazas grandes.
+- Araña: color, tamaño con patas (< 2 cm, 2 a 5 cm, > 5 cm), marcas, tipo de tela, especie si la conozco.
+- Otro: descripción del animal, color y tamaño.
+
+**HU-20. Ubicación.** Plan 2.
+Como reportante quiero marcar dónde ocurrió el incidente con el GPS de mi teléfono o en el mapa.
+- Dado que no tengo conexión, entonces se guardan las coordenadas del GPS sin mostrar el mapa, y al recuperar la señal se me pide confirmar el punto.
+
+**HU-21. Reporte sin conexión.** Plan 2.
+Como reportante quiero guardar el reporte cuando no tengo señal y que se envíe solo cuando vuelva, para no perderlo.
+- Dado que no hay conexión, cuando envío el reporte, entonces queda en mi teléfono con el estado "Pendiente de envío".
+- Cuando vuelve la conexión y tengo sesión activa, entonces el reporte se envía y su estado cambia a "Recibido".
+- Dado que el mismo reporte se envía dos veces, entonces el servidor lo registra una sola vez.
+
+**HU-22. Mis reportes.** Plan 2.
+Como reportante quiero ver el estado de mis reportes.
+- Dado que entro a Mis reportes, entonces veo cada reporte con su fecha, tipo de animal y estado (Pendiente de envío, Recibido, En verificación, Verificado, Descartado).
+
+### 2.3 Referente
+
+**HU-23. Bandeja de reportes.** Plan 3.
+Como referente quiero ver los reportes de mi territorio, para verificarlos.
+- Dado que mi cuenta está asignada a un departamento o municipio, entonces solo veo los reportes de ese territorio.
+- Puedo filtrar por estado y por rango de fechas.
+
+**HU-24. Verificación.** Plan 3.
+Como referente quiero registrar la verificación de un reporte y la orientación que di, para dejar constancia.
+- Registro el resultado (verificado o descartado), la orientación (atención, notificación al Sivigila por la IPS, sin acción) y una observación.
+- Cada cambio queda en la auditoría con usuario, fecha y valores anteriores y nuevos.
+
+**HU-25. Exportación.** Plan 3.
+Como referente quiero exportar los reportes verificados de mi territorio en JSON y CSV, con las variables mapeadas a la ficha del evento 100 y al reporte de la REVCom.
+- La exportación no incluye nombre ni celular del reportante.
+
+### 2.4 Administrador de contenido
+
+**HU-28. Especies.** Plan 4. Como administrador de contenido quiero crear y editar especies de serpientes, escorpiones y arañas con su imagen.
+**HU-29. Hospitales.** Plan 4. Como administrador de contenido quiero crear y editar hospitales con código REPS, ubicación y antivenenos.
+**HU-30. Contenidos educativos y de ayuda.** Plan 4. Como administrador de contenido quiero editar artículos, glosario, preguntas frecuentes, cuestionarios, primeros auxilios y prevención.
+**HU-31. Avisos.** Plan 4. Como administrador de contenido quiero publicar avisos con nivel, departamento, fuente y fecha de vencimiento.
+**HU-32. Validación de contenido.** Plan 4. Como administrador de contenido quiero marcar un contenido como validado por la Dirección de Producción, para que deje de mostrar el aviso de validación.
+- En todas: cada cambio queda en la auditoría.
+
+### 2.5 Administrador del sistema
+
+**HU-33. Usuarios y roles.** Plan 4. Como administrador del sistema quiero crear cuentas institucionales, asignar roles y asignar territorio a los referentes.
+**HU-34. Auditoría.** Plan 5. Como administrador del sistema quiero consultar la auditoría por fecha, usuario y entidad.
+**HU-35. Parámetros.** Plan 4. Como administrador del sistema quiero publicar una nueva versión de la política de tratamiento de datos, para que los usuarios la acepten de nuevo.
+
+## 3. Requerimientos no funcionales
+
+| Id | Requerimiento | Fuente | Plan |
+|---|---|---|---|
+| RNF-01 | Desarrollado en .NET 10 LTS y SQL Server, en tres capas, con arquitectura MVC | PETIC, págs. 31 y 62 | 1 |
+| RNF-02 | Alojado en Windows Server con IIS en el datacenter del INS | PETIC, págs. 30 a 32 | 5 |
+| RNF-03 | Contraseñas cifradas en la base de datos (PBKDF2 de ASP.NET Core Identity) | PETIC, pág. 62 | 2 |
+| RNF-04 | Contraseña de al menos 10 caracteres y sin contraseñas genéricas | PETIC, pág. 62 | 2 |
+| RNF-05 | Bloqueo de la cuenta por 15 minutos tras 5 intentos fallidos | Diseño, sección 5.4 | 2 |
+| RNF-06 | Auditoría de las transacciones críticas: reportes, verificaciones, contenidos, usuarios y roles | PETIC, pág. 62 | 3 |
+| RNF-07 | Cifrado de nombre y celular del reportante y enmascaramiento de datos personales para roles sin permiso | PETIC, pág. 62 | 5 |
+| RNF-08 | Aceptación registrada de la política de tratamiento de datos, con versión, fecha e IP | PETIC, pág. 62. Ley 1581 de 2012 | 2 |
+| RNF-09 | HTTPS obligatorio, HSTS, CSP, protección CSRF y limitación de frecuencia en registro, inicio de sesión y envío de reportes | Diseño, sección 8 | 5 |
+| RNF-10 | Verificación con OWASP ASVS nivel 2 antes de producción | Diseño, sección 8 | 5 |
+| RNF-11 | Accesibilidad según NTC 5854 y Resolución 1519 de 2020, verificada con axe y revisión manual | Diseño, sección 3 | 5 |
+| RNF-12 | Interfaz en español de Colombia, cultura `es-CO` y `lang="es-CO"` | Diseño, sección 6.1 | 1 |
+| RNF-13 | Diseño adaptable desde 360 px de ancho | Propuesta, sección 8.2 | 1 |
+| RNF-14 | Sin recursos cargados desde CDN externos | Alojamiento en el datacenter del INS | 1 |
+| RNF-15 | Cobertura de pruebas de al menos 80 % en la capa de aplicación | Diseño, sección 11 | 1 a 5 |
+| RNF-16 | Integración continua: compilación, pruebas y análisis estático en cada cambio | Diseño, sección 11 | 1 |
+| RNF-17 | Registro de eventos con Serilog en archivo y en el visor de eventos de Windows | Diseño, sección 8 | 5 |
+| RNF-18 | El aplicativo no notifica al Sivigila ni reemplaza la ficha del evento 100 | Diseño, sección 2 | Todos |
+
+## 4. Matriz de trazabilidad
+
+| Historia | Plan | Tarea | Prueba |
+|---|---|---|---|
+| HU-01 | 1 | 10 | `InicioTests.Inicio_tiene_cuatro_accesos_y_enlaces_ins`, `Inicio_no_muestra_datos_de_demostracion` |
+| HU-02 | 1 | 4 | `PlantillaTests.Todas_las_paginas_publicas_muestran_emergencias`, `Pagina_inexistente_responde_404_con_emergencias` |
+| HU-03 | 1 | 5 | `NormalizadorTextoTests.ParaBusqueda_normaliza`, `CatalogoServiceTests.ListarAsync_filtra_por_nivel_y_busqueda_sin_tildes`, `SerpientesTests.Catalogo_muestra_seis_especies_y_cinco_niveles` |
+| HU-04 | 1 | 5 | `SerpientesTests.Ficha_muestra_las_tres_pestanas`, `Ficha_inexistente_responde_404` |
+| HU-05 | 1 | 6 | `EscorpionesAranasTests.Escorpiones_vacio_muestra_mensaje_y_filtros` |
+| HU-06 | 1 | 6 | `EscorpionesAranasTests.Aranas_vacio_muestra_mensaje_y_filtros` |
+| HU-07 | 1 | 7 | `PrimerosAuxiliosPrevencionTests.PrimerosAuxilios_muestra_cuatro_pasos_y_listas` |
+| HU-08 | 1 | 8 | `HospitalesTests.*` |
+| HU-09 | 1 | 7 | `PrimerosAuxiliosPrevencionTests.Prevencion_muestra_campo_y_hogar` |
+| HU-10 | 1 | 9 | `AyudaEducativoTests.CentroAyuda_tiene_tres_pestanas_y_trece_preguntas`, `Guia_de_reporte_tiene_ocho_pasos`, `Glosario_unificado_sin_duplicados` |
+| HU-11 | 1 | 9 | `AyudaEducativoTests.Articulo_inexistente_responde_404` |
+| HU-12 | 1 | 9 | `AyudaServiceTests.CalificarAsync_*`, `AyudaEducativoTests.Cuestionario_post_muestra_puntaje` |
+| HU-13 | 1 | 10 | `InicioTests.Avisos_muestra_solo_vigentes_con_fuente` |
+| HU-14 | 1 | 5 | `SerpientesTests.Contenido_pendiente_muestra_aviso` |
+| HU-15 | 2 | por definir | por definir |
+| HU-16 a HU-22 | 2 | por definir | por definir |
+| HU-23 a HU-27 | 3 | por definir | por definir |
+| HU-28 a HU-33, HU-35 | 4 | por definir | por definir |
+| HU-34 | 5 | por definir | por definir |
+| RNF-12, RNF-13, RNF-14 | 1 | 2, 4, 10 | `HumoTests.Inicio_responde_200_en_espanol`, `PlantillaTests.Menu_movil_es_accesible`, `InicioTests.Inicio_no_carga_recursos_de_cdn` |
+
+## 5. Lista de comprobación de cobertura
+
+| Elemento | Historias |
+|---|---|
+| Vista Inicio (inventario 3.1) | HU-01, HU-13, HU-26, HU-27 |
+| Notificaciones (3.2) | HU-13, HU-31 |
+| Catálogo de serpientes (3.3) | HU-03 |
+| Ficha de especie (3.4) | HU-04 |
+| Escorpiones y arañas (3.5) | HU-05, HU-06 |
+| Primeros auxilios (3.6) | HU-07 |
+| Hospitales (3.7) | HU-08 |
+| Prevención (3.8) | HU-09 |
+| Centro de ayuda (3.9) | HU-10 |
+| Centro educativo (3.10) | HU-11, HU-12 |
+| Reportar incidente (3.11) | HU-18 a HU-21 |
+| Rol visitante | HU-01 a HU-15, HU-26, HU-27 |
+| Rol reportante | HU-16 a HU-22 |
+| Rol referente | HU-23 a HU-25 |
+| Rol administrador de contenido | HU-28 a HU-32 |
+| Rol administrador del sistema | HU-33 a HU-35 |
+| Diseño 6.2 formulario | HU-18 a HU-21 |
+| Diseño 6.3 verificación | HU-23 a HU-25 |
+| Diseño 6.4 administración | HU-28 a HU-32 |
+| Diseño 9 REVCom | HU-25 |
+| Fuera de alcance (OE3) | Avistamientos, fotografías, catálogo de Tierralta |
