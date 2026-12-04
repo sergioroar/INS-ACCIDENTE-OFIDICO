@@ -7,6 +7,8 @@ public static class RutasPublicas
     [
         "/",
         "/Serpientes",
+        "/Escorpiones",
+        "/Aranas",
     ];
 
     public static TheoryData<string> Datos()
