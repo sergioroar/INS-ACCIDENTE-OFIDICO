@@ -1,11 +1,12 @@
 @model CentroAyudaViewModel
 @{
+    var pestanas = (CentroAyudaViewModel.Pestanas, Model.Pestana, "/CentroAyuda");
     ViewData["Title"] = "Centro de ayuda";
 }
 <h1>Centro de ayuda</h1>
 <p class="introduccion">Términos, respuestas a las dudas más comunes y cómo reportar un accidente.</p>
 <nav aria-label="Secciones del centro de ayuda">
-    <partial name="_PestanasServidor" model="(CentroAyudaViewModel.Pestanas, Model.Pestana, "/CentroAyuda")" />
+    <partial name="_PestanasServidor" model="pestanas" />
 </nav>
 
 @if (Model.Pestana != "guia")

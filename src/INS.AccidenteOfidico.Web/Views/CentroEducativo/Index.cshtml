@@ -1,11 +1,12 @@
 @model CentroEducativoViewModel
 @{
+    var pestanas = (CentroEducativoViewModel.Pestanas, Model.Pestana, "/CentroEducativo");
     ViewData["Title"] = "Centro educativo";
 }
 <h1>Centro educativo</h1>
 <p class="introduccion">Guías de prevención para cada situación y cuestionarios para poner a prueba lo aprendido.</p>
 <nav aria-label="Secciones del centro educativo">
-    <partial name="_PestanasServidor" model="(CentroEducativoViewModel.Pestanas, Model.Pestana, "/CentroEducativo")" />
+    <partial name="_PestanasServidor" model="pestanas" />
 </nav>
 <partial name="_AvisoValidacion" model="true" />
 
