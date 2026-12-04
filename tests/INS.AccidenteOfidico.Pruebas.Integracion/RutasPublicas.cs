@@ -12,6 +12,12 @@ public static class RutasPublicas
         "/PrimerosAuxilios",
         "/Prevencion",
         "/Hospitales",
+        "/CentroAyuda",
+        "/CentroAyuda?pestana=preguntas",
+        "/CentroAyuda?pestana=guia",
+        "/CentroEducativo",
+        "/CentroEducativo?pestana=cuestionarios",
+        "/CentroEducativo/Articulo/campo",
     ];
 
     public static TheoryData<string> Datos()
