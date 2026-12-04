@@ -127,7 +127,7 @@ Fuente de la semilla: DANE, DIVIPOLA según proyecciones de población municipal
 | | Nombre, Direccion, Horario | nvarchar | No | Datos de contacto |
 | | CodigoMunicipio | nchar(5) | No | Llave foránea a Municipio |
 | | Telefono | nvarchar(30) | Sí | Pendiente de captura |
-| | NivelAtencion | int | No | Nivel de complejidad (1 a 3) |
+| | NivelAtencion | int | No | Nivel de complejidad de la IPS (1 a 4) |
 | | Latitud, Longitud | float | Sí | Pendientes de captura |
 | | PendienteValidacion | bit | No | 1 mientras no se verifique la disponibilidad |
 | HospitalAntiveneno | IdHospital, Tipo | int, nvarchar(30) | No | Antivenenos reportados: Polivalente, Anticrotalico, Anticoral, Antiescorpionico, Antiloxoscelico |

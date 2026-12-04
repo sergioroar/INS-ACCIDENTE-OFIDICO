@@ -1,0 +1,70 @@
+@model HospitalesViewModel
+@{
+    ViewData["Title"] = "Hospitales";
+    var n = Model.Hospitales.Count;
+}
+<h1>Hospitales con antiveneno</h1>
+<p class="introduccion">Hospitales que reportan disponibilidad de antiveneno. Antes de trasladarse, si puede, llame para confirmar.</p>
+<partial name="_AvisoValidacion" model="true" />
+
+<form class="filtro" method="get" action="/Hospitales">
+    <div class="filtro__campo">
+        <label for="departamento">Departamento</label>
+        <select id="departamento" name="departamento">
+            <option value="">Todos los departamentos</option>
+            @foreach (var d in Model.Departamentos)
+            {
+                <option value="@d.Codigo" selected="@(d.Codigo == Model.DepartamentoSeleccionado)">@d.Nombre</option>
+            }
+        </select>
+    </div>
+    <div class="filtro__campo filtro__campo--casilla">
+        <label><input type="checkbox" name="antiveneno" value="true" checked="@Model.SoloConAntiveneno" /> Solo con antiveneno</label>
+    </div>
+    <button class="boton" type="submit">Buscar</button>
+</form>
+
+@if (n == 0)
+{
+    <div class="catalogo__vacio" role="status">
+        <p><strong>No hay hospitales registrados en este departamento.</strong></p>
+        <p>Ante una mordedura, llame al 123 o a la Línea Toxicológica del INS para que le indiquen el hospital más cercano.</p>
+    </div>
+}
+else
+{
+    <p class="catalogo__conteo" role="status">@n @(n == 1 ? "hospital encontrado" : "hospitales encontrados")</p>
+    <ul class="catalogo__lista">
+        @foreach (var h in Model.Hospitales)
+        {
+            <li>
+                <article class="tarjeta-hospital caja">
+                    <h2>@h.Nombre</h2>
+                    <p class="tarjeta-hospital__lugar">@h.Municipio, @h.Departamento</p>
+                    <dl class="datos">
+                        <dt>Dirección</dt><dd>@h.Direccion</dd>
+                        <dt>Horario</dt><dd>@h.Horario</dd>
+                        <dt>Nivel de atención</dt><dd>@h.NivelAtencion</dd>
+                        <dt>Antivenenos</dt>
+                        <dd>
+                            @foreach (var a in h.Antivenenos)
+                            {
+                                <span class="etiqueta">@a</span>
+                            }
+                        </dd>
+                    </dl>
+                    <p class="tarjeta-hospital__acciones">
+                        @if (h.EnlaceTelefono is not null)
+                        {
+                            <a class="boton" href="@h.EnlaceTelefono">Llamar: @h.Telefono</a>
+                        }
+                        @if (h.EnlaceComoLlegar is not null)
+                        {
+                            <a class="boton boton--secundario" href="@h.EnlaceComoLlegar" rel="noopener" target="_blank">Cómo llegar</a>
+                        }
+                    </p>
+                </article>
+            </li>
+        }
+    </ul>
+}

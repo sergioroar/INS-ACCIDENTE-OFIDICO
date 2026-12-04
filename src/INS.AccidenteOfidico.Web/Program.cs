@@ -3,6 +3,7 @@ using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using INS.AccidenteOfidico.Aplicacion.Catalogo;
 using INS.AccidenteOfidico.Aplicacion.Contenido;
+using INS.AccidenteOfidico.Aplicacion.Hospitales;
 using INS.AccidenteOfidico.Datos;
 using INS.AccidenteOfidico.Datos.Repositorios;
 using Microsoft.AspNetCore.Localization;
@@ -20,6 +21,8 @@ builder.Services.AddScoped<IEspecieRepositorio, EspecieRepositorio>();
 builder.Services.AddScoped<ICatalogoService, CatalogoService>();
 builder.Services.AddScoped<IContenidoRepositorio, ContenidoRepositorio>();
 builder.Services.AddScoped<IContenidoService, ContenidoService>();
+builder.Services.AddScoped<IHospitalRepositorio, HospitalRepositorio>();
+builder.Services.AddScoped<IHospitalService, HospitalService>();
 
 var app = builder.Build();
 
