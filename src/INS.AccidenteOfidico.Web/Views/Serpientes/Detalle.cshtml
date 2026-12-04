@@ -1,0 +1,86 @@
+@model INS.AccidenteOfidico.Aplicacion.Catalogo.EspecieDetalleDto
+@{
+    var nombre = Model.NombresComunes.FirstOrDefault() ?? Model.NombreCientifico;
+    ViewData["Title"] = nombre;
+    var imagen = string.IsNullOrWhiteSpace(Model.Imagen) ? "/img/serpiente-generica.svg" : Model.Imagen;
+}
+<p><a href="/Serpientes">← Volver al catálogo</a></p>
+<article class="ficha">
+    <header class="ficha__encabezado">
+        <img src="@imagen" alt="@nombre" width="480" height="300" />
+        <div>
+            <span class="nivel @Etiquetas.ClaseNivel(Model.Nivel)">@Model.EtiquetaNivel</span>
+            <h1>@string.Join(", ", Model.NombresComunes)</h1>
+            <p class="cientifico"><i>@Model.NombreCientifico</i></p>
+            <p>@Model.DescripcionRiesgo</p>
+        </div>
+    </header>
+    <partial name="_AvisoValidacion" model="Model.PendienteValidacion" />
+
+    <div class="pestanas" data-pestanas>
+        <ul class="pestanas__lista" role="tablist">
+            <li><a href="#general" role="tab">General</a></li>
+            <li><a href="#habitat" role="tab">Hábitat</a></li>
+            <li><a href="#seguridad" role="tab">Seguridad</a></li>
+        </ul>
+
+        <section id="general" class="pestanas__panel" role="tabpanel" aria-labelledby="general-titulo">
+            <h2 id="general-titulo">General</h2>
+            <dl class="datos">
+                @if (Model.TipoVeneno is not null)
+                {
+                    <dt>Tipo de veneno</dt>
+                    <dd><strong>@Model.TipoVeneno</strong>@(Model.DescripcionVeneno is null ? "" : ". " + Model.DescripcionVeneno)</dd>
+                }
+                @if (Model.TamanoPromedio is not null)
+                {
+                    <dt>Tamaño promedio</dt>
+                    <dd>@Model.TamanoPromedio</dd>
+                }
+                @if (Model.Actividad is not null)
+                {
+                    <dt>Actividad</dt>
+                    <dd>@Model.Actividad@(Model.DescripcionActividad is null ? "" : ". " + Model.DescripcionActividad)</dd>
+                }
+            </dl>
+            @if (Model.Identificacion is not null)
+            {
+                <h3>Cómo identificarla</h3>
+                <p>@Model.Identificacion</p>
+            }
+            @if (Model.Sintomas.Count > 0)
+            {
+                <h3>Síntomas de la mordedura</h3>
+                <ul>@foreach (var s in Model.Sintomas) { <li>@s</li> }</ul>
+            }
+        </section>
+
+        <section id="habitat" class="pestanas__panel" role="tabpanel" aria-labelledby="habitat-titulo">
+            <h2 id="habitat-titulo">Hábitat</h2>
+            @if (Model.Departamentos.Count > 0)
+            {
+                <h3>Departamentos donde se encuentra</h3>
+                <p>@string.Join(", ", Model.Departamentos)</p>
+            }
+            @if (Model.Habitat is not null) { <h3>Dónde vive</h3><p>@Model.Habitat</p> }
+            @if (Model.Comportamiento is not null) { <h3>Comportamiento</h3><p>@Model.Comportamiento</p> }
+            @if (Model.Alimentacion is not null) { <h3>Alimentación</h3><p>@Model.Alimentacion</p> }
+        </section>
+
+        <section id="seguridad" class="pestanas__panel" role="tabpanel" aria-labelledby="seguridad-titulo">
+            <h2 id="seguridad-titulo">Seguridad</h2>
+            @if (Model.PasosSiLaEncuentra.Count > 0)
+            {
+                <h3>Si la encuentra</h3>
+                <ol>@foreach (var p in Model.PasosSiLaEncuentra) { <li>@p</li> }</ol>
+            }
+            @if (Model.AntivenenoRecomendado is not null)
+            {
+                <h3>Tratamiento</h3>
+                <p>@Model.AntivenenoRecomendado. Solo lo aplica personal de salud en un hospital.</p>
+            }
+            <p><a class="boton" href="/PrimerosAuxilios">Ver primeros auxilios</a> <a class="boton boton--secundario" href="/Hospitales">Buscar hospital</a></p>
+        </section>
+    </div>
+</article>
+<script src="~/js/pestanas.js" asp-append-version="true"></script>

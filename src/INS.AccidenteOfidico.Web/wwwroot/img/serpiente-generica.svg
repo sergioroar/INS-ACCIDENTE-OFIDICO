@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-hidden="true">
+  <rect width="320" height="200" fill="#e6f0ea"/>
+  <path d="M40 150 C 80 90, 120 170, 160 110 S 240 60, 270 95" fill="none" stroke="#1f5c3a" stroke-width="16" stroke-linecap="round"/>
+  <ellipse cx="278" cy="92" rx="18" ry="12" fill="#1f5c3a"/>
+  <circle cx="284" cy="88" r="2.5" fill="#fafaf7"/>
+  <path d="M295 94 l14 -4 M295 94 l14 4" stroke="#b3261e" stroke-width="2" stroke-linecap="round"/>
+  <text x="160" y="188" font-family="system-ui, sans-serif" font-size="12" fill="#5b5b5b" text-anchor="middle">Imagen pendiente de validación</text>
+</svg>

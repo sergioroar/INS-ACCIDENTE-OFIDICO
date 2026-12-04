@@ -1,0 +1,19 @@
+@model (INS.AccidenteOfidico.Aplicacion.Catalogo.EspecieResumenDto Especie, string Controlador)
+@{
+    var e = Model.Especie;
+    var nombre = e.NombresComunes.Split(',')[0].Trim();
+    var imagen = string.IsNullOrWhiteSpace(e.Imagen) ? "/img/serpiente-generica.svg" : e.Imagen;
+}
+<article class="tarjeta-especie">
+    <img src="@imagen" alt="@nombre" width="320" height="200" loading="lazy" />
+    <div class="tarjeta-especie__cuerpo">
+        <span class="nivel @Etiquetas.ClaseNivel(e.Nivel)">@Etiquetas.Nivel(e.Nivel)</span>
+        <h3><a href="/@Model.Controlador/Detalle/@e.Id">@e.NombresComunes</a></h3>
+        <p class="cientifico"><i>@e.NombreCientifico</i></p>
+        <p>@e.DescripcionNivel</p>
+        @if (!string.IsNullOrEmpty(e.Departamentos))
+        {
+            <p class="tarjeta-especie__departamentos"><strong>Departamentos:</strong> @e.Departamentos</p>
+        }
+    </div>
+</article>

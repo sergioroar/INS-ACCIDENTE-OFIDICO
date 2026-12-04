@@ -1,0 +1,21 @@
+using INS.AccidenteOfidico.Dominio;
+
+namespace INS.AccidenteOfidico.Web.Models;
+
+/// <summary>Textos visibles de las enumeraciones.</summary>
+public static class Etiquetas
+{
+    public static string Nivel(NivelRiesgo nivel) => nivel switch
+    {
+        NivelRiesgo.MuyAlto => "Muy alto",
+        _ => nivel.ToString(),
+    };
+
+    public static string ClaseNivel(NivelRiesgo nivel) => nivel switch
+    {
+        NivelRiesgo.G1 or NivelRiesgo.MuyAlto => "nivel--critico",
+        NivelRiesgo.G2 or NivelRiesgo.G3 or NivelRiesgo.Alto => "nivel--alto",
+        NivelRiesgo.Moderado => "nivel--medio",
+        _ => "nivel--bajo",
+    };
+}

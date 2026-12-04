@@ -68,3 +68,43 @@ h1 { font-size: 1.6rem; line-height: 1.2; }
   .menu__enlace { padding: .6rem .6rem; font-size: .95rem; }
   .marca__texto { font-size: 1rem; }
 }
+
+/* Catálogos */
+.introduccion { color: var(--gris); max-width: 48rem; }
+.niveles__lista, .catalogo__lista { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.niveles__lista { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+.catalogo__lista { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.definicion-nivel { display: flex; flex-direction: column; gap: .25rem; padding: .75rem; border-radius: var(--radio); background: #fff; border: 1px solid var(--borde); border-top-width: 4px; font-size: .9rem; }
+.nivel { display: inline-block; font-size: .8rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; background: #eee; }
+.nivel--critico { border-top-color: var(--rojo); }
+span.nivel--critico { background: var(--rojo); color: #fff; }
+.nivel--alto { border-top-color: #c2410c; }
+span.nivel--alto { background: #c2410c; color: #fff; }
+.nivel--medio { border-top-color: var(--ambar); }
+span.nivel--medio { background: var(--ambar-claro); color: var(--ambar); }
+.nivel--bajo { border-top-color: var(--verde); }
+span.nivel--bajo { background: var(--verde-claro); color: var(--verde); }
+.filtro { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; margin: 1.25rem 0; padding: .75rem; background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); }
+.filtro__campo { display: flex; flex-direction: column; gap: .25rem; flex: 1 1 12rem; }
+.filtro input, .filtro select { font: inherit; padding: .55rem; border: 1px solid #8a8a8a; border-radius: 6px; min-height: 44px; }
+.filtro .boton { border: 0; font: inherit; cursor: pointer; }
+.catalogo__vacio { padding: 1.5rem; background: #fff; border: 1px dashed var(--borde); border-radius: var(--radio); }
+.tarjeta-especie { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; height: 100%; }
+.tarjeta-especie img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.tarjeta-especie__cuerpo { padding: .75rem; }
+.tarjeta-especie h3 { margin: .4rem 0 0; font-size: 1.1rem; }
+.cientifico { margin: .1rem 0 .5rem; color: var(--gris); }
+.tarjeta-especie__departamentos { font-size: .85rem; color: var(--gris); }
+
+/* Ficha */
+.ficha__encabezado { display: grid; gap: 1rem; }
+.ficha__encabezado img { width: 100%; border-radius: var(--radio); }
+.pestanas__lista { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; gap: .25rem; border-bottom: 2px solid var(--borde); overflow-x: auto; }
+.pestanas__lista a { display: block; padding: .6rem 1rem; text-decoration: none; min-height: 44px; border-radius: 6px 6px 0 0; }
+.pestanas__lista a[aria-selected="true"] { background: var(--verde); color: #fff; }
+.pestanas__panel { padding: .5rem 0; }
+.pestanas--activas .pestanas__panel h2 { position: absolute; left: -999px; }
+.datos dt { font-weight: 700; margin-top: .5rem; }
+.datos dd { margin: 0; }
+.boton--secundario { background: #fff; color: var(--verde); border: 2px solid var(--verde); }
+@media (min-width: 48rem) { .ficha__encabezado { grid-template-columns: 2fr 3fr; align-items: start; } }
