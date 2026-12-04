@@ -7,8 +7,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "INS.AccidenteOfidico.Pruebas.Integracion", "tests\INS.AccidenteOfidico.Pruebas.Integracion\INS.AccidenteOfidico.Pruebas.Integracion.csproj", "{E9B566AA-7515-4358-8F72-5FDF991950DA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "INS.AccidenteOfidico.Pruebas.Integracion", "tests\INS.AccidenteOfidico.Pruebas.Integracion\INS.AccidenteOfidico.Pruebas.Integracion.csproj", "{2577D7C4-4BA9-4D37-A7C5-A2FE5C94146E}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
