@@ -11,6 +11,7 @@ public static class RutasPublicas
         "/Aranas",
         "/PrimerosAuxilios",
         "/Prevencion",
+        "/Hospitales",
     ];
 
     public static TheoryData<string> Datos()
