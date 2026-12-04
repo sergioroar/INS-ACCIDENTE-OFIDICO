@@ -6,6 +6,7 @@ public static class RutasPublicas
     public static readonly string[] Todas =
     [
         "/",
+        "/Serpientes",
     ];
 
     public static TheoryData<string> Datos()
