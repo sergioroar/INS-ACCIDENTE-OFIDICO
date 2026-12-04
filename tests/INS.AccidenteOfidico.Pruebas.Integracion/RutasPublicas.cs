@@ -9,6 +9,8 @@ public static class RutasPublicas
         "/Serpientes",
         "/Escorpiones",
         "/Aranas",
+        "/PrimerosAuxilios",
+        "/Prevencion",
     ];
 
     public static TheoryData<string> Datos()

@@ -24,6 +24,7 @@ public class SemillaTests
         Assert.Equal(13, await db.PreguntasFrecuentes.CountAsync());
         Assert.Equal(5, await db.Articulos.CountAsync());
         Assert.Equal(3, await db.Cuestionarios.CountAsync());
+        Assert.Equal(["guia-reporte", "prevencion", "primeros-auxilios"], await db.ContenidosPagina.OrderBy(c => c.Clave).Select(c => c.Clave).ToListAsync());
         Assert.True(await db.Especies.AllAsync(e => e.PendienteValidacion));
     }
 
