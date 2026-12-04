@@ -20,6 +20,8 @@ jobs:
         run: dotnet build INS.AccidenteOfidico.sln --no-restore -c Release
       - name: Probar
         run: dotnet test INS.AccidenteOfidico.sln --no-build -c Release --logger "trx;LogFilePrefix=resultados" --collect:"XPlat Code Coverage" --results-directory ./resultados
+      - name: Cobertura de la capa de aplicación (RNF-15)
+        run: python3 herramientas/cobertura.py resultados 80
       - name: Publicar resultados
         if: always()
         uses: actions/upload-artifact@v4

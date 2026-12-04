@@ -35,6 +35,17 @@ builder.Services.AddSingleton(TimeProvider.System);
 
 var app = builder.Build();
 
+// Despliegue: `dotnet INS.AccidenteOfidico.Web.dll --inicializar-bd` aplica migraciones y semilla, y termina.
+if (args.Contains("--inicializar-bd"))
+{
+    using var alcance = app.Services.CreateScope();
+    var db = alcance.ServiceProvider.GetRequiredService<AplicativoDbContext>();
+    var rutaSemilla = app.Configuration["Semilla:Ruta"] ?? Path.Combine(AppContext.BaseDirectory, "Semilla");
+    await InicializadorBaseDatos.InicializarAsync(db, rutaSemilla, CancellationToken.None);
+    app.Logger.LogInformation("Base de datos inicializada con la semilla de {Ruta}", rutaSemilla);
+    return;
+}
+
 var cultura = new CultureInfo("es-CO");
 app.UseRequestLocalization(new RequestLocalizationOptions
 {

@@ -1,0 +1,15 @@
+inicio /
+serpientes /Serpientes
+ficha-especie /Serpientes/Detalle/1
+escorpiones /Escorpiones
+aranas /Aranas
+primeros-auxilios /PrimerosAuxilios
+prevencion /Prevencion
+hospitales /Hospitales
+centro-ayuda /CentroAyuda
+preguntas-frecuentes /CentroAyuda?pestana=preguntas
+guia-reporte /CentroAyuda?pestana=guia
+centro-educativo /CentroEducativo
+articulo /CentroEducativo/Articulo/campo
+cuestionario /CentroEducativo/Cuestionario/1
+no-encontrado /no-existe

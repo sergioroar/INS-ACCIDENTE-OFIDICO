@@ -1,5 +1,4 @@
 using INS.AccidenteOfidico.Datos;
-using INS.AccidenteOfidico.Datos.Semilla;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
@@ -10,7 +9,7 @@ namespace INS.AccidenteOfidico.Pruebas.Integracion;
 
 /// <summary>
 /// Levanta el aplicativo completo contra un SQL Server en contenedor.
-/// Todas las pruebas de integración la usan con IClassFixture&lt;FabricaAplicativo&gt;.
+/// Todas las pruebas de integración la comparten mediante la colección "Aplicativo".
 /// </summary>
 public class FabricaAplicativo : WebApplicationFactory<Program>, IAsyncLifetime
 {
@@ -25,8 +24,7 @@ public class FabricaAplicativo : WebApplicationFactory<Program>, IAsyncLifetime
     {
         await _sql.StartAsync();
         await using var db = CrearDbContext();
-        await db.Database.MigrateAsync();
-        await CargadorSemilla.CargarAsync(db, RutaSemilla, default);
+        await InicializadorBaseDatos.InicializarAsync(db, RutaSemilla, default);
     }
 
     /// <summary>Contexto nuevo sobre la base del contenedor.</summary>
