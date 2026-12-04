@@ -5,7 +5,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace INS.AccidenteOfidico.Pruebas.Integracion;
 
-public class SemillaTests : IClassFixture<FabricaAplicativo>
+[Collection(ColeccionAplicativo.Nombre)]
+public class SemillaTests
 {
     private readonly FabricaAplicativo _fabrica;
 

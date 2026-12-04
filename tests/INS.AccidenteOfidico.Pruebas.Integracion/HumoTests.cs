@@ -2,7 +2,8 @@ using System.Net;
 
 namespace INS.AccidenteOfidico.Pruebas.Integracion;
 
-public class HumoTests : IClassFixture<FabricaAplicativo>
+[Collection(ColeccionAplicativo.Nombre)]
+public class HumoTests
 {
     private readonly FabricaAplicativo _fabrica;
 
