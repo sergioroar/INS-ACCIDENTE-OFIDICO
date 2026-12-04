@@ -20,7 +20,7 @@ public class PrimerosAuxiliosPrevencionTests
         Assert.Contains("Contenido en validación por el INS", doc.Body.TextContent);
     }
 
-    [Fact] // HU-08
+    [Fact] // HU-09
     public async Task Prevencion_muestra_campo_y_hogar()
     {
         var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync("/Prevencion"));

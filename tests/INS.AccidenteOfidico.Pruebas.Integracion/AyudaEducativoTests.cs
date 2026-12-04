@@ -10,7 +10,7 @@ public class AyudaEducativoTests
 
     public AyudaEducativoTests(FabricaAplicativo fabrica) => _fabrica = fabrica;
 
-    [Fact] // HU-12
+    [Fact] // HU-10
     public async Task CentroAyuda_tiene_tres_pestanas_y_trece_preguntas()
     {
         var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync("/CentroAyuda?pestana=preguntas"));
@@ -20,14 +20,14 @@ public class AyudaEducativoTests
         Assert.NotNull(doc.QuerySelector(".pestanas__lista a[aria-current='page'][href='/CentroAyuda?pestana=preguntas']"));
     }
 
-    [Fact] // HU-14
+    [Fact] // HU-10
     public async Task Guia_de_reporte_tiene_ocho_pasos()
     {
         var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync("/CentroAyuda?pestana=guia"));
         Assert.Equal(8, doc.QuerySelectorAll(".paso").Length);
     }
 
-    [Fact] // HU-11
+    [Fact] // HU-10
     public async Task Glosario_unificado_sin_duplicados()
     {
         var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync("/CentroAyuda"));
@@ -36,7 +36,7 @@ public class AyudaEducativoTests
         Assert.Equal(terminos.Count, terminos.Distinct(StringComparer.OrdinalIgnoreCase).Count());
     }
 
-    [Theory] // HU-11, Foco de revisión 1
+    [Theory] // HU-10, Foco de revisión 1
     [InlineData("/CentroAyuda?pestana=glosario&q=hemotoxico", 1)]
     [InlineData("/CentroAyuda?pestana=desconocida&q=QUELICEROS", 1)]
     [InlineData("/CentroAyuda?q=zzzz", 0)]
@@ -48,7 +48,7 @@ public class AyudaEducativoTests
         Assert.Equal(esperados, doc.QuerySelectorAll(".termino").Length);
     }
 
-    [Fact] // HU-10
+    [Fact] // HU-11, HU-12
     public async Task CentroEducativo_lista_articulos_y_cuestionarios()
     {
         var cliente = _fabrica.CreateClient();
@@ -58,7 +58,7 @@ public class AyudaEducativoTests
         Assert.Equal(3, cuestionarios.QuerySelectorAll(".tarjeta-cuestionario").Length);
     }
 
-    [Fact] // HU-10
+    [Fact] // HU-11
     public async Task Articulo_muestra_secciones()
     {
         var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync("/CentroEducativo/Articulo/campo"));
@@ -67,7 +67,7 @@ public class AyudaEducativoTests
         Assert.Contains("Contenido en validación por el INS", doc.Body!.TextContent);
     }
 
-    [Theory] // Foco de revisión 2
+    [Theory] // HU-11, HU-12, Foco de revisión 2
     [InlineData("/CentroEducativo/Articulo/no-existe", "No encontramos ese artículo")]
     [InlineData("/CentroEducativo/Cuestionario/999", "No encontramos ese cuestionario")]
     public async Task Contenido_inexistente_responde_404(string ruta, string mensaje)
@@ -79,7 +79,7 @@ public class AyudaEducativoTests
         Assert.NotNull(doc.QuerySelector("a[href='tel:123']"));
     }
 
-    [Fact] // HU-13, RNF-09
+    [Fact] // HU-12, RNF-09
     public async Task Cuestionario_post_muestra_puntaje()
     {
         var (id, preguntas) = await PrimerCuestionarioAsync();

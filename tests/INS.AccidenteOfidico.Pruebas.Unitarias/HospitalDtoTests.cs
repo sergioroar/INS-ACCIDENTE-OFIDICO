@@ -8,7 +8,7 @@ public class HospitalDtoTests
     private static HospitalDto Hospital(string? telefono, double? lat, double? lon) =>
         new(1, "Hospital", "Montería", "Córdoba", "Calle 1", telefono, "24 horas", 2, ["Polivalente"], lat, lon);
 
-    [Fact] // HU-09
+    [Fact] // HU-08
     public void EnlaceComoLlegar_usa_punto_decimal_aunque_la_cultura_sea_es_CO()
     {
         var anterior = CultureInfo.CurrentCulture;
@@ -21,14 +21,14 @@ public class HospitalDtoTests
         finally { CultureInfo.CurrentCulture = anterior; }
     }
 
-    [Fact] // HU-09
+    [Fact] // HU-08
     public void EnlaceComoLlegar_es_null_sin_coordenadas()
     {
         Assert.Null(Hospital(null, null, -75.8).EnlaceComoLlegar);
         Assert.Null(Hospital(null, 8.7, null).EnlaceComoLlegar);
     }
 
-    [Theory] // HU-09
+    [Theory] // HU-08
     [InlineData("(604) 789 1234", "tel:6047891234")]
     [InlineData("+57 300-123-4567", "tel:+573001234567")]
     [InlineData("   ", null)]

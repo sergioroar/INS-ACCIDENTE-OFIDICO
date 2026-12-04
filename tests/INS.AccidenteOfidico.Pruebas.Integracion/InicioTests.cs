@@ -28,7 +28,7 @@ public class InicioTests
         Assert.DoesNotContain("Reportar incidente", html);
     }
 
-    [Fact] // HU-01
+    [Fact] // HU-13
     public async Task Avisos_muestra_solo_vigentes_con_fuente()
     {
         var ahora = DateTimeOffset.UtcNow;
@@ -57,5 +57,21 @@ public class InicioTests
             .ToList();
         Assert.NotEmpty(recursos);
         Assert.DoesNotContain(recursos, r => r.StartsWith("http", StringComparison.OrdinalIgnoreCase) || r.StartsWith("//"));
+    }
+
+    [Theory] // RNF-14
+    [MemberData(nameof(RutasPublicas.Datos), MemberType = typeof(RutasPublicas))]
+    public async Task Recursos_estaticos_referenciados_responden_200(string ruta)
+    {
+        var cliente = _fabrica.CreateClient();
+        var doc = await Html.LeerAsync(await cliente.GetAsync(ruta));
+        var recursos = doc.QuerySelectorAll("script[src]").Select(s => s.GetAttribute("src")!)
+            .Concat(doc.QuerySelectorAll("link[rel='stylesheet']").Select(l => l.GetAttribute("href")!))
+            .Concat(doc.QuerySelectorAll("img[src]").Select(i => i.GetAttribute("src")!))
+            .Distinct()
+            .ToList();
+        Assert.Contains(recursos, r => r.StartsWith("/css/sitio.css"));
+        foreach (var r in recursos)
+            Assert.True((await cliente.GetAsync(r)).IsSuccessStatusCode, $"{ruta} referencia {r}, que no responde");
     }
 }

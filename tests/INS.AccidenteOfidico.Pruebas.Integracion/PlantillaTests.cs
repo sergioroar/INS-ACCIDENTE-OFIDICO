@@ -20,7 +20,7 @@ public class PlantillaTests
         Assert.NotNull(doc.QuerySelector("a[href='tel:018000916012']"));
     }
 
-    [Fact] // Foco de revisión 2
+    [Fact] // HU-02, Foco de revisión 2
     public async Task Pagina_inexistente_responde_404_con_emergencias()
     {
         var respuesta = await _fabrica.CreateClient().GetAsync("/no-existe");

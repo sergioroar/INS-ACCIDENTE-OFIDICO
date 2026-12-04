@@ -37,14 +37,15 @@ jobs:
       - name: Inicializar base de datos
         run: |
           for i in $(seq 1 20); do
-            dotnet publicado/INS.AccidenteOfidico.Web.dll --inicializar-bd && exit 0
+            (cd publicado && dotnet INS.AccidenteOfidico.Web.dll --inicializar-bd) && exit 0
             sleep 5
           done
           exit 1
       - name: Iniciar aplicativo
         run: |
-          nohup dotnet publicado/INS.AccidenteOfidico.Web.dll > aplicativo.log 2>&1 &
-          for i in $(seq 1 30); do curl -sf http://localhost:5080/ > /dev/null && exit 0; sleep 2; done
+          # La raíz de contenido es la carpeta actual: se arranca desde la carpeta publicada, como hace IIS.
+          cd publicado && nohup dotnet INS.AccidenteOfidico.Web.dll > ../aplicativo.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:5080/css/sitio.css > /dev/null && exit 0; sleep 2; done
           cat aplicativo.log; exit 1
       - uses: actions/setup-node@v4
         with:

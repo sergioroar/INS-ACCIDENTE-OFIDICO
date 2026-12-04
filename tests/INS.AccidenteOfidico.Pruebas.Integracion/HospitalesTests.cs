@@ -9,7 +9,7 @@ public class HospitalesTests
 
     public HospitalesTests(FabricaAplicativo fabrica) => _fabrica = fabrica;
 
-    [Fact] // HU-09
+    [Fact] // HU-08
     public async Task Hospitales_lista_ocho_y_cuenta()
     {
         var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync("/Hospitales"));
@@ -19,7 +19,7 @@ public class HospitalesTests
         Assert.Contains("Contenido en validación por el INS", doc.Body.TextContent);
     }
 
-    [Fact] // HU-09
+    [Fact] // HU-08
     public async Task Filtro_por_departamento_cordoba()
     {
         var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync("/Hospitales?departamento=23&antiveneno=true"));
@@ -30,7 +30,7 @@ public class HospitalesTests
         Assert.NotNull(doc.QuerySelector("select#departamento option[value='23'][selected]"));
     }
 
-    [Fact] // HU-09
+    [Fact] // HU-08
     public async Task Tarjetas_muestran_antivenenos_y_nivel()
     {
         var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync("/Hospitales?departamento=05"));
@@ -41,7 +41,7 @@ public class HospitalesTests
         Assert.Contains("Anticrotálico", tarjeta.TextContent);
     }
 
-    [Theory] // HU-09, Foco de revisión 2
+    [Theory] // HU-08, Foco de revisión 2
     [InlineData("/Hospitales?departamento=27")]
     [InlineData("/Hospitales?departamento=xx")]
     public async Task Departamento_sin_hospitales_muestra_mensaje(string ruta)

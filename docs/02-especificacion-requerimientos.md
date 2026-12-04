@@ -203,28 +203,36 @@ Como referente quiero exportar los reportes verificados de mi territorio en JSON
 
 ## 4. Matriz de trazabilidad
 
+Generada a partir de las etiquetas `// HU-xx` y `// RNF-xx` de cada prueba al cierre del plan 1 (4 de diciembre de 2026). Todas las pruebas listadas pasan en CI.
+
 | Historia | Plan | Tarea | Prueba |
 |---|---|---|---|
-| HU-01 | 1 | 10 | `InicioTests.Inicio_tiene_cuatro_accesos_y_enlaces_ins`, `Inicio_no_muestra_datos_de_demostracion` |
-| HU-02 | 1 | 4 | `PlantillaTests.Todas_las_paginas_publicas_muestran_emergencias`, `Pagina_inexistente_responde_404_con_emergencias` |
-| HU-03 | 1 | 5 | `NormalizadorTextoTests.ParaBusqueda_normaliza`, `CatalogoServiceTests.ListarAsync_filtra_por_nivel_y_busqueda_sin_tildes`, `SerpientesTests.Catalogo_muestra_seis_especies_y_cinco_niveles` |
-| HU-04 | 1 | 5 | `SerpientesTests.Ficha_muestra_las_tres_pestanas`, `Ficha_inexistente_responde_404` |
-| HU-05 | 1 | 6 | `EscorpionesAranasTests.Escorpiones_vacio_muestra_mensaje_y_filtros` |
-| HU-06 | 1 | 6 | `EscorpionesAranasTests.Aranas_vacio_muestra_mensaje_y_filtros` |
+| HU-01 | 1 | 2, 10 | `HumoTests.Inicio_responde_200_en_espanol`, `InicioTests.Inicio_no_muestra_datos_de_demostracion`, `InicioTests.Inicio_tiene_cuatro_accesos_y_enlaces_ins` |
+| HU-02 | 1 | 4 | `PlantillaTests.Menu_tiene_las_secciones_en_orden`, `PlantillaTests.Pagina_inexistente_responde_404_con_emergencias`, `PlantillaTests.Todas_las_paginas_publicas_muestran_emergencias` |
+| HU-03 | 1 | 5 | `CatalogoServiceTests.ListarAsync_busca_en_nombre_comun_y_cientifico`, `CatalogoServiceTests.ListarAsync_filtra_por_nivel_y_busqueda_sin_tildes`, `CatalogoServiceTests.ListarAsync_sin_filtros_devuelve_todas_con_descripcion_de_nivel`, `NormalizadorTextoTests.ParaBusqueda_normaliza`, `SerpientesTests.Catalogo_filtra_por_nivel_y_busqueda`, `SerpientesTests.Catalogo_muestra_seis_especies_y_cinco_niveles` |
+| HU-04 | 1 | 5 | `CatalogoServiceTests.ObtenerAsync_de_otro_grupo_devuelve_null`, `SerpientesTests.Ficha_inexistente_responde_404`, `SerpientesTests.Ficha_muestra_las_tres_pestanas` |
+| HU-05 | 1 | 6 | `EscorpionesAranasTests.Catalogo_vacio_muestra_mensaje_y_filtros`, `EscorpionesAranasTests.Ficha_de_escorpion_inexistente_responde_404`, `EscorpionesAranasTests.Filtro_con_nivel_invalido_no_falla` |
+| HU-06 | 1 | 6 | `EscorpionesAranasTests.Catalogo_vacio_muestra_mensaje_y_filtros`, `EscorpionesAranasTests.Filtro_con_nivel_invalido_no_falla` |
 | HU-07 | 1 | 7 | `PrimerosAuxiliosPrevencionTests.PrimerosAuxilios_muestra_cuatro_pasos_y_listas` |
-| HU-08 | 1 | 8 | `HospitalesTests.*` |
+| HU-08 | 1 | 8 | `HospitalDtoTests.EnlaceComoLlegar_es_null_sin_coordenadas`, `HospitalDtoTests.EnlaceComoLlegar_usa_punto_decimal_aunque_la_cultura_sea_es_CO`, `HospitalDtoTests.EnlaceTelefono_deja_solo_digitos`, `HospitalesTests.Departamento_sin_hospitales_muestra_mensaje`, `HospitalesTests.Filtro_por_departamento_cordoba`, `HospitalesTests.Hospitales_lista_ocho_y_cuenta`, `HospitalesTests.Tarjetas_muestran_antivenenos_y_nivel` |
 | HU-09 | 1 | 7 | `PrimerosAuxiliosPrevencionTests.Prevencion_muestra_campo_y_hogar` |
-| HU-10 | 1 | 9 | `AyudaEducativoTests.CentroAyuda_tiene_tres_pestanas_y_trece_preguntas`, `Guia_de_reporte_tiene_ocho_pasos`, `Glosario_unificado_sin_duplicados` |
-| HU-11 | 1 | 9 | `AyudaEducativoTests.Articulo_inexistente_responde_404` |
-| HU-12 | 1 | 9 | `AyudaServiceTests.CalificarAsync_*`, `AyudaEducativoTests.Cuestionario_post_muestra_puntaje` |
-| HU-13 | 1 | 10 | `InicioTests.Avisos_muestra_solo_vigentes_con_fuente` |
-| HU-14 | 1 | 5 | `SerpientesTests.Contenido_pendiente_muestra_aviso` |
+| HU-10 | 1 | 9 | `AyudaEducativoTests.CentroAyuda_tiene_tres_pestanas_y_trece_preguntas`, `AyudaEducativoTests.Glosario_busca_sin_tildes`, `AyudaEducativoTests.Glosario_unificado_sin_duplicados`, `AyudaEducativoTests.Guia_de_reporte_tiene_ocho_pasos`, `AyudaServiceTests.GlosarioAsync_busca_sin_tildes`, `AyudaServiceTests.PreguntasAsync_ordena_y_busca_en_pregunta_y_respuesta` |
+| HU-11 | 1 | 9 | `AyudaEducativoTests.Articulo_muestra_secciones`, `AyudaEducativoTests.CentroEducativo_lista_articulos_y_cuestionarios`, `AyudaEducativoTests.Contenido_inexistente_responde_404` |
+| HU-12 | 1 | 9 | `AyudaEducativoTests.CentroEducativo_lista_articulos_y_cuestionarios`, `AyudaEducativoTests.Contenido_inexistente_responde_404`, `AyudaEducativoTests.Cuestionario_post_muestra_puntaje`, `AyudaServiceTests.CalificarAsync_cuenta_correctas`, `AyudaServiceTests.CalificarAsync_cuestionario_inexistente_devuelve_null`, `AyudaServiceTests.CalificarAsync_pregunta_sin_responder_cuenta_como_incorrecta` |
+| HU-13 | 1 | 10 | `AvisoServiceTests.VigentesAsync_excluye_vencidos_y_futuros_y_ordena_por_nivel_y_fecha`, `InicioTests.Avisos_muestra_solo_vigentes_con_fuente` |
+| HU-14 | 1 | 3, 5 | `SemillaTests.Semilla_carga_los_conteos_del_prototipo`, `SemillaTests.Semilla_es_idempotente`, `SerpientesTests.Contenido_pendiente_muestra_aviso` |
 | HU-15 | 2 | por definir | por definir |
 | HU-16 a HU-22 | 2 | por definir | por definir |
 | HU-23 a HU-27 | 3 | por definir | por definir |
 | HU-28 a HU-33, HU-35 | 4 | por definir | por definir |
 | HU-34 | 5 | por definir | por definir |
-| RNF-12, RNF-13, RNF-14 | 1 | 2, 4, 10 | `HumoTests.Inicio_responde_200_en_espanol`, `PlantillaTests.Menu_movil_es_accesible`, `InicioTests.Inicio_no_carga_recursos_de_cdn` |
+| RNF-09 | 1 | 9 | `AyudaEducativoTests.Cuestionario_post_muestra_puntaje`, `AyudaEducativoTests.Cuestionario_post_sin_token_es_rechazado` |
+| RNF-11 | 1 | 4 | `PlantillaTests.Menu_movil_es_accesible` |
+| RNF-12 | 1 | 2 | `HumoTests.Inicio_responde_200_en_espanol` |
+| RNF-13 | 1 | 4 | `PlantillaTests.Menu_movil_es_accesible` |
+| RNF-14 | 1 | 10 | `InicioTests.Paginas_no_cargan_recursos_de_cdn` |
+| RNF-15 | 1 | 11 | `herramientas/cobertura.py` en `.github/workflows/ci.yml`: 97,9 % de líneas de la capa de aplicación al cierre del plan 1 |
+| RNF-16 | 1 | 2 | `.github/workflows/ci.yml` en cada cambio |
 
 ## 5. Lista de comprobación de cobertura
 

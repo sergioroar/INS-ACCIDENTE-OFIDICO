@@ -14,7 +14,7 @@ public class CatalogoServiceTests
         Assert.Equal(["Bothrops asper", "Bothrops atrox"], r.Select(e => e.NombreCientifico));
     }
 
-    [Theory] // Foco de revisión 1
+    [Theory] // HU-03, Foco de revisión 1
     [InlineData("CASCABEL", "Crotalus durissus")]
     [InlineData("bothrops a", "Bothrops asper")]
     [InlineData("surucucu", "Lachesis muta")]

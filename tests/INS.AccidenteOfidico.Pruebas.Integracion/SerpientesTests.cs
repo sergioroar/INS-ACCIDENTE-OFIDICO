@@ -39,7 +39,7 @@ public class SerpientesTests
             Assert.Contains(texto, html);
     }
 
-    [Theory] // Foco de revisión 2
+    [Theory] // HU-04, Foco de revisión 2
     [InlineData("/Serpientes/Detalle/999", true)]
     [InlineData("/Serpientes/Detalle/abc", false)]
     public async Task Ficha_inexistente_responde_404(string ruta, bool mensajeDeEspecie)
@@ -51,7 +51,7 @@ public class SerpientesTests
         if (mensajeDeEspecie) Assert.Contains("No encontramos esa especie", doc.Body!.TextContent);
     }
 
-    [Fact] // Foco de revisión 5, HU-33
+    [Fact] // HU-14, Foco de revisión 5
     public async Task Contenido_pendiente_muestra_aviso()
     {
         var html = await (await _fabrica.CreateClient().GetAsync("/Serpientes")).Content.ReadAsStringAsync();

@@ -20,7 +20,7 @@ public class AvisoServiceTests
         VigenteHasta = venceEnDias is { } d ? Ahora.AddDays(d) : null,
     };
 
-    [Fact] // HU-01
+    [Fact] // HU-13
     public async Task VigentesAsync_excluye_vencidos_y_futuros_y_ordena_por_nivel_y_fecha()
     {
         var servicio = new AvisoService(new RepositorioFalso(

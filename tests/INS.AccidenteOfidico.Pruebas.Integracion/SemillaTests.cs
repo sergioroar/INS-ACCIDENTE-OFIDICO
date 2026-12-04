@@ -12,7 +12,7 @@ public class SemillaTests
 
     public SemillaTests(FabricaAplicativo fabrica) => _fabrica = fabrica;
 
-    [Fact]
+    [Fact] // HU-14
     public async Task Semilla_carga_los_conteos_del_prototipo()
     {
         await using var db = _fabrica.CrearDbContext();
@@ -28,7 +28,7 @@ public class SemillaTests
         Assert.True(await db.Especies.AllAsync(e => e.PendienteValidacion));
     }
 
-    [Fact]
+    [Fact] // HU-14
     public async Task Semilla_es_idempotente()
     {
         await using var db = _fabrica.CrearDbContext();

@@ -6,7 +6,7 @@ public class AyudaServiceTests
 {
     private readonly AyudaService _servicio = new(new RepositorioAyudaFalso());
 
-    [Fact] // HU-13
+    [Fact] // HU-12
     public async Task CalificarAsync_cuenta_correctas()
     {
         var r = await _servicio.CalificarAsync(1, new Dictionary<int, char> { [11] = 'B', [12] = 'C', [13] = 'A', [14] = 'C', [15] = 'D' }, default);
@@ -18,7 +18,7 @@ public class AyudaServiceTests
         Assert.False(r.Detalle[2].Correcta);
     }
 
-    [Fact] // HU-13
+    [Fact] // HU-12
     public async Task CalificarAsync_pregunta_sin_responder_cuenta_como_incorrecta()
     {
         var r = await _servicio.CalificarAsync(1, new Dictionary<int, char> { [11] = 'b' }, default);
@@ -28,11 +28,11 @@ public class AyudaServiceTests
         Assert.False(r.Detalle[1].Correcta);
     }
 
-    [Fact] // HU-13
+    [Fact] // HU-12
     public async Task CalificarAsync_cuestionario_inexistente_devuelve_null() =>
         Assert.Null(await _servicio.CalificarAsync(99, new Dictionary<int, char>(), default));
 
-    [Theory] // HU-11, Foco de revisión 1
+    [Theory] // HU-10, Foco de revisión 1
     [InlineData("hemotoxico", null, new[] { "Hemotóxico" })]
     [InlineData("VENENO", null, new[] { "Hemotóxico", "Neurotóxico" })]
     [InlineData(null, "Síntomas", new[] { "Edema" })]
@@ -43,7 +43,7 @@ public class AyudaServiceTests
         Assert.Equal(esperados, r.Select(t => t.Termino));
     }
 
-    [Fact] // HU-12
+    [Fact] // HU-10
     public async Task PreguntasAsync_ordena_y_busca_en_pregunta_y_respuesta()
     {
         Assert.Equal(["¿Cómo evito una mordedura?", "¿Debo succionar el veneno?"], (await _servicio.PreguntasAsync(null, default)).Select(p => p.Pregunta));

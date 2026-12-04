@@ -29,7 +29,7 @@ public class EscorpionesAranasTests
         Assert.Equal(5, doc.QuerySelectorAll("select#nivel option").Length);
     }
 
-    [Theory] // Foco de revisión 3
+    [Theory] // HU-05, HU-06, Foco de revisión 3
     [InlineData("/Escorpiones?nivel=Z")]
     [InlineData("/Escorpiones?nivel=G1")]
     [InlineData("/Escorpiones?nivel=7")]
@@ -42,7 +42,7 @@ public class EscorpionesAranasTests
         Assert.Null(doc.QuerySelector("select#nivel option[selected]:not([value=''])"));
     }
 
-    [Fact] // Foco de revisión 2
+    [Fact] // HU-05, Foco de revisión 2
     public async Task Ficha_de_escorpion_inexistente_responde_404()
     {
         var respuesta = await _fabrica.CreateClient().GetAsync("/Escorpiones/Detalle/1");
