@@ -6,7 +6,7 @@
 | Motor | SQL Server 2022 (esquema `dbo`), acceso con Entity Framework Core 10 |
 | Fuente de verdad | Las migraciones en `src/INS.AccidenteOfidico.Datos/Migraciones` |
 | Script entregable a OTIC | `docs/sql/esquema-aplicativo.sql` (idempotente, generado en CI) |
-| Estado | Plan 1, tareas 3 y 7: modelo de contenidos públicos. Se amplía en la tarea 10 y en los planes 2 y 3 |
+| Estado | Plan 1, tareas 3, 7 y 10: modelo de contenidos públicos. Se amplía en los planes 2 y 3 |
 
 ## 1. Criterios de diseño
 
@@ -75,7 +75,9 @@ erDiagram
     Aviso { int Id PK
             nvarchar Nivel
             nchar2 CodigoDepartamento
-            datetimeoffset Publicado }
+            datetimeoffset Publicado
+            datetimeoffset VigenteHasta
+            nvarchar Fuente }
 ```
 
 `Aviso.CodigoDepartamento` es nulo cuando el aviso es nacional. No lleva llave foránea para que un aviso nacional no dependa de la tabla de geografía.
@@ -154,7 +156,11 @@ Fuente de la semilla: DANE, DIVIPOLA según proyecciones de población municipal
 | Aviso | Titulo, Texto | nvarchar | No | Contenido del aviso |
 | | Nivel | nvarchar(20) | No | Urgente, Media o Info |
 | | CodigoDepartamento | nchar(2) | Sí | Nulo para avisos nacionales |
-| | Publicado | datetimeoffset | No | Fecha de publicación |
+| | Publicado | datetimeoffset | No | Fecha de publicación; un aviso con fecha futura no se muestra todavía |
+| | VigenteHasta | datetimeoffset | Sí | Fin de la vigencia; null si no vence |
+| | Fuente | nvarchar(200) | Sí | Fuente oficial del aviso (boletín, circular, alerta) |
+
+Índice `IX_Aviso_Publicado_VigenteHasta` para la consulta de avisos vigentes.
 
 | ContenidoPagina | Clave | nvarchar(40) | No | Llave primaria: `primeros-auxilios`, `prevencion`, `guia-reporte` |
 | | Json | nvarchar(max) JSON | No | Contenido estructurado de la página (pasos, listas, grupos de medidas) |
@@ -167,7 +173,6 @@ Todas las tablas de contenido tienen `PendienteValidacion bit NOT NULL`.
 
 | Momento | Cambio |
 |---|---|
-| Plan 1, tarea 10 | `Aviso.Fuente` y `Aviso.VigenteHasta` |
 | Plan 2 | Tablas de ASP.NET Core Identity, `Reporte`, `Auditoria`, `AceptacionPolitica` |
 | Plan 3 | Estados de verificación de reportes |
 
