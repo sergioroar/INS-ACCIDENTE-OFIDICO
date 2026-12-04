@@ -13,7 +13,7 @@ public class InicioTests
     public async Task Inicio_tiene_cuatro_accesos_y_enlaces_ins()
     {
         var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync("/"));
-        var accesos = doc.QuerySelectorAll("#contenido .acceso").Select(a => a.GetAttribute("href")).ToArray();
+        var accesos = doc.QuerySelectorAll("#contenido .acceso").Select(a => a.GetAttribute("href") ?? "").ToArray();
         Assert.Equal(["/PrimerosAuxilios", "/Serpientes", "/Hospitales", "/Prevencion"], accesos);
         Assert.NotNull(doc.QuerySelector("#contenido a[href='https://serpientes.ins.gov.co/']"));
         Assert.NotNull(doc.QuerySelector("#contenido a[href='https://ofidismo.ins.gov.co/']"));

@@ -18,6 +18,13 @@ public static class Etiquetas
         _ => categoria.ToString(),
     };
 
+    public static string ClaseAviso(NivelAviso nivel) => nivel switch
+    {
+        NivelAviso.Urgente => "aviso--urgente",
+        NivelAviso.Media => "aviso--media",
+        _ => "aviso--info",
+    };
+
     public static string ImagenGenerica(GrupoAnimal grupo) => grupo switch
     {
         GrupoAnimal.Escorpion => "/img/escorpion-generico.svg",

@@ -147,3 +147,18 @@ span.nivel--bajo { background: var(--verde-claro); color: var(--verde); }
 .opcion input { width: 1.2rem; height: 1.2rem; }
 .resultado { font-size: 1.25rem; font-weight: 700; color: var(--verde); }
 .resultado__detalle { padding-left: 1.2rem; display: grid; gap: .5rem; }
+
+/* Inicio */
+.portada h1 { font-size: 1.8rem; }
+.accesos { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin: 1.25rem 0; }
+.acceso { display: flex; flex-direction: column; gap: .25rem; padding: 1rem; background: #fff; border: 1px solid var(--borde); border-left: 6px solid var(--verde); border-radius: var(--radio); text-decoration: none; color: var(--tinta); min-height: 44px; }
+.acceso strong { color: var(--verde); font-size: 1.1rem; }
+.acceso--urgente { border-left-color: var(--rojo); }
+.acceso--urgente strong { color: var(--rojo); }
+.avisos__lista { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.aviso h3 { margin: .25rem 0; font-size: 1.05rem; }
+.aviso__cabecera { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0; color: var(--gris); font-size: .85rem; }
+.aviso__fuente { font-size: .85rem; color: var(--gris); margin-bottom: 0; }
+.aviso--urgente { border-left: 4px solid var(--rojo); }
+.aviso--media { border-left: 4px solid var(--ambar); }
+.aviso--info { border-left: 4px solid var(--verde); }

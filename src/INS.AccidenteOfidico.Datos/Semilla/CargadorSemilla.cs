@@ -161,6 +161,8 @@ public static class CargadorSemilla
                     Texto = a.Texto,
                     CodigoDepartamento = a.Departamento,
                     Publicado = a.Publicado,
+                    VigenteHasta = a.VigenteHasta,
+                    Fuente = a.Fuente,
                     PendienteValidacion = a.PendienteValidacion,
                 });
             }
@@ -207,5 +209,5 @@ public static class CargadorSemilla
 
     private sealed record PreguntaCuestionarioJson(string Pregunta, List<string> Opciones, string Correcta, string Explicacion);
 
-    private sealed record AvisoJson(string Titulo, string Nivel, string Texto, string? Departamento, DateTimeOffset Publicado, bool PendienteValidacion);
+    private sealed record AvisoJson(string Titulo, string Nivel, string Texto, string? Departamento, string? Fuente, DateTimeOffset Publicado, DateTimeOffset? VigenteHasta, bool PendienteValidacion);
 }

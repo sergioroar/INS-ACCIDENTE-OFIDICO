@@ -67,6 +67,8 @@ public class AvisoConfiguracion : IEntityTypeConfiguration<Aviso>
     public void Configure(EntityTypeBuilder<Aviso> b)
     {
         b.ToTable("Aviso");
+        b.Property(x => x.Fuente).HasMaxLength(200);
+        b.HasIndex(x => new { x.Publicado, x.VigenteHasta });
         b.Property(x => x.Titulo).HasMaxLength(120);
         b.Property(x => x.Texto).HasMaxLength(600);
         b.Property(x => x.CodigoDepartamento).HasMaxLength(2).IsFixedLength();

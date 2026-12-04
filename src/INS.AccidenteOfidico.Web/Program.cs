@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
+using INS.AccidenteOfidico.Aplicacion.Avisos;
 using INS.AccidenteOfidico.Aplicacion.Ayuda;
 using INS.AccidenteOfidico.Aplicacion.Catalogo;
 using INS.AccidenteOfidico.Aplicacion.Contenido;
@@ -28,6 +29,9 @@ builder.Services.AddScoped<IHospitalRepositorio, HospitalRepositorio>();
 builder.Services.AddScoped<IHospitalService, HospitalService>();
 builder.Services.AddScoped<IAyudaRepositorio, AyudaRepositorio>();
 builder.Services.AddScoped<IAyudaService, AyudaService>();
+builder.Services.AddScoped<IAvisoRepositorio, AvisoRepositorio>();
+builder.Services.AddScoped<IAvisoService, AvisoService>();
+builder.Services.AddSingleton(TimeProvider.System);
 
 var app = builder.Build();
 

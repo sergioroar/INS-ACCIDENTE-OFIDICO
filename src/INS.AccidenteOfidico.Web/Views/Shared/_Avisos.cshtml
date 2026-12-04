@@ -1,0 +1,33 @@
+@model IReadOnlyList<INS.AccidenteOfidico.Aplicacion.Avisos.AvisoDto>
+@{
+    var cultura = System.Globalization.CultureInfo.GetCultureInfo("es-CO");
+    var zona = TimeZoneInfo.FindSystemTimeZoneById(OperatingSystem.IsWindows() ? "SA Pacific Standard Time" : "America/Bogota");
+}
+@if (Model.Count > 0)
+{
+    <section class="avisos" aria-labelledby="titulo-avisos">
+        <h2 id="titulo-avisos">Avisos</h2>
+        <ul class="avisos__lista">
+            @foreach (var a in Model)
+            {
+                var fecha = TimeZoneInfo.ConvertTime(a.Publicado, zona);
+                <li class="aviso caja @Etiquetas.ClaseAviso(a.Nivel)">
+                    <p class="aviso__cabecera">
+                        <span class="etiqueta">@(a.Nivel == INS.AccidenteOfidico.Dominio.NivelAviso.Info ? "Información" : a.Nivel.ToString())</span>
+                        <time datetime="@a.Publicado.ToString("O")">@fecha.ToString("d 'de' MMMM 'de' yyyy", cultura)</time>
+                        @if (a.Departamento is not null)
+                        {
+                            <span>· @a.Departamento</span>
+                        }
+                    </p>
+                    <h3>@a.Titulo</h3>
+                    <p>@a.Texto</p>
+                    @if (a.Fuente is not null)
+                    {
+                        <p class="aviso__fuente">Fuente: @a.Fuente</p>
+                    }
+                </li>
+            }
+        </ul>
+    </section>
+}
