@@ -11,9 +11,7 @@ namespace INS.AccidenteOfidico.Pruebas.Integracion;
 /// </summary>
 public class FabricaAplicativo : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    private readonly MsSqlContainer _sql = new MsSqlBuilder()
-        .WithImage("mcr.microsoft.com/mssql/server:2022-latest")
-        .Build();
+    private readonly MsSqlContainer _sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
 
     /// <summary>Ruta absoluta de src/INS.AccidenteOfidico.Datos/Semilla.</summary>
     public string RutaSemilla { get; } = UbicarRutaSemilla();
