@@ -7,7 +7,7 @@
 <h1>@Model.Titulo</h1>
 <p class="introduccion">@Model.Descripcion</p>
 <partial name="_AvisoValidacion" model="Model.PendienteValidacion" />
-<form method="post" action="/CentroEducativo/Cuestionario/@Model.Id" class="cuestionario">
+<form method="post" action="/CentroEducativo/Cuestionario/@Model.Id" asp-antiforgery="true" class="cuestionario">
     @foreach (var p in Model.Preguntas)
     {
         <fieldset class="pregunta-cuestionario caja">
