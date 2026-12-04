@@ -52,7 +52,10 @@ public class InicioTests
     public async Task Paginas_no_cargan_recursos_de_cdn(string ruta)
     {
         var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync(ruta));
-        Assert.Empty(doc.QuerySelectorAll("script[src]").Where(s => s.GetAttribute("src")!.StartsWith("http") || s.GetAttribute("src")!.StartsWith("//")));
-        Assert.Empty(doc.QuerySelectorAll("link[href]").Where(l => l.GetAttribute("href")!.StartsWith("http") || l.GetAttribute("href")!.StartsWith("//")));
+        var recursos = doc.QuerySelectorAll("script[src]").Select(s => s.GetAttribute("src") ?? "")
+            .Concat(doc.QuerySelectorAll("link[href]").Select(l => l.GetAttribute("href") ?? ""))
+            .ToList();
+        Assert.NotEmpty(recursos);
+        Assert.DoesNotContain(recursos, r => r.StartsWith("http", StringComparison.OrdinalIgnoreCase) || r.StartsWith("//"));
     }
 }
