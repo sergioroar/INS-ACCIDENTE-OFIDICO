@@ -1,0 +1,32 @@
+@model INS.AccidenteOfidico.Aplicacion.Contenido.PrevencionDto
+@{
+    ViewData["Title"] = "Prevención";
+}
+<h1>Prevención del accidente ofídico</h1>
+@foreach (var d in Model.Destacado)
+{
+    <p class="introduccion">@d</p>
+}
+<partial name="_AvisoValidacion" model="Model.PendienteValidacion" />
+
+@foreach (var ambito in new[] { Model.Campo, Model.Hogar })
+{
+    <section class="ambito">
+        <h2>@ambito.Titulo</h2>
+        <p>@ambito.Descripcion</p>
+        <div class="grupos">
+            @foreach (var g in ambito.Grupos)
+            {
+                <div class="caja grupo-medidas">
+                    <h3>@g.Titulo</h3>
+                    <ul>@foreach (var m in g.Medidas) { <li>@m</li> }</ul>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<aside class="caja caja--recuerde" aria-label="Recuerde">
+    <h2>Recuerde</h2>
+    <p>@Model.Recuerde</p>
+</aside>

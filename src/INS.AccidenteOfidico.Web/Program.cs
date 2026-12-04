@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using INS.AccidenteOfidico.Aplicacion.Catalogo;
+using INS.AccidenteOfidico.Aplicacion.Contenido;
 using INS.AccidenteOfidico.Datos;
 using INS.AccidenteOfidico.Datos.Repositorios;
 using Microsoft.AspNetCore.Localization;
@@ -17,6 +18,8 @@ builder.Services.AddDbContext<AplicativoDbContext>(o =>
     o.UseSqlServer(builder.Configuration.GetConnectionString("Aplicativo")));
 builder.Services.AddScoped<IEspecieRepositorio, EspecieRepositorio>();
 builder.Services.AddScoped<ICatalogoService, CatalogoService>();
+builder.Services.AddScoped<IContenidoRepositorio, ContenidoRepositorio>();
+builder.Services.AddScoped<IContenidoService, ContenidoService>();
 
 var app = builder.Build();
 

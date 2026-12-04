@@ -1,0 +1,46 @@
+@model INS.AccidenteOfidico.Aplicacion.Contenido.PrimerosAuxiliosDto
+@{
+    ViewData["Title"] = "Primeros auxilios";
+}
+<h1>Primeros auxilios ante una mordedura de serpiente</h1>
+<p class="alerta" role="alert">@Model.Mensaje</p>
+<partial name="_AvisoValidacion" model="Model.PendienteValidacion" />
+
+<section aria-labelledby="titulo-pasos">
+    <h2 id="titulo-pasos">Qué hacer, paso a paso</h2>
+    <ol class="pasos">
+        @foreach (var p in Model.Pasos)
+        {
+            <li class="paso">
+                <h3>@p.Titulo</h3>
+                <p>@p.Texto</p>
+            </li>
+        }
+    </ol>
+</section>
+
+<div class="dos-columnas">
+    <section class="caja caja--si" aria-labelledby="titulo-hacer">
+        <h2 id="titulo-hacer">Sí haga</h2>
+        <ul class="lista-hacer">@foreach (var x in Model.Hacer) { <li>@x</li> }</ul>
+    </section>
+    <section class="caja caja--no" aria-labelledby="titulo-no-hacer">
+        <h2 id="titulo-no-hacer">No haga</h2>
+        <ul class="lista-no-hacer">@foreach (var x in Model.NoHacer) { <li>@x</li> }</ul>
+    </section>
+</div>
+
+<section aria-labelledby="titulo-sintomas">
+    <h2 id="titulo-sintomas">Síntomas de alarma</h2>
+    <div class="dos-columnas">
+        <div>
+            <h3>Locales</h3>
+            <ul class="sintomas-locales">@foreach (var x in Model.SintomasLocales) { <li>@x</li> }</ul>
+        </div>
+        <div>
+            <h3>En todo el cuerpo</h3>
+            <ul class="sintomas-sistemicos">@foreach (var x in Model.SintomasSistemicos) { <li>@x</li> }</ul>
+        </div>
+    </div>
+</section>
+<p><a class="boton" href="/Hospitales">Buscar hospital con antiveneno</a></p>

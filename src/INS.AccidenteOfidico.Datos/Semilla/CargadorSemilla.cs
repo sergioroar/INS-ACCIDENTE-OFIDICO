@@ -142,6 +142,14 @@ public static class CargadorSemilla
             await db.SaveChangesAsync(ct);
         }
 
+        if (!await db.ContenidosPagina.AnyAsync(ct))
+        {
+            using var paginas = JsonDocument.Parse(File.ReadAllText(Path.Combine(rutaSemilla, "contenido-paginas.json"), Encoding.UTF8));
+            foreach (var pagina in paginas.RootElement.EnumerateObject())
+                db.ContenidosPagina.Add(new ContenidoPagina { Clave = pagina.Name, Json = pagina.Value.GetRawText(), PendienteValidacion = true });
+            await db.SaveChangesAsync(ct);
+        }
+
         if (!await db.Avisos.AnyAsync(ct))
         {
             foreach (var a in Leer<List<AvisoJson>>(rutaSemilla, "avisos.json"))

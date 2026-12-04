@@ -108,3 +108,17 @@ span.nivel--bajo { background: var(--verde-claro); color: var(--verde); }
 .datos dd { margin: 0; }
 .boton--secundario { background: #fff; color: var(--verde); border: 2px solid var(--verde); }
 @media (min-width: 48rem) { .ficha__encabezado { grid-template-columns: 2fr 3fr; align-items: start; } }
+
+/* Páginas informativas */
+.alerta { background: #fdecea; color: var(--rojo); border-left: 4px solid var(--rojo); padding: .75rem; border-radius: 4px; font-weight: 600; }
+.pasos { list-style: none; counter-reset: paso; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.paso { counter-increment: paso; background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: .75rem; }
+.paso h3::before { content: counter(paso) ". "; color: var(--rojo); }
+.paso h3 { margin: 0 0 .25rem; }
+.dos-columnas { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin: 1rem 0; }
+.caja { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: .75rem 1rem; }
+.caja--si { border-top: 4px solid var(--verde); }
+.caja--no { border-top: 4px solid var(--rojo); }
+.caja--recuerde { background: var(--verde-claro); border-color: var(--verde); margin-top: 1.5rem; }
+.grupos { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.grupo-medidas h3 { margin-top: 0; font-size: 1.05rem; }

@@ -15,6 +15,7 @@ public class AplicativoDbContext(DbContextOptions<AplicativoDbContext> options) 
     public DbSet<PreguntaFrecuente> PreguntasFrecuentes => Set<PreguntaFrecuente>();
     public DbSet<Cuestionario> Cuestionarios => Set<Cuestionario>();
     public DbSet<Aviso> Avisos => Set<Aviso>();
+    public DbSet<ContenidoPagina> ContenidosPagina => Set<ContenidoPagina>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
