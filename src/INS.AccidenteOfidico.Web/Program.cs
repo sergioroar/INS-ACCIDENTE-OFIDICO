@@ -1,9 +1,13 @@
 using System.Globalization;
+using INS.AccidenteOfidico.Datos;
 using Microsoft.AspNetCore.Localization;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<AplicativoDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("Aplicativo")));
 
 var app = builder.Build();
 

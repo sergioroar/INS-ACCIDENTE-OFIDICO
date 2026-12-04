@@ -1,0 +1,49 @@
+# Genera migraciones de EF Core en CI, porque la red de desarrollo no alcanza NuGet.
+# Se activa con un commit cuyo mensaje contenga [migracion:Nombre].
+# Agrega la migración, regenera el script SQL idempotente y lo sube a la misma rama.
+name: Migracion
+
+on:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  migracion:
+    if: contains(github.event.head_commit.message, '[migracion:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Instalar dotnet-ef
+        run: dotnet tool install --global dotnet-ef --version 10.0.15
+      - name: Nombre de la migración
+        id: nombre
+        env:
+          MENSAJE: ${{ github.event.head_commit.message }}
+        run: |
+          nombre=$(printf '%s' "$MENSAJE" | grep -oE '\[migracion:[A-Za-z0-9_]+\]' | head -1 | sed -E 's/\[migracion:([A-Za-z0-9_]+)\]/\1/')
+          test -n "$nombre"
+          echo "valor=$nombre" >> "$GITHUB_OUTPUT"
+      - name: Agregar migración
+        run: |
+          dotnet ef migrations add "${{ steps.nombre.outputs.valor }}" \
+            -p src/INS.AccidenteOfidico.Datos -s src/INS.AccidenteOfidico.Datos -o Migraciones
+      - name: Script SQL idempotente
+        run: |
+          mkdir -p docs/sql
+          dotnet ef migrations script --idempotent \
+            -p src/INS.AccidenteOfidico.Datos -s src/INS.AccidenteOfidico.Datos -o docs/sql/esquema-aplicativo.sql
+      - name: Subir
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/INS.AccidenteOfidico.Datos/Migraciones docs/sql
+          git commit -m "chore: migración ${{ steps.nombre.outputs.valor }} y script SQL generados en CI"
+          git push
