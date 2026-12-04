@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\INS.AccidenteOfidico.Aplicacion\INS.AccidenteOfidico.Aplicacion.csproj" />
+    <ProjectReference Include="..\INS.AccidenteOfidico.Dominio\INS.AccidenteOfidico.Dominio.csproj" />
+  </ItemGroup>
+</Project>
