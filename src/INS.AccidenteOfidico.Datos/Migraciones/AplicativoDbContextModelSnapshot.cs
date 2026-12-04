@@ -85,6 +85,10 @@ namespace INS.AccidenteOfidico.Datos.Migraciones
                         .HasColumnType("nchar(2)")
                         .IsFixedLength();
 
+                    b.Property<string>("Fuente")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
                     b.Property<string>("Nivel")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -106,7 +110,12 @@ namespace INS.AccidenteOfidico.Datos.Migraciones
                         .HasMaxLength(120)
                         .HasColumnType("nvarchar(120)");
 
+                    b.Property<DateTimeOffset?>("VigenteHasta")
+                        .HasColumnType("datetimeoffset");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("Publicado", "VigenteHasta");
 
                     b.ToTable("Aviso", "dbo");
                 });

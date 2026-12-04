@@ -323,3 +323,40 @@ END;
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261204135446_AvisosVigencia'
+)
+BEGIN
+    ALTER TABLE [dbo].[Aviso] ADD [Fuente] nvarchar(200) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261204135446_AvisosVigencia'
+)
+BEGIN
+    ALTER TABLE [dbo].[Aviso] ADD [VigenteHasta] datetimeoffset NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261204135446_AvisosVigencia'
+)
+BEGIN
+    CREATE INDEX [IX_Aviso_Publicado_VigenteHasta] ON [dbo].[Aviso] ([Publicado], [VigenteHasta]);
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261204135446_AvisosVigencia'
+)
+BEGIN
+    INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20261204135446_AvisosVigencia', N'10.0.15');
+END;
+
+COMMIT;
+GO
+
