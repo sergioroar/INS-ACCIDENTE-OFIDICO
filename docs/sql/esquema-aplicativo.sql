@@ -297,3 +297,29 @@ END;
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261204132849_ContenidoPaginas'
+)
+BEGIN
+    CREATE TABLE [dbo].[ContenidoPagina] (
+        [Clave] nvarchar(40) NOT NULL,
+        [Json] nvarchar(max) NOT NULL,
+        [PendienteValidacion] bit NOT NULL,
+        CONSTRAINT [PK_ContenidoPagina] PRIMARY KEY ([Clave])
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261204132849_ContenidoPaginas'
+)
+BEGIN
+    INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20261204132849_ContenidoPaginas', N'10.0.15');
+END;
+
+COMMIT;
+GO
+

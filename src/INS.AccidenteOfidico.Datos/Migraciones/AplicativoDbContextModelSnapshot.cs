@@ -111,6 +111,24 @@ namespace INS.AccidenteOfidico.Datos.Migraciones
                     b.ToTable("Aviso", "dbo");
                 });
 
+            modelBuilder.Entity("INS.AccidenteOfidico.Dominio.ContenidoPagina", b =>
+                {
+                    b.Property<string>("Clave")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("Json")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PendienteValidacion")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Clave");
+
+                    b.ToTable("ContenidoPagina", "dbo");
+                });
+
             modelBuilder.Entity("INS.AccidenteOfidico.Dominio.Cuestionario", b =>
                 {
                     b.Property<int>("Id")
