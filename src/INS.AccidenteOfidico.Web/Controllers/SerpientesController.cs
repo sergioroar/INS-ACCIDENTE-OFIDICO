@@ -14,6 +14,6 @@ public class SerpientesController(ICatalogoService catalogo) : CatalogoControlle
     public async Task<IActionResult> Detalle(int id, CancellationToken ct)
     {
         var especie = await Catalogo.ObtenerAsync(GrupoAnimal.Serpiente, id, ct);
-        return especie is null ? NotFound(View("NoEncontrado", "No encontramos esa especie")) : View(especie);
+        return especie is null ? NoEncontrado("No encontramos esa especie") : View(especie);
     }
 }
