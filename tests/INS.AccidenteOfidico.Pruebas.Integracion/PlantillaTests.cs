@@ -50,4 +50,13 @@ public class PlantillaTests
         ];
         Assert.Equal(esperados, textos);
     }
+
+    [Theory] // HU-02, Foco de revisión 2
+    [InlineData("/Error/200")]
+    [InlineData("/Error/999")]
+    public async Task Pagina_de_error_con_codigo_no_valido_responde_404(string ruta)
+    {
+        var respuesta = await _fabrica.CreateClient().GetAsync(ruta);
+        Assert.Equal(HttpStatusCode.NotFound, respuesta.StatusCode);
+    }
 }
