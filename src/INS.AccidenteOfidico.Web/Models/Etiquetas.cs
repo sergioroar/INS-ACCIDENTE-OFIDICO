@@ -11,6 +11,13 @@ public static class Etiquetas
         _ => nivel.ToString(),
     };
 
+    public static string Categoria(CategoriaPregunta categoria) => categoria switch
+    {
+        CategoriaPregunta.Prevencion => "Prevención",
+        CategoriaPregunta.Identificacion => "Identificación",
+        _ => categoria.ToString(),
+    };
+
     public static string ImagenGenerica(GrupoAnimal grupo) => grupo switch
     {
         GrupoAnimal.Escorpion => "/img/escorpion-generico.svg",

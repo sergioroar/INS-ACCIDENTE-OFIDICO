@@ -1,0 +1,26 @@
+@model INS.AccidenteOfidico.Aplicacion.Ayuda.CuestionarioDto
+@{
+    ViewData["Title"] = Model.Titulo;
+    var letras = new[] { 'A', 'B', 'C', 'D', 'E', 'F' };
+}
+<p><a href="/CentroEducativo?pestana=cuestionarios">← Volver a los cuestionarios</a></p>
+<h1>@Model.Titulo</h1>
+<p class="introduccion">@Model.Descripcion</p>
+<partial name="_AvisoValidacion" model="Model.PendienteValidacion" />
+<form method="post" action="/CentroEducativo/Cuestionario/@Model.Id" class="cuestionario">
+    @foreach (var p in Model.Preguntas)
+    {
+        <fieldset class="pregunta-cuestionario caja">
+            <legend>@p.Orden. @p.Enunciado</legend>
+            @for (var i = 0; i < p.Opciones.Count && i < letras.Length; i++)
+            {
+                var idCampo = $"p{p.Id}-{letras[i]}";
+                <div class="opcion">
+                    <input type="radio" id="@idCampo" name="respuestas[@p.Id]" value="@letras[i]" />
+                    <label for="@idCampo">@letras[i]. @p.Opciones[i]</label>
+                </div>
+            }
+        </fieldset>
+    }
+    <button class="boton" type="submit">Calificar</button>
+</form>

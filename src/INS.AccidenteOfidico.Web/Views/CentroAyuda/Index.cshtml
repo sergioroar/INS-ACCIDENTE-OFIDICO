@@ -1,0 +1,74 @@
+@model CentroAyudaViewModel
+@{
+    ViewData["Title"] = "Centro de ayuda";
+}
+<h1>Centro de ayuda</h1>
+<p class="introduccion">Términos, respuestas a las dudas más comunes y cómo reportar un accidente.</p>
+<nav aria-label="Secciones del centro de ayuda">
+    <partial name="_PestanasServidor" model="(CentroAyudaViewModel.Pestanas, Model.Pestana, "/CentroAyuda")" />
+</nav>
+
+@if (Model.Pestana != "guia")
+{
+    <form class="filtro" method="get" action="/CentroAyuda" role="search">
+        <input type="hidden" name="pestana" value="@Model.Pestana" />
+        <div class="filtro__campo">
+            <label for="q">Buscar</label>
+            <input id="q" name="q" type="search" value="@Model.Busqueda" placeholder="@(Model.Pestana == "glosario" ? "Ej.: hemotóxico" : "Ej.: torniquete")" />
+        </div>
+        <button class="boton" type="submit">Buscar</button>
+    </form>
+}
+
+@switch (Model.Pestana)
+{
+    case "preguntas":
+        <partial name="_AvisoValidacion" model="Model.Preguntas.Any(p => p.PendienteValidacion)" />
+        if (Model.Preguntas.Count == 0)
+        {
+            <p class="catalogo__vacio" role="status">No encontramos preguntas con ese texto.</p>
+        }
+        foreach (var grupo in Model.Preguntas.GroupBy(p => p.Categoria))
+        {
+            <section class="grupo-preguntas">
+                <h2>@Etiquetas.Categoria(grupo.Key)</h2>
+                @foreach (var p in grupo)
+                {
+                    <details class="pregunta-frecuente caja">
+                        <summary>@p.Pregunta</summary>
+                        <p>@p.Respuesta</p>
+                    </details>
+                }
+            </section>
+        }
+        break;
+    case "guia":
+        <h2>Cómo reportar un accidente</h2>
+        <p>Primero su seguridad y la atención médica; el reporte se hace después, desde un lugar seguro.</p>
+        <ol class="pasos">
+            @foreach (var p in Model.Guia)
+            {
+                <li class="paso"><h3>@p.Titulo</h3><p>@p.Texto</p></li>
+            }
+        </ol>
+        break;
+    default:
+        <partial name="_AvisoValidacion" model="Model.Glosario.Any(t => t.PendienteValidacion)" />
+        if (Model.Glosario.Count == 0)
+        {
+            <p class="catalogo__vacio" role="status">No encontramos términos con ese texto.</p>
+        }
+        else
+        {
+            <dl class="glosario">
+                @foreach (var t in Model.Glosario)
+                {
+                    <div class="termino caja">
+                        <dt>@t.Termino</dt>
+                        <dd><span class="etiqueta">@t.Categoria</span> @t.Definicion</dd>
+                    </div>
+                }
+            </dl>
+        }
+        break;
+}

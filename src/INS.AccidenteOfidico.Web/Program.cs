@@ -1,18 +1,21 @@
 using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
+using INS.AccidenteOfidico.Aplicacion.Ayuda;
 using INS.AccidenteOfidico.Aplicacion.Catalogo;
 using INS.AccidenteOfidico.Aplicacion.Contenido;
 using INS.AccidenteOfidico.Aplicacion.Hospitales;
 using INS.AccidenteOfidico.Datos;
 using INS.AccidenteOfidico.Datos.Repositorios;
 using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.WebEncoders;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+// Todo POST exige token antifalsificación (RNF-09).
+builder.Services.AddControllersWithViews(o => o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 // Las tildes y eñes se escriben tal cual en el HTML, no como entidades numéricas.
 builder.Services.Configure<WebEncoderOptions>(o => o.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
 builder.Services.AddDbContext<AplicativoDbContext>(o =>
@@ -23,6 +26,8 @@ builder.Services.AddScoped<IContenidoRepositorio, ContenidoRepositorio>();
 builder.Services.AddScoped<IContenidoService, ContenidoService>();
 builder.Services.AddScoped<IHospitalRepositorio, HospitalRepositorio>();
 builder.Services.AddScoped<IHospitalService, HospitalService>();
+builder.Services.AddScoped<IAyudaRepositorio, AyudaRepositorio>();
+builder.Services.AddScoped<IAyudaService, AyudaService>();
 
 var app = builder.Build();
 

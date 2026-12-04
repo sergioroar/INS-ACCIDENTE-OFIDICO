@@ -6,17 +6,9 @@ using Microsoft.AspNetCore.Mvc;
 namespace INS.AccidenteOfidico.Web.Controllers;
 
 /// <summary>Comportamiento común de los catálogos públicos.</summary>
-public abstract class CatalogoControllerBase(ICatalogoService catalogo) : Controller
+public abstract class CatalogoControllerBase(ICatalogoService catalogo) : ControladorBase
 {
     protected ICatalogoService Catalogo => catalogo;
-
-    /// <summary>Página 404 con la plantilla completa y el mensaje dado.</summary>
-    protected ViewResult NoEncontrado(string mensaje)
-    {
-        var vista = View("NoEncontrado", mensaje);
-        vista.StatusCode = StatusCodes.Status404NotFound;
-        return vista;
-    }
 
     protected async Task<IActionResult> FichaAsync(GrupoAnimal grupo, int id, CancellationToken ct)
     {

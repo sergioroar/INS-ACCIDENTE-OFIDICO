@@ -7,6 +7,7 @@ public class ContenidoService(IContenidoRepositorio repositorio) : IContenidoSer
 {
     public const string ClavePrimerosAuxilios = "primeros-auxilios";
     public const string ClavePrevencion = "prevencion";
+    public const string ClaveGuiaReporte = "guia-reporte";
 
     public async Task<PrimerosAuxiliosDto> PrimerosAuxiliosAsync(CancellationToken ct)
     {
@@ -34,6 +35,15 @@ public class ContenidoService(IContenidoRepositorio repositorio) : IContenidoSer
             Ambito(r.GetProperty("hogar")),
             r.GetProperty("recuerde").GetString() ?? "",
             pagina.PendienteValidacion);
+    }
+
+    public async Task<IReadOnlyList<PasoDto>> GuiaReporteAsync(CancellationToken ct)
+    {
+        var pagina = await ObtenerAsync(ClaveGuiaReporte, ct);
+        using var doc = JsonDocument.Parse(pagina.Json);
+        return doc.RootElement.EnumerateArray()
+            .Select(p => new PasoDto(p.GetProperty("titulo").GetString() ?? "", p.GetProperty("texto").GetString() ?? ""))
+            .ToList();
     }
 
     private async Task<ContenidoPagina> ObtenerAsync(string clave, CancellationToken ct) =>
