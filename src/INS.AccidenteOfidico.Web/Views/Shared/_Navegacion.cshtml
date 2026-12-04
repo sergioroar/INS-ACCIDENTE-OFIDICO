@@ -1,0 +1,26 @@
+@{
+    var actual = ViewContext.RouteData.Values["controller"]?.ToString();
+    (string Texto, string Controlador)[] secciones =
+    [
+        ("Inicio", "Inicio"),
+        ("Serpientes", "Serpientes"),
+        ("Escorpiones", "Escorpiones"),
+        ("Arañas", "Aranas"),
+        ("Primeros auxilios", "PrimerosAuxilios"),
+        ("Hospitales", "Hospitales"),
+        ("Prevención", "Prevencion"),
+        ("Centro de ayuda", "Ayuda"),
+        ("Centro educativo", "Educacion"),
+    ];
+}
+<nav id="menu-principal" class="menu" aria-label="Menú principal">
+    <ul class="menu__lista">
+        @foreach (var (texto, controlador) in secciones)
+        {
+            var esActual = string.Equals(actual, controlador, StringComparison.OrdinalIgnoreCase);
+            <li><a class="menu__enlace" href="@(controlador == "Inicio" ? "/" : "/" + controlador)" aria-current="@(esActual ? "page" : null)">@texto</a></li>
+        }
+        <li><a class="menu__enlace menu__enlace--externo" href="https://serpientes.ins.gov.co/" rel="noopener" target="_blank">Libro digital</a></li>
+        <li><a class="menu__enlace menu__enlace--externo" href="https://ofidismo.ins.gov.co/" rel="noopener" target="_blank">Geovisor</a></li>
+    </ul>
+</nav>

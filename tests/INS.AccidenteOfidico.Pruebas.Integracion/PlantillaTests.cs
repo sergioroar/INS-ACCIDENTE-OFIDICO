@@ -9,7 +9,7 @@ public class PlantillaTests
 
     public PlantillaTests(FabricaAplicativo fabrica) => _fabrica = fabrica;
 
-    [Theory] // HU-02, RNF-05
+    [Theory] // HU-02
     [MemberData(nameof(RutasPublicas.Datos), MemberType = typeof(RutasPublicas))]
     public async Task Todas_las_paginas_publicas_muestran_emergencias(string ruta)
     {
@@ -30,7 +30,7 @@ public class PlantillaTests
         Assert.NotNull(doc.QuerySelector("a[href='tel:018000916012']"));
     }
 
-    [Fact] // Foco de revisión 4, RNF-09
+    [Fact] // Foco de revisión 4, RNF-11, RNF-13
     public async Task Menu_movil_es_accesible()
     {
         var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync("/"));

@@ -25,6 +25,8 @@ if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Pruebas"
     app.UseHsts();
 }
 
+app.UseStatusCodePagesWithReExecute("/Error/{0}");
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
