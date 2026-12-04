@@ -14,6 +14,6 @@ public class AvisoRepositorio(AplicativoDbContext db) : IAvisoRepositorio
             from d in ds.DefaultIfEmpty()
             select new { Aviso = a, Departamento = d == null ? null : d.Nombre })
             .ToListAsync(ct);
-        return filas.Select(f => (f.Aviso, f.Departamento)).ToList();
+        return filas.Select(f => (f.Aviso, (string?)f.Departamento)).ToList();
     }
 }
