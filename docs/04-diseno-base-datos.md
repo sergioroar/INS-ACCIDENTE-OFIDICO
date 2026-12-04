@@ -6,7 +6,7 @@
 | Motor | SQL Server 2022 (esquema `dbo`), acceso con Entity Framework Core 10 |
 | Fuente de verdad | Las migraciones en `src/INS.AccidenteOfidico.Datos/Migraciones` |
 | Script entregable a OTIC | `docs/sql/esquema-aplicativo.sql` (idempotente, generado en CI) |
-| Estado | Plan 1, tarea 3: modelo de contenidos públicos. Se amplía en las tareas 7 y 10 y en los planes 2 y 3 |
+| Estado | Plan 1, tareas 3 y 7: modelo de contenidos públicos. Se amplía en la tarea 10 y en los planes 2 y 3 |
 
 ## 1. Criterios de diseño
 
@@ -28,6 +28,9 @@ erDiagram
     Hospital ||--o{ HospitalAntiveneno : dispone
     Cuestionario ||--o{ PreguntaCuestionario : contiene
     Departamento |o--o{ Aviso : "dirigido a"
+    ContenidoPagina { nvarchar Clave PK
+                      json Json
+                      bit PendienteValidacion }
 
     Departamento { nchar2 Codigo PK
                    nvarchar Nombre }
@@ -153,13 +156,17 @@ Fuente de la semilla: DANE, DIVIPOLA según proyecciones de población municipal
 | | CodigoDepartamento | nchar(2) | Sí | Nulo para avisos nacionales |
 | | Publicado | datetimeoffset | No | Fecha de publicación |
 
+| ContenidoPagina | Clave | nvarchar(40) | No | Llave primaria: `primeros-auxilios`, `prevencion`, `guia-reporte` |
+| | Json | nvarchar(max) JSON | No | Contenido estructurado de la página (pasos, listas, grupos de medidas) |
+
 Todas las tablas de contenido tienen `PendienteValidacion bit NOT NULL`.
+
+`ContenidoPagina` guarda en JSON las páginas cuya estructura es fija pero cuyo texto edita la Dirección de Producción. El servicio `ContenidoService` las convierte en objetos tipados; el editor del plan 4 validará el JSON contra la misma estructura antes de guardar.
 
 ## 4. Ampliaciones previstas
 
 | Momento | Cambio |
 |---|---|
-| Plan 1, tarea 7 | Tabla `ContenidoPagina` para primeros auxilios, prevención y guía de reporte |
 | Plan 1, tarea 10 | `Aviso.Fuente` y `Aviso.VigenteHasta` |
 | Plan 2 | Tablas de ASP.NET Core Identity, `Reporte`, `Auditoria`, `AceptacionPolitica` |
 | Plan 3 | Estados de verificación de reportes |
