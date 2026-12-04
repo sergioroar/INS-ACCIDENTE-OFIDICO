@@ -2,7 +2,7 @@
 
 **Fecha:** 3 de diciembre de 2026
 **Autor:** Sergio Daniel Sánchez Pulido (SISP, INS)
-**Estado:** borrador para aprobación
+**Estado:** borrador para aprobación, con los asuntos abiertos resueltos
 **Insumos:** inventario funcional del prototipo en Base44 (`docs/01-inventario-prototipo-base44.md`), PETIC 2017 a 2023 del INS y propuesta a la Convocatoria Interna INS 2026 (versión 4).
 
 ## 1. Intención
@@ -193,8 +193,8 @@ Organizada según los pasos mínimos del PETIC, en la carpeta `docs/` del reposi
     - Sin conexión no se muestra el mapa (las teselas de OpenStreetMap requieren internet). Se guardan las coordenadas del GPS y se pide confirmar el punto al recuperar la señal.
     - El contenido inicial (especies, hospitales, textos) se carga como datos semilla a partir del inventario del prototipo, marcado como pendiente de validación por la Dirección de Producción.
 
-## 13. Asuntos abiertos que dependen de Sergio
+## 13. Decisiones de Sergio sobre los asuntos abiertos (3 de diciembre de 2026)
 
-1. Alcance de la primera versión frente a la propuesta: si el reporte de avistamientos, la carga de fotografías y el catálogo de Tierralta entran ahora o quedan para el OE3.
-2. Origen del contenido: quién entrega y valida las especies, hospitales y textos.
-3. Repositorio definitivo: si el código vive en `sergioroar/INS-ACCIDENTE-OFIDICO` o en un repositorio de la OTIC.
+1. **Alcance de la primera versión.** El reporte de avistamientos, la carga de fotografías y el catálogo de especies de Tierralta no entran en la primera versión. Quedan para el OE3 de la propuesta, donde se definen con la comunidad y se implementan sobre esta versión. El modelo de datos no los incluye todavía.
+2. **Origen y validación del contenido.** La Dirección de Producción, con el Grupo de Investigación en Animales Ponzoñosos y sus Venenos, entrega y valida las especies, los hospitales con antiveneno y los textos de primeros auxilios, prevención y centro educativo. Mientras tanto, los datos semilla se toman del prototipo y se marcan como pendientes de validación.
+3. **Repositorio.** Por ahora el código vive en el repositorio personal `sergioroar/INS-ACCIDENTE-OFIDICO`. El traslado a un repositorio de la OTIC se hace en la transferencia (documento 10).
