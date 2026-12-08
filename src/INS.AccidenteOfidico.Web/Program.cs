@@ -134,7 +134,12 @@ app.Run();
 static Task RedirigirOCodigo(Microsoft.AspNetCore.Authentication.RedirectContext<Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationOptions> c, int codigo)
 {
     if (c.Request.Path.StartsWithSegments("/api"))
+    {
         c.Response.StatusCode = codigo;
+        // Sin página HTML de error: el cliente de la API lee solo el código.
+        var paginas = c.HttpContext.Features.Get<Microsoft.AspNetCore.Diagnostics.IStatusCodePagesFeature>();
+        if (paginas is not null) paginas.Enabled = false;
+    }
     else
         c.Response.Redirect(c.RedirectUri);
     return Task.CompletedTask;
