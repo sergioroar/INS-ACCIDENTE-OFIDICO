@@ -1,0 +1,117 @@
+[
+  {
+    "pagina": "CentroAyuda",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 90,
+    "lcp": "1.0 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "peso": "Total size was 31 KiB",
+    "fallas": [
+      "meta-description"
+    ]
+  },
+  {
+    "pagina": "CentroEducativo",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 90,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "peso": "Total size was 25 KiB",
+    "fallas": [
+      "meta-description"
+    ]
+  },
+  {
+    "pagina": "Cuenta-Registro",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 90,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "peso": "Total size was 26 KiB",
+    "fallas": [
+      "meta-description"
+    ]
+  },
+  {
+    "pagina": "Hospitales",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 90,
+    "lcp": "1.0 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "peso": "Total size was 32 KiB",
+    "fallas": [
+      "meta-description"
+    ]
+  },
+  {
+    "pagina": "PrimerosAuxilios",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 90,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "peso": "Total size was 26 KiB",
+    "fallas": [
+      "meta-description"
+    ]
+  },
+  {
+    "pagina": "Serpientes-Detalle-1",
+    "rendimiento": 100,
+    "accesibilidad": 88,
+    "buenasPracticas": 100,
+    "seo": 91,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "peso": "Total size was 29 KiB",
+    "fallas": [
+      "aria-required-children",
+      "aria-required-parent",
+      "listitem",
+      "meta-description"
+    ]
+  },
+  {
+    "pagina": "Serpientes",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 91,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "peso": "Total size was 29 KiB",
+    "fallas": [
+      "meta-description"
+    ]
+  },
+  {
+    "pagina": "inicio",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 90,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "peso": "Total size was 25 KiB",
+    "fallas": [
+      "meta-description"
+    ]
+  }
+]
