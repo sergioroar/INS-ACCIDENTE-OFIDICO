@@ -45,7 +45,7 @@ test("consulta sin conexión y reporte guardado en el teléfono", async ({ page,
   await page.getByRole("button", { name: "Crear cuenta" }).click();
   await expect(page).toHaveURL(/\/Reportes\/Nuevo/);
   // En 360 px el enlace de la cuenta no se monta sobre el nombre del aplicativo.
-  const marca = await page.locator(".marca").boundingBox();
+  const marca = await page.locator(".marca__texto").boundingBox();
   const cuenta = await page.locator(".cuenta").boundingBox();
   expect(marca.x + marca.width).toBeLessThanOrEqual(cuenta.x);
 

@@ -325,7 +325,8 @@
           var rechazado = item.estado === "rechazado";
           li.innerHTML = "<span class='tarjeta-reporte__numero'></span><span></span><span class='estado'></span>";
           li.children[0].textContent = "Guardado el " + new Date(item.guardado).toLocaleString("es-CO");
-          li.children[1].textContent = (item.datos.tipoAnimal || "Animal") + " · " + (item.datos.fechaIncidente || "");
+          var animales = { Serpiente: "Serpiente", Escorpion: "Escorpión", Arana: "Araña", Otro: "Otro animal" };
+          li.children[1].textContent = (animales[item.datos.tipoAnimal] || "Animal") + " · " + (item.datos.fechaIncidente || "");
           li.children[2].textContent = rechazado ? "Rechazado: revisa los datos" : "Pendiente de envío";
           li.children[2].classList.add(rechazado ? "estado--descartado" : "estado--pendiente");
           lista.appendChild(li);

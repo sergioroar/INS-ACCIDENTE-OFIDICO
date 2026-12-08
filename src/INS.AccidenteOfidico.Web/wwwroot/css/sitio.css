@@ -204,3 +204,17 @@ span.nivel--bajo { background: var(--verde-claro); color: var(--verde); }
 .estado { margin-left: auto; padding: .15rem .6rem; border-radius: 999px; font-size: .85rem; font-weight: 600; background: #e8f0ea; color: #1e4d2b; }
 .estado--pendiente { background: #fff3cd; color: #664d03; }
 .estado--descartado { background: #eee; color: #444; }
+
+/* El atributo hidden siempre oculta, aunque la clase defina display (grupos del formulario, botones sin JavaScript). */
+[hidden] { display: none !important; }
+
+/* Cabecera con cuenta: el nombre cede espacio y el enlace no se parte en dos líneas. */
+.marca { flex: 1 1 auto; }
+.marca__texto { overflow-wrap: anywhere; }
+.cuenta { flex: none; }
+.cuenta a { white-space: nowrap; }
+@media (max-width: 30rem) {
+  .marca__texto { font-size: .75rem; }
+  .cuenta { gap: .25rem; }
+  .cuenta a, .cuenta button { font-size: .8rem; }
+}
