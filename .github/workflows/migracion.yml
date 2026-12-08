@@ -31,6 +31,8 @@ jobs:
           nombre=$(printf '%s' "$MENSAJE" | grep -oE '\[migracion:[A-Za-z0-9_]+\]' | head -1 | sed -E 's/\[migracion:([A-Za-z0-9_]+)\]/\1/')
           test -n "$nombre"
           echo "valor=$nombre" >> "$GITHUB_OUTPUT"
+      - name: Restaurar paquetes
+        run: dotnet restore src/INS.AccidenteOfidico.Datos
       - name: Agregar migración
         run: |
           dotnet ef migrations add "${{ steps.nombre.outputs.valor }}" \
