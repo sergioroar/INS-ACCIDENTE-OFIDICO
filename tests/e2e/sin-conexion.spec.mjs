@@ -1,0 +1,73 @@
+import { test, expect } from "@playwright/test";
+
+const capturas = "capturas";
+const celular = "3" + String(Date.now()).slice(-9);
+
+async function llenarReporteSerpiente(page) {
+  await page.getByLabel("Serpiente", { exact: true }).check();
+  await expect(page.locator("fieldset[data-tipo='Serpiente']")).toBeVisible();
+  await page.locator("#CodigoDepartamento").selectOption("68");
+  await expect(page.locator("#CodigoMunicipio option[value='68689']")).toHaveCount(1);
+  await page.locator("#CodigoMunicipio").selectOption("68689");
+  await page.locator("input[name='Gravedad'][value='Moderado']").check();
+  await page.locator("#Serpiente_ColorPatron").fill("Café con rombos oscuros");
+  await page.locator("#AutorizaDatos").check();
+}
+
+test("consulta sin conexión y reporte guardado en el teléfono", async ({ page, context }) => {
+  // 1. Con conexión: el service worker se instala y guarda las páginas esenciales.
+  await page.goto("/");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.goto("/PrimerosAuxilios");
+
+  // 2. Sin conexión: lo guardado se ve; lo demás muestra "Sin conexión" con los números de emergencia (Foco 5).
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator("h1")).toContainText("Primeros auxilios");
+  await page.goto("/CentroEducativo");
+  await expect(page.locator("h1")).toContainText("Sin conexión");
+  await expect(page.locator("a[href='tel:123']").first()).toBeVisible();
+  await page.screenshot({ path: `${capturas}/sin-conexion.png`, fullPage: true });
+  await context.setOffline(false);
+
+  // 3. Registro.
+  await page.goto("/Cuenta/Registro");
+  await page.locator("#Nombre").fill("Persona de prueba e2e");
+  await page.locator("#Celular").fill(celular);
+  await page.locator("#Contrasena").fill("lluvia en la vereda");
+  await page.locator("#ConfirmacionContrasena").fill("lluvia en la vereda");
+  await page.locator("#AceptaPolitica").check();
+  await page.screenshot({ path: `${capturas}/registro.png`, fullPage: true });
+  await page.getByRole("button", { name: "Crear cuenta" }).click();
+  await expect(page).toHaveURL(/\/Reportes\/Nuevo/);
+
+  // 4. Reporte enviado sin señal: queda guardado en el teléfono.
+  await llenarReporteSerpiente(page);
+  await page.screenshot({ path: `${capturas}/nuevo-reporte.png`, fullPage: true });
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "Enviar reporte" }).click();
+  await expect(page.locator("#estado-envio")).toContainText("Pendiente de envío");
+
+  // 5. Vuelve la señal pero el servidor no responde: sigue pendiente y aparece en Mis reportes.
+  await page.route("**/api/reportes/sincronizar", (ruta) => ruta.abort());
+  await context.setOffline(false);
+  await page.goto("/Reportes");
+  await expect(page.locator("#pendientes")).toBeVisible();
+  await expect(page.locator("#lista-pendientes li")).toHaveCount(1);
+  await expect(page.locator("#lista-pendientes li")).toContainText("Pendiente de envío");
+  await page.screenshot({ path: `${capturas}/mis-reportes-pendiente.png`, fullPage: true });
+
+  // 6. "Enviar ahora": el pendiente llega y aparece Recibido.
+  await page.unroute("**/api/reportes/sincronizar");
+  await page.getByRole("button", { name: "Enviar ahora" }).click();
+  await expect(page.locator("[data-numero-reporte]").first()).toContainText("Recibido");
+  await expect(page.locator("#pendientes")).toBeHidden();
+
+  // 7. Un reporte con conexión va directo a la confirmación.
+  await page.goto("/Reportes/Nuevo");
+  await llenarReporteSerpiente(page);
+  await page.getByRole("button", { name: "Enviar reporte" }).click();
+  await expect(page).toHaveURL(/\/Reportes\/Recibido\/\d+/);
+  await expect(page.locator("h1")).toContainText("Reporte número");
+  await page.screenshot({ path: `${capturas}/recibido.png`, fullPage: true });
+});

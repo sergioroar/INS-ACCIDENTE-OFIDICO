@@ -3,3 +3,7 @@ bin/
 obj/
 *.user
 resultados/
+node_modules/
+tests/e2e/capturas/
+tests/e2e/informe/
+tests/e2e/test-results/

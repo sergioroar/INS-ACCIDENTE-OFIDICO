@@ -1,0 +1,67 @@
+# Pruebas de JavaScript y de extremo a extremo en Chromium (360 × 780) contra el aplicativo publicado.
+# Las capturas de las vistas con sesión quedan como artefacto del flujo.
+name: E2E
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      sql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "E2e_Ofidico_2026!"
+        ports: ["1433:1433"]
+    env:
+      ConnectionStrings__Aplicativo: "Server=localhost,1433;Database=AccidenteOfidico;User Id=sa;Password=E2e_Ofidico_2026!;TrustServerCertificate=True"
+      ASPNETCORE_URLS: "http://localhost:5080"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pruebas de JavaScript
+        run: node --test tests/js/*.test.mjs
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Publicar
+        run: dotnet publish src/INS.AccidenteOfidico.Web -c Release -o publicado
+      - name: Inicializar base de datos
+        run: |
+          for i in $(seq 1 20); do
+            (cd publicado && dotnet INS.AccidenteOfidico.Web.dll --inicializar-bd) && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Iniciar aplicativo
+        run: |
+          cd publicado && nohup dotnet INS.AccidenteOfidico.Web.dll > ../aplicativo.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:5080/css/sitio.css > /dev/null && exit 0; sleep 2; done
+          cat aplicativo.log; exit 1
+      - name: Instalar Playwright
+        working-directory: tests/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Pruebas de extremo a extremo
+        working-directory: tests/e2e
+        run: mkdir -p capturas && npx playwright test
+      - name: Registro del aplicativo
+        if: failure()
+        run: tail -n 200 aplicativo.log
+      - name: Publicar capturas e informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-capturas
+          path: |
+            tests/e2e/capturas
+            tests/e2e/informe
+            tests/e2e/test-results

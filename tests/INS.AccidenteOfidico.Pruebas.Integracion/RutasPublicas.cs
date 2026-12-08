@@ -21,6 +21,7 @@ public static class RutasPublicas
         "/Cuenta/Registro",
         "/Cuenta/Ingreso",
         "/PoliticaDatos",
+        "/SinConexion",
     ];
 
     public static TheoryData<string> Datos()
