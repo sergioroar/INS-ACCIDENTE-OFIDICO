@@ -180,3 +180,27 @@ span.nivel--bajo { background: var(--verde-claro); color: var(--verde); }
 .formulario__resumen ul { margin: 0; padding-left: 1.2rem; }
 .formulario__resumen:empty, .formulario__resumen.validation-summary-valid { display: none; }
 .formulario .boton { border: 0; font: inherit; cursor: pointer; justify-self: start; }
+
+/* Reporte */
+.menu__enlace--destacado { font-weight: 700; background: rgba(255,255,255,.15); border-radius: var(--radio); }
+.formulario--reporte { max-width: 44rem; }
+.formulario__grupo { border: 1px solid var(--borde); border-radius: var(--radio); padding: .75rem 1rem 1rem; margin: 0; display: grid; gap: .75rem; min-width: 0; }
+.formulario__grupo legend { font-weight: 700; padding: 0 .25rem; }
+.formulario__fila { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.formulario__etiqueta { margin: 0; font-weight: 600; }
+.formulario__nota { margin: 0; color: var(--gris); }
+.opciones { display: grid; gap: .4rem; }
+.opciones--tipo { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+.opcion { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .25rem .6rem; border: 1px solid var(--borde); border-radius: 6px; background: #fff; cursor: pointer; }
+.opcion input { width: 1.2rem; height: 1.2rem; min-height: auto; margin: 0; flex: none; }
+.opcion:has(input:checked) { border-color: var(--verde); border-width: 2px; }
+.formulario .boton--secundario { justify-self: start; }
+.formulario textarea { resize: vertical; }
+.estado-reporte { font-size: 1.1rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lista-reportes { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.tarjeta-reporte { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; padding: .75rem; background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); }
+.tarjeta-reporte__numero { font-weight: 700; }
+.estado { margin-left: auto; padding: .15rem .6rem; border-radius: 999px; font-size: .85rem; font-weight: 600; background: #e8f0ea; color: #1e4d2b; }
+.estado--pendiente { background: #fff3cd; color: #664d03; }
+.estado--descartado { background: #eee; color: #444; }

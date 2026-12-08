@@ -1,0 +1,30 @@
+@model IReadOnlyList<INS.AccidenteOfidico.Aplicacion.Reportes.ReporteResumenDto>
+@{
+    ViewData["Title"] = "Mis reportes";
+}
+<h1>Mis reportes</h1>
+<p><a class="boton" href="/Reportes/Nuevo">Reportar un incidente</a></p>
+
+<section id="pendientes" hidden aria-labelledby="titulo-pendientes">
+    <h2 id="titulo-pendientes">Guardados en este teléfono</h2>
+    <ul id="lista-pendientes" class="lista-reportes"></ul>
+    <button type="button" id="enviar-ahora" class="boton boton--secundario">Enviar ahora</button>
+</section>
+
+@if (Model.Count == 0)
+{
+    <p>Todavía no has enviado reportes.</p>
+}
+else
+{
+    <ul class="lista-reportes">
+        @foreach (var r in Model)
+        {
+            <li class="tarjeta-reporte" data-numero-reporte="@r.Numero">
+                <span class="tarjeta-reporte__numero">N.º @r.Numero</span>
+                <span>@Etiquetas.De(r.TipoAnimal) · @r.FechaIncidente.ToString("d MMM yyyy")</span>
+                <span class="estado estado--@r.Estado.ToString().ToLowerInvariant()">@Etiquetas.De(r.Estado)</span>
+            </li>
+        }
+    </ul>
+}

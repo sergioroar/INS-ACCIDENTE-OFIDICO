@@ -5,7 +5,6 @@ namespace INS.AccidenteOfidico.Aplicacion.Reportes;
 public class ReporteService(IReporteRepositorio repositorio, TimeProvider reloj) : IReporteService
 {
     private const string ErrorGeneral = "No pudimos registrar el reporte.";
-    private static readonly TimeZoneInfo Bogota = ZonaBogota();
 
     public async Task<ResultadoReporte> RegistrarAsync(NuevoReporteDto dto, int idReportante, CancellationToken ct)
     {
@@ -18,7 +17,7 @@ public class ReporteService(IReporteRepositorio repositorio, TimeProvider reloj)
         var hospitalValido = dto.IdHospital is int id && id > 0 && await repositorio.HospitalExisteAsync(id, ct);
 
         var ahora = reloj.GetUtcNow();
-        var hoyBogota = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(ahora, Bogota).DateTime);
+        var hoyBogota = FechaBogota.Hoy(reloj);
         var errores = ValidadorReporte.Validar(dto, hoyBogota, (d, _) => departamentoDelMunicipio == d, _ => hospitalValido);
         if (errores.Count > 0)
             return new ResultadoReporte(false, null, null, false, errores);
@@ -80,16 +79,4 @@ public class ReporteService(IReporteRepositorio repositorio, TimeProvider reloj)
             ? new ReporteOtro { DescripcionAnimal = o.DescripcionAnimal, Color = o.Color, Tamano = o.Tamano }
             : null,
     };
-
-    private static TimeZoneInfo ZonaBogota()
-    {
-        try
-        {
-            return TimeZoneInfo.FindSystemTimeZoneById("America/Bogota");
-        }
-        catch (TimeZoneNotFoundException) when (TimeZoneInfo.TryConvertIanaIdToWindowsId("America/Bogota", out var windows))
-        {
-            return TimeZoneInfo.FindSystemTimeZoneById(windows);
-        }
-    }
 }

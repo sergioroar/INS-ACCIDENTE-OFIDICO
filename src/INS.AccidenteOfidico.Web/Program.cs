@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json.Serialization;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using INS.AccidenteOfidico.Aplicacion.Avisos;
@@ -14,14 +15,23 @@ using INS.AccidenteOfidico.Datos.Identidad;
 using INS.AccidenteOfidico.Datos.Repositorios;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
+using INS.AccidenteOfidico.Web.Infraestructura;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.Extensions.WebEncoders;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Todo POST exige token antifalsificación (RNF-09).
-builder.Services.AddControllersWithViews(o => o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
+builder.Services.AddControllersWithViews(o =>
+    {
+        o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+        // Formularios con cultura invariante: el punto decimal de las coordenadas no depende de es-CO.
+        var indice = o.ValueProviderFactories.IndexOf(o.ValueProviderFactories.OfType<FormValueProviderFactory>().Single());
+        o.ValueProviderFactories[indice] = new FormularioInvarianteFactory();
+    })
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 // Las tildes y eñes se escriben tal cual en el HTML, no como entidades numéricas.
 builder.Services.Configure<WebEncoderOptions>(o => o.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
 builder.Services.AddDbContext<AplicativoDbContext>(o =>

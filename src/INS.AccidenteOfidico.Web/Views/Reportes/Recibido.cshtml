@@ -1,0 +1,14 @@
+@model INS.AccidenteOfidico.Aplicacion.Reportes.ReporteResumenDto
+@{
+    ViewData["Title"] = "Reporte recibido";
+}
+<h1>Reporte número @Model.Numero</h1>
+<p class="estado-reporte">Estado: <strong>@Etiquetas.De(Model.Estado)</strong></p>
+<p>@Etiquetas.De(Model.TipoAnimal) · @Model.FechaIncidente.ToString("d 'de' MMMM 'de' yyyy")</p>
+<aside class="caja caja--recuerde" aria-label="Importante">
+    <p>Tu reporte sirve para orientar e investigar. No reemplaza la atención médica: si hubo mordedura, ve al hospital o llama al 123.</p>
+</aside>
+<p class="acciones">
+    <a class="boton" href="/Hospitales">Ver hospitales con antiveneno</a>
+    <a class="boton boton--secundario" href="/Reportes">Ver mis reportes</a>
+</p>
