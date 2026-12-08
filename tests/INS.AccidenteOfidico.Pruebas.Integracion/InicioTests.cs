@@ -25,7 +25,8 @@ public class InicioTests
         var html = await (await _fabrica.CreateClient().GetAsync("/")).Content.ReadAsStringAsync();
         Assert.DoesNotContain("Total Casos Reportados", html, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("casos graves", html, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("Reportar incidente", html);
+        // Desde el plan 2 el enlace existe, y lleva al formulario real, no a datos de demostración.
+        Assert.Contains("<a class=\"menu__enlace menu__enlace--destacado\" href=\"/Reportes/Nuevo\">Reportar incidente</a>", html);
     }
 
     [Fact] // HU-13
