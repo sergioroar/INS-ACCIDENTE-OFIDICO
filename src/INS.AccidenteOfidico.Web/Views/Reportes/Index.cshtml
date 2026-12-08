@@ -22,8 +22,8 @@ else
         {
             <li class="tarjeta-reporte" data-numero-reporte="@r.Numero">
                 <span class="tarjeta-reporte__numero">N.º @r.Numero</span>
-                <span>@Etiquetas.De(r.TipoAnimal) · @r.FechaIncidente.ToString("d MMM yyyy")</span>
-                <span class="estado estado--@r.Estado.ToString().ToLowerInvariant()">@Etiquetas.De(r.Estado)</span>
+                <span>@EtiquetasReporte.De(r.TipoAnimal) · @r.FechaIncidente.ToString("d MMM yyyy")</span>
+                <span class="estado estado--@r.Estado.ToString().ToLowerInvariant()">@EtiquetasReporte.De(r.Estado)</span>
             </li>
         }
     </ul>

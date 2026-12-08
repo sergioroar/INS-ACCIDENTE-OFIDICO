@@ -3,7 +3,7 @@ using INS.AccidenteOfidico.Dominio;
 namespace INS.AccidenteOfidico.Web.Models;
 
 /// <summary>Textos en español de las enumeraciones del reporte.</summary>
-public static class Etiquetas
+public static class EtiquetasReporte
 {
     public static string De(TipoAnimal v) => v switch
     {

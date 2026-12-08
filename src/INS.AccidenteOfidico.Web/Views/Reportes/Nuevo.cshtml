@@ -28,7 +28,7 @@
         <div class="opciones opciones--tipo">
             @foreach (var t in tipos)
             {
-                <label class="opcion"><input type="radio" name="TipoAnimal" value="@t" checked="@(r.TipoAnimal == t)" required /> @Etiquetas.De(t)</label>
+                <label class="opcion"><input type="radio" name="TipoAnimal" value="@t" checked="@(r.TipoAnimal == t)" required /> @EtiquetasReporte.De(t)</label>
             }
         </div>
         <span class="formulario__error" data-valmsg-for="TipoAnimal">@Error("TipoAnimal")</span>
@@ -78,7 +78,7 @@
                 <option value="">Sin dato</option>
                 @foreach (var a in Enum.GetValues<AreaOcurrencia>())
                 {
-                    <option value="@a" selected="@(r.AreaOcurrencia == a)">@Etiquetas.De(a)</option>
+                    <option value="@a" selected="@(r.AreaOcurrencia == a)">@EtiquetasReporte.De(a)</option>
                 }
             </select>
         </div>
@@ -96,7 +96,7 @@
         <div class="opciones">
             @foreach (var g in Enum.GetValues<Gravedad>())
             {
-                <label class="opcion"><input type="radio" name="Gravedad" value="@g" checked="@(r.Gravedad == g)" required /> @Etiquetas.De(g)</label>
+                <label class="opcion"><input type="radio" name="Gravedad" value="@g" checked="@(r.Gravedad == g)" required /> @EtiquetasReporte.De(g)</label>
             }
         </div>
         <span class="formulario__error" data-valmsg-for="Gravedad">@Error("Gravedad")</span>
@@ -114,7 +114,7 @@
         <div class="opciones">
             @foreach (var t in Enum.GetValues<TamanoSerpiente>())
             {
-                <label class="opcion"><input type="radio" name="Serpiente.Tamano" value="@t" checked="@(r.Serpiente?.Tamano == t)" /> @Etiquetas.De(t)</label>
+                <label class="opcion"><input type="radio" name="Serpiente.Tamano" value="@t" checked="@(r.Serpiente?.Tamano == t)" /> @EtiquetasReporte.De(t)</label>
             }
         </div>
         <div class="formulario__campo">
@@ -127,7 +127,7 @@
                 <option value="">No sé</option>
                 @foreach (var n in new[] { NivelRiesgo.G1, NivelRiesgo.G2, NivelRiesgo.G3, NivelRiesgo.G4, NivelRiesgo.G5 })
                 {
-                    <option value="@n" selected="@(r.Serpiente?.GrupoDeclarado == n)">@Etiquetas.De(n)</option>
+                    <option value="@n" selected="@(r.Serpiente?.GrupoDeclarado == n)">@EtiquetasReporte.De(n)</option>
                 }
             </select>
         </div>
@@ -151,7 +151,7 @@
         <div class="opciones">
             @foreach (var t in Enum.GetValues<TamanoEscorpion>())
             {
-                <label class="opcion"><input type="radio" name="Escorpion.Tamano" value="@t" checked="@(r.Escorpion?.Tamano == t)" /> @Etiquetas.De(t)</label>
+                <label class="opcion"><input type="radio" name="Escorpion.Tamano" value="@t" checked="@(r.Escorpion?.Tamano == t)" /> @EtiquetasReporte.De(t)</label>
             }
         </div>
         <div class="formulario__campo">
@@ -174,7 +174,7 @@
         <div class="opciones">
             @foreach (var t in Enum.GetValues<TamanoArana>())
             {
-                <label class="opcion"><input type="radio" name="Arana.Tamano" value="@t" checked="@(r.Arana?.Tamano == t)" /> @Etiquetas.De(t)</label>
+                <label class="opcion"><input type="radio" name="Arana.Tamano" value="@t" checked="@(r.Arana?.Tamano == t)" /> @EtiquetasReporte.De(t)</label>
             }
         </div>
         <div class="formulario__campo">
@@ -187,7 +187,7 @@
                 <option value="">Sin dato</option>
                 @foreach (var t in Enum.GetValues<TipoTela>())
                 {
-                    <option value="@t" selected="@(r.Arana?.TipoTela == t)">@Etiquetas.De(t)</option>
+                    <option value="@t" selected="@(r.Arana?.TipoTela == t)">@EtiquetasReporte.De(t)</option>
                 }
             </select>
         </div>
@@ -228,7 +228,7 @@
                     <option value="">Sin dato</option>
                     @foreach (var g in Enum.GetValues<Genero>())
                     {
-                        <option value="@g" selected="@(r.Genero == g)">@Etiquetas.De(g)</option>
+                        <option value="@g" selected="@(r.Genero == g)">@EtiquetasReporte.De(g)</option>
                     }
                 </select>
             </div>
@@ -238,7 +238,7 @@
                     <option value="">Sin dato</option>
                     @foreach (var p in Enum.GetValues<ParteCuerpo>())
                     {
-                        <option value="@p" selected="@(r.ParteCuerpo == p)">@Etiquetas.De(p)</option>
+                        <option value="@p" selected="@(r.ParteCuerpo == p)">@EtiquetasReporte.De(p)</option>
                     }
                 </select>
             </div>
