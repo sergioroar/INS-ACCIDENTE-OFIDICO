@@ -46,7 +46,7 @@ public class PlantillaTests
         string[] esperados =
         [
             "Inicio", "Serpientes", "Escorpiones", "Arañas", "Primeros auxilios", "Hospitales",
-            "Prevención", "Centro de ayuda", "Centro educativo", "Libro digital", "Geovisor",
+            "Prevención", "Centro de ayuda", "Centro educativo", "Reportar incidente", "Libro digital", "Geovisor",
         ];
         Assert.Equal(esperados, textos);
     }
