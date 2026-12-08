@@ -1,0 +1,19 @@
+@model IngresoVista
+@{
+    ViewData["Title"] = "Ingresar";
+    var returnUrl = Context.Request.Query["returnUrl"].ToString();
+}
+<h1>Ingresar</h1>
+<form method="post" asp-controller="Cuenta" asp-action="Ingreso" asp-route-returnUrl="@(string.IsNullOrEmpty(returnUrl) ? null : returnUrl)" class="formulario" novalidate>
+    <div asp-validation-summary="ModelOnly" class="formulario__resumen" role="alert"></div>
+    <div class="formulario__campo">
+        <label asp-for="Celular">Celular</label>
+        <input asp-for="Celular" type="tel" inputmode="numeric" autocomplete="username" maxlength="10" />
+    </div>
+    <div class="formulario__campo">
+        <label asp-for="Contrasena">Contraseña</label>
+        <input asp-for="Contrasena" type="password" autocomplete="current-password" />
+    </div>
+    <button type="submit" class="boton">Ingresar</button>
+</form>
+<p>¿No tienes cuenta? <a href="/Cuenta/Registro">Crea una</a>.</p>

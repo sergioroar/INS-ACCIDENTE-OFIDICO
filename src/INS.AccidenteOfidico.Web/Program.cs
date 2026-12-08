@@ -5,9 +5,12 @@ using INS.AccidenteOfidico.Aplicacion.Avisos;
 using INS.AccidenteOfidico.Aplicacion.Ayuda;
 using INS.AccidenteOfidico.Aplicacion.Catalogo;
 using INS.AccidenteOfidico.Aplicacion.Contenido;
+using INS.AccidenteOfidico.Aplicacion.Cuentas;
 using INS.AccidenteOfidico.Aplicacion.Hospitales;
 using INS.AccidenteOfidico.Datos;
+using INS.AccidenteOfidico.Datos.Identidad;
 using INS.AccidenteOfidico.Datos.Repositorios;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.WebEncoders;
@@ -31,7 +34,40 @@ builder.Services.AddScoped<IAyudaRepositorio, AyudaRepositorio>();
 builder.Services.AddScoped<IAyudaService, AyudaService>();
 builder.Services.AddScoped<IAvisoRepositorio, AvisoRepositorio>();
 builder.Services.AddScoped<IAvisoService, AvisoService>();
+builder.Services.AddScoped<IRepositorioCuentas, RepositorioCuentas>();
+builder.Services.AddScoped<ICuentaService, CuentaService>();
 builder.Services.AddSingleton(TimeProvider.System);
+
+// Cuentas de reportantes (RNF-03 a RNF-05): frase de al menos 10 caracteres y bloqueo tras 5 fallos.
+builder.Services.AddIdentity<Usuario, IdentityRole<int>>(o =>
+    {
+        o.Password.RequiredLength = 10;
+        o.Password.RequireDigit = false;
+        o.Password.RequireLowercase = false;
+        o.Password.RequireUppercase = false;
+        o.Password.RequireNonAlphanumeric = false;
+        o.Password.RequiredUniqueChars = 1;
+        o.User.RequireUniqueEmail = false;
+        o.Lockout.MaxFailedAccessAttempts = 5;
+        o.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+        o.Lockout.AllowedForNewUsers = true;
+    })
+    .AddEntityFrameworkStores<AplicativoDbContext>()
+    .AddErrorDescriber<DescriptorErroresIdentidad>()
+    .AddPasswordValidator<ValidadorContrasenaGenerica>()
+    .AddDefaultTokenProviders();
+// La sesión dura 30 días deslizantes: el reportante vuelve a la vereda sin señal y necesita la sesión para sincronizar.
+builder.Services.ConfigureApplicationCookie(o =>
+{
+    o.LoginPath = "/Cuenta/Ingreso";
+    o.AccessDeniedPath = "/Cuenta/Ingreso";
+    o.Cookie.HttpOnly = true;
+    o.Cookie.SameSite = SameSiteMode.Lax;
+    // El script local (herramientas/local/iniciar-mac.command) sirve por http://localhost.
+    o.Cookie.SecurePolicy = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
+    o.ExpireTimeSpan = TimeSpan.FromDays(30);
+    o.SlidingExpiration = true;
+});
 
 var app = builder.Build();
 
@@ -65,6 +101,8 @@ app.UseStatusCodePagesWithReExecute("/Error/{0}");
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",

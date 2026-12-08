@@ -14,6 +14,19 @@
                 <span class="marca__sigla">INS</span>
                 <span class="marca__texto">Prevención y orientación ante el accidente ofídico</span>
             </a>
+            <div class="cuenta">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a href="/Reportes">Mis reportes</a>
+                    <form method="post" asp-controller="Cuenta" asp-action="Salir" class="cuenta__salir">
+                        <button type="submit">Salir</button>
+                    </form>
+                }
+                else
+                {
+                    <a href="/Cuenta/Ingreso">Ingresar</a>
+                }
+            </div>
             <button type="button" class="boton-menu" aria-controls="menu-principal" aria-expanded="false">
                 <span class="boton-menu__icono" aria-hidden="true"></span>
                 Menú

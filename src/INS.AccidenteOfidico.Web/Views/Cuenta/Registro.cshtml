@@ -1,0 +1,39 @@
+@model RegistroVista
+@{
+    ViewData["Title"] = "Crear cuenta";
+}
+<h1>Crear cuenta para reportar</h1>
+<p class="introduccion">Con una cuenta puedes reportar un incidente con un animal venenoso, aun sin señal: el reporte se guarda en tu teléfono y se envía cuando vuelva la conexión.</p>
+
+<form method="post" asp-controller="Cuenta" asp-action="Registro" class="formulario" novalidate>
+    <div asp-validation-summary="ModelOnly" class="formulario__resumen"></div>
+    <div class="formulario__campo">
+        <label asp-for="Nombre">Nombre</label>
+        <input asp-for="Nombre" autocomplete="name" maxlength="100" />
+        <span asp-validation-for="Nombre" class="formulario__error"></span>
+    </div>
+    <div class="formulario__campo">
+        <label asp-for="Celular">Celular</label>
+        <input asp-for="Celular" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" aria-describedby="ayuda-celular" />
+        <small id="ayuda-celular">10 dígitos, empieza por 3. Es tu usuario para ingresar.</small>
+        <span asp-validation-for="Celular" class="formulario__error"></span>
+    </div>
+    <div class="formulario__campo">
+        <label asp-for="Contrasena">Contraseña</label>
+        <input asp-for="Contrasena" type="password" autocomplete="new-password" aria-describedby="ayuda-contrasena" />
+        <small id="ayuda-contrasena">Al menos 10 caracteres. Una frase corta es fácil de recordar, por ejemplo «lluvia en la vereda».</small>
+        <span asp-validation-for="Contrasena" class="formulario__error"></span>
+    </div>
+    <div class="formulario__campo">
+        <label asp-for="ConfirmacionContrasena">Repite la contraseña</label>
+        <input asp-for="ConfirmacionContrasena" type="password" autocomplete="new-password" />
+        <span asp-validation-for="ConfirmacionContrasena" class="formulario__error"></span>
+    </div>
+    <div class="formulario__campo formulario__campo--casilla">
+        <input asp-for="AceptaPolitica" />
+        <label asp-for="AceptaPolitica">Acepto la <a href="/PoliticaDatos">política de tratamiento de datos</a> del INS.</label>
+    </div>
+    <span asp-validation-for="AceptaPolitica" class="formulario__error"></span>
+    <button type="submit" class="boton">Crear cuenta</button>
+</form>
+<p>¿Ya tienes cuenta? <a href="/Cuenta/Ingreso">Ingresa</a>.</p>

@@ -12,5 +12,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Semilla\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Identidad\contrasenas-genericas.txt" LogicalName="INS.AccidenteOfidico.Datos.Identidad.contrasenas-genericas.txt" />
   </ItemGroup>
 </Project>
