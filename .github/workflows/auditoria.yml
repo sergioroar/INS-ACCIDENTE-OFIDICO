@@ -1,0 +1,79 @@
+# Auditoría de accesibilidad, rendimiento y buenas prácticas de todas las pantallas.
+# Se activa con [auditoria] en el mensaje del commit y sube los resultados a docs/auditoria.
+name: Auditoria
+
+on:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  auditoria:
+    if: contains(github.event.head_commit.message, '[auditoria]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      sql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "Auditoria_Ofidico_2026!"
+        ports: ["1433:1433"]
+    env:
+      ConnectionStrings__Aplicativo: "Server=localhost,1433;Database=AccidenteOfidico;User Id=sa;Password=Auditoria_Ofidico_2026!;TrustServerCertificate=True"
+      ASPNETCORE_URLS: "http://localhost:5080"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publicar e iniciar
+        run: |
+          dotnet publish src/INS.AccidenteOfidico.Web -c Release -o publicado
+          for i in $(seq 1 20); do (cd publicado && dotnet INS.AccidenteOfidico.Web.dll --inicializar-bd) && break; sleep 5; done
+          cd publicado && nohup dotnet INS.AccidenteOfidico.Web.dll > ../aplicativo.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:5080/css/sitio.css > /dev/null && exit 0; sleep 2; done
+          exit 1
+      - name: Instalar herramientas
+        working-directory: tests/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: axe y medidas en todas las pantallas
+        working-directory: tests/e2e
+        run: node auditoria.mjs ../../docs/auditoria
+      - name: Lighthouse (teléfono) en las pantallas públicas
+        run: |
+          export CHROME_PATH=$(node -e "console.log(require('./tests/e2e/node_modules/playwright-core').chromium.executablePath())")
+          mkdir -p docs/auditoria/lighthouse
+          for ruta in / /Serpientes /Serpientes/Detalle/1 /PrimerosAuxilios /Hospitales /CentroAyuda /CentroEducativo /Cuenta/Registro; do
+            nombre=$(echo "$ruta" | sed 's#^/$#inicio#; s#^/##; s#/#-#g')
+            npx -y lighthouse@13.7.0 "http://localhost:5080$ruta" --quiet --chrome-flags="--headless=new --no-sandbox" \
+              --only-categories=performance,accessibility,best-practices,seo --output=json \
+              --output-path="docs/auditoria/lighthouse/$nombre.json" || true
+          done
+          node -e "
+            const fs=require('fs');const d='docs/auditoria/lighthouse';
+            const r=fs.readdirSync(d).filter(f=>f.endsWith('.json')).map(f=>{const j=JSON.parse(fs.readFileSync(d+'/'+f));
+              const c=j.categories;return {pagina:f.replace('.json',''),rendimiento:Math.round(c.performance.score*100),accesibilidad:Math.round(c.accessibility.score*100),
+              buenasPracticas:Math.round(c['best-practices'].score*100),seo:Math.round(c.seo.score*100),
+              lcp:j.audits['largest-contentful-paint'].displayValue,cls:j.audits['cumulative-layout-shift'].displayValue,tbt:j.audits['total-blocking-time'].displayValue,
+              peso:j.audits['total-byte-weight'].displayValue,fallas:Object.values(j.audits).filter(a=>a.score!==null&&a.score<0.9&&a.scoreDisplayMode==='binary').map(a=>a.id)}});
+            fs.writeFileSync('docs/auditoria/lighthouse-resumen.json',JSON.stringify(r,null,2));
+            r.forEach(x=>{['lighthouse'].forEach(()=>{})});"
+          rm -f docs/auditoria/lighthouse/*.json
+      - name: Subir resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/auditoria
+          git commit -m "docs: resultados de la auditoría de pantallas" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
