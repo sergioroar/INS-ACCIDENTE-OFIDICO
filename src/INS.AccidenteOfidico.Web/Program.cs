@@ -83,7 +83,12 @@ builder.Services.ConfigureApplicationCookie(o =>
     o.Cookie.SecurePolicy = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
     o.ExpireTimeSpan = TimeSpan.FromDays(30);
     o.SlidingExpiration = true;
+    // La API responde 401/403 en vez de redirigir a la página de ingreso: el teléfono necesita saber que perdió la sesión.
+    o.Events.OnRedirectToLogin = c => RedirigirOCodigo(c, StatusCodes.Status401Unauthorized);
+    o.Events.OnRedirectToAccessDenied = c => RedirigirOCodigo(c, StatusCodes.Status403Forbidden);
 });
+// La sincronización desde reporte.js envía el token en esta cabecera.
+builder.Services.AddAntiforgery(o => o.HeaderName = "RequestVerificationToken");
 
 var app = builder.Build();
 
@@ -125,6 +130,15 @@ app.MapControllerRoute(
     pattern: "{controller=Inicio}/{action=Index}/{id?}");
 
 app.Run();
+
+static Task RedirigirOCodigo(Microsoft.AspNetCore.Authentication.RedirectContext<Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationOptions> c, int codigo)
+{
+    if (c.Request.Path.StartsWithSegments("/api"))
+        c.Response.StatusCode = codigo;
+    else
+        c.Response.Redirect(c.RedirectUri);
+    return Task.CompletedTask;
+}
 
 /// <summary>Expuesta para las pruebas de integración.</summary>
 public partial class Program;
