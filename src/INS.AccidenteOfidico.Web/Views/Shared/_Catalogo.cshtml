@@ -1,0 +1,37 @@
+@model INS.AccidenteOfidico.Web.Models.CatalogoViewModel
+@{
+    ViewData["Title"] = Model.Titulo;
+}
+<h1>@Model.Titulo</h1>
+<p class="introduccion">@Model.Introduccion</p>
+<partial name="_AvisoValidacion" model="Model.HayContenidoPendiente" />
+
+<section aria-labelledby="titulo-niveles" class="niveles">
+    <h2 id="titulo-niveles">Niveles de riesgo</h2>
+    <ul class="niveles__lista">
+        @foreach (var d in Model.Niveles)
+        {
+            <li class="definicion-nivel @Etiquetas.ClaseNivel(d.Nivel)">
+                <strong>@Etiquetas.Nivel(d.Nivel)</strong>
+                <span>@d.Descripcion</span>
+            </li>
+        }
+    </ul>
+</section>
+
+<partial name="_FiltroRiesgo" model="Model" />
+
+@if (Model.Especies.Count == 0)
+{
+    <p class="catalogo__vacio" role="status">@Model.MensajeVacio</p>
+}
+else
+{
+    <p class="catalogo__conteo" role="status">@Model.Especies.Count @(Model.Especies.Count == 1 ? "especie" : "especies")</p>
+    <ul class="catalogo__lista">
+        @foreach (var e in Model.Especies)
+        {
+            <li><partial name="_TarjetaEspecie" model="(e, Model.Controlador, Model.Grupo)" /></li>
+        }
+    </ul>
+}

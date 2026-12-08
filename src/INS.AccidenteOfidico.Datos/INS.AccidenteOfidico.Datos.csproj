@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\INS.AccidenteOfidico.Aplicacion\INS.AccidenteOfidico.Aplicacion.csproj" />
+    <ProjectReference Include="..\INS.AccidenteOfidico.Dominio\INS.AccidenteOfidico.Dominio.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Semilla\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

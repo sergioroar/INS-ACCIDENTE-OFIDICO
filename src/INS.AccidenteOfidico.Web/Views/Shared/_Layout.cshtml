@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Accidente ofídico INS</title>
+    <link rel="stylesheet" href="~/css/sitio.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <header class="encabezado">
+        <div class="encabezado__barra">
+            <a class="marca" href="/">
+                <span class="marca__sigla">INS</span>
+                <span class="marca__texto">Prevención y orientación ante el accidente ofídico</span>
+            </a>
+            <button type="button" class="boton-menu" aria-controls="menu-principal" aria-expanded="false">
+                <span class="boton-menu__icono" aria-hidden="true"></span>
+                Menú
+            </button>
+        </div>
+        <partial name="_Navegacion" />
+    </header>
+    <partial name="_Emergencias" />
+    <main id="contenido" tabindex="-1">
+        @RenderBody()
+    </main>
+    <footer class="pie">
+        <p>Instituto Nacional de Salud. Este aplicativo orienta y educa; no reemplaza la atención médica ni la notificación al Sivigila.</p>
+    </footer>
+    <script src="~/js/menu.js" asp-append-version="true"></script>
+</body>
+</html>

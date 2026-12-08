@@ -1,0 +1,18 @@
+@model INS.AccidenteOfidico.Web.Models.CatalogoViewModel
+<form class="filtro" method="get" action="/@Model.Controlador" role="search">
+    <div class="filtro__campo">
+        <label for="q">Buscar por nombre</label>
+        <input id="q" name="q" type="search" value="@Model.Busqueda" placeholder="Ej.: mapaná, cascabel" />
+    </div>
+    <div class="filtro__campo">
+        <label for="nivel">Nivel de riesgo</label>
+        <select id="nivel" name="nivel">
+            <option value="">Todos</option>
+            @foreach (var d in Model.Niveles)
+            {
+                <option value="@d.Nivel" selected="@(Model.NivelSeleccionado == d.Nivel)">@Etiquetas.Nivel(d.Nivel)</option>
+            }
+        </select>
+    </div>
+    <button class="boton" type="submit">Filtrar</button>
+</form>

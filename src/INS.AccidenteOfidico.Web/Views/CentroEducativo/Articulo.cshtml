@@ -1,0 +1,19 @@
+@model INS.AccidenteOfidico.Aplicacion.Ayuda.ArticuloDto
+@{
+    ViewData["Title"] = Model.Titulo;
+}
+<p><a href="/CentroEducativo">← Volver al centro educativo</a></p>
+<article class="articulo">
+    <span class="etiqueta">@Model.Categoria</span>
+    <h1>@Model.Titulo</h1>
+    <p class="cientifico">@Model.MinutosLectura min de lectura</p>
+    <partial name="_AvisoValidacion" model="Model.PendienteValidacion" />
+    <p class="introduccion">@Model.Introduccion</p>
+    @foreach (var s in Model.Secciones)
+    {
+        <section class="seccion-articulo">
+            <h2>@s.Titulo</h2>
+            <ul>@foreach (var p in s.Puntos) { <li>@p</li> }</ul>
+        </section>
+    }
+</article>

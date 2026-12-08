@@ -1,0 +1,31 @@
+@model IReadOnlyList<INS.AccidenteOfidico.Aplicacion.Avisos.AvisoDto>
+@{
+    ViewData["Title"] = "Inicio";
+}
+<section class="portada">
+    <h1>Prevención y orientación ante el accidente ofídico</h1>
+    <p class="introduccion">Información del Instituto Nacional de Salud para prevenir mordeduras de serpiente y picaduras de escorpiones y arañas, y saber qué hacer si ocurren.</p>
+    <p class="alerta">Ante una mordedura, busque atención médica de inmediato. El antiveneno solo se aplica en un hospital.</p>
+</section>
+
+<nav class="accesos" aria-label="Accesos rápidos">
+    <a class="acceso acceso--urgente" href="/PrimerosAuxilios"><strong>Primeros auxilios</strong><span>Qué hacer y qué no hacer ante una mordedura</span></a>
+    <a class="acceso" href="/Serpientes"><strong>Identificar serpientes</strong><span>Especies venenosas y su nivel de riesgo</span></a>
+    <a class="acceso" href="/Hospitales"><strong>Hospitales</strong><span>Dónde hay antiveneno</span></a>
+    <a class="acceso" href="/Prevencion"><strong>Prevención</strong><span>Medidas en el campo y en el hogar</span></a>
+</nav>
+
+<partial name="_Avisos" model="Model" />
+
+<section class="dos-columnas">
+    <div class="caja">
+        <h2>Conozca las especies venenosas de Colombia</h2>
+        <p>Colombia tiene una gran diversidad de serpientes y solo una parte de ellas es venenosa. El libro digital del INS describe las especies de importancia médica.</p>
+        <p><a class="boton" href="https://serpientes.ins.gov.co/" rel="noopener" target="_blank">Libro digital de serpientes</a></p>
+    </div>
+    <div class="caja">
+        <h2>Más allá de las serpientes</h2>
+        <p>Consulte la distribución de los accidentes por animales ponzoñosos en el geovisor del INS y aprenda más en el centro educativo.</p>
+        <p><a class="boton" href="https://ofidismo.ins.gov.co/" rel="noopener" target="_blank">Geovisor del INS</a> <a class="boton boton--secundario" href="/CentroEducativo">Centro educativo</a></p>
+    </div>
+</section>

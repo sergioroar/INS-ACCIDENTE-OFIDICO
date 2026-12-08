@@ -1,0 +1,7 @@
+@model (Pestana[] Pestanas, string Actual, string Ruta)
+<ul class="pestanas__lista">
+    @foreach (var p in Model.Pestanas)
+    {
+        <li><a href="@Model.Ruta?pestana=@p.Clave" aria-current="@(p.Clave == Model.Actual ? "page" : null)">@p.Texto</a></li>
+    }
+</ul>

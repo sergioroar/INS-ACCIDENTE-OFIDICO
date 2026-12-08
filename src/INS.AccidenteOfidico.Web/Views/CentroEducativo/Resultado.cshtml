@@ -1,0 +1,20 @@
+@model INS.AccidenteOfidico.Aplicacion.Ayuda.ResultadoCuestionarioDto
+@{
+    ViewData["Title"] = "Resultado: " + Model.Titulo;
+}
+<h1>Resultado: @Model.Titulo</h1>
+<p class="resultado" role="status">Respondiste correctamente @Model.Correctas de @Model.Total preguntas.</p>
+<ol class="resultado__detalle">
+    @foreach (var d in Model.Detalle)
+    {
+        <li class="caja @(d.Correcta ? "caja--si" : "caja--no")">
+            <p><strong>@d.Enunciado</strong></p>
+            <p>
+                @(d.Correcta ? "Correcta." : d.Respuesta is null ? "Sin responder." : $"Tu respuesta: {d.Respuesta}.")
+                Respuesta correcta: @d.RespuestaCorrecta.
+            </p>
+            <p>@d.Explicacion</p>
+        </li>
+    }
+</ol>
+<p><a class="boton" href="/CentroEducativo/Cuestionario/@Model.IdCuestionario">Intentar de nuevo</a> <a class="boton boton--secundario" href="/CentroEducativo?pestana=cuestionarios">Otros cuestionarios</a></p>

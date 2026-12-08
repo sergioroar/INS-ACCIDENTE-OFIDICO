@@ -1,0 +1,44 @@
+@model CentroEducativoViewModel
+@{
+    var pestanas = (CentroEducativoViewModel.Pestanas, Model.Pestana, "/CentroEducativo");
+    ViewData["Title"] = "Centro educativo";
+}
+<h1>Centro educativo</h1>
+<p class="introduccion">Guías de prevención para cada situación y cuestionarios para poner a prueba lo aprendido.</p>
+<nav aria-label="Secciones del centro educativo">
+    <partial name="_PestanasServidor" model="pestanas" />
+</nav>
+<partial name="_AvisoValidacion" model="true" />
+
+@if (Model.Pestana == "cuestionarios")
+{
+    <ul class="catalogo__lista">
+        @foreach (var c in Model.Cuestionarios)
+        {
+            <li>
+                <article class="tarjeta-cuestionario caja">
+                    <h2>@c.Titulo</h2>
+                    <p>@c.Descripcion</p>
+                    <p class="cientifico">@c.NumeroPreguntas preguntas</p>
+                    <a class="boton" href="/CentroEducativo/Cuestionario/@c.Id">Comenzar</a>
+                </article>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <ul class="catalogo__lista">
+        @foreach (var a in Model.Articulos)
+        {
+            <li>
+                <article class="tarjeta-articulo caja @(a.Destacado ? "tarjeta-articulo--destacado" : "")">
+                    <span class="etiqueta">@a.Categoria</span>
+                    <h2><a href="/CentroEducativo/Articulo/@a.Slug">@a.Titulo</a></h2>
+                    <p>@a.Resumen</p>
+                    <p class="cientifico">@a.MinutosLectura min de lectura</p>
+                </article>
+            </li>
+        }
+    </ul>
+}

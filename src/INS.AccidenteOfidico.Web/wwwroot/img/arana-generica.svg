@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-hidden="true">
+  <rect width="320" height="200" fill="#f1ece4"/>
+  <g fill="none" stroke="#3b2f2f" stroke-width="5" stroke-linecap="round">
+    <path d="M150 95 l-40 -30 l-15 15 M150 100 l-50 -5 l-12 20 M150 105 l-45 25 l-5 20 M152 110 l-30 35 l5 15"/>
+    <path d="M170 95 l40 -30 l15 15 M170 100 l50 -5 l12 20 M170 105 l45 25 l5 20 M168 110 l30 35 l-5 15"/>
+  </g>
+  <ellipse cx="160" cy="85" rx="14" ry="12" fill="#3b2f2f"/>
+  <ellipse cx="160" cy="118" rx="20" ry="24" fill="#3b2f2f"/>
+  <text x="160" y="188" font-family="system-ui, sans-serif" font-size="12" fill="#5b5b5b" text-anchor="middle">Imagen pendiente de validación</text>
+</svg>

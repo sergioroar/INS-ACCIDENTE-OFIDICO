@@ -1,0 +1,9 @@
+@model string
+@{
+    ViewData["Title"] = "No encontrado";
+}
+<section class="estado">
+    <h1>@(string.IsNullOrWhiteSpace(Model) ? "No encontramos esa página" : Model)</h1>
+    <p>Si está ante una mordedura o picadura, no espere: llame a las líneas de emergencia de arriba.</p>
+    <p><a class="boton" href="/">Volver al inicio</a></p>
+</section>
