@@ -71,7 +71,7 @@ docs/09-politica-tratamiento-datos.md
 
 ---
 
-### Tarea 1: Identity, consentimiento y modelo de reportes
+### Task 1: Identity, consentimiento y modelo de reportes
 
 **Archivos:** Dominio (`Reporte.cs`, `ConsentimientoDatos.cs`, `EnumeracionesReporte.cs`), Datos (`Identidad/*`, `AplicativoDbContext.cs`, `Configuraciones/ReporteConfiguracion.cs`, `ConsentimientoConfiguracion.cs`, csproj), `Directory.Packages.props`, `tests/.../Integracion/EsquemaTests.cs`.
 
@@ -87,7 +87,7 @@ docs/09-politica-tratamiento-datos.md
 - [ ] **Paso 4:** commit con `[migracion:CuentasYReportes]`; esperar el commit del bot; `git pull`; commit propio vacío o con el siguiente cambio para disparar el CI.
 - [ ] **Paso 5:** CI esperado: PASA, y la migración `CuentasYReportes` y `docs/sql/esquema-aplicativo.sql` incluyen las tablas nuevas.
 
-### Tarea 2: registro, ingreso y política de datos (HU-16, HU-17, RNF-03 a RNF-05, RNF-08)
+### Task 2: registro, ingreso y política de datos (HU-16, HU-17, RNF-03 a RNF-05, RNF-08)
 
 **Archivos:** Aplicacion/Cuentas, Datos/Identidad (validador y lista), Datos/Repositorios/RepositorioCuentas.cs, Web (`CuentaController`, `PoliticaDatosController`, vistas, `Program.cs`, `_Layout` con enlace "Ingresar" o "Mis reportes · Salir"), `docs/09-politica-tratamiento-datos.md`.
 
@@ -119,7 +119,7 @@ Registro y consentimiento en una sola transacción: crear usuario y `Consentimie
 - [ ] **Paso 4:** implementar. La vista de registro tiene casilla `AceptaPolitica` con enlace a `/PoliticaDatos` que se abre en la misma pestaña (la página tiene botón Volver). `docs/09-politica-tratamiento-datos.md` es un borrador basado en la Ley 1581 de 2012 y el Decreto 1377 de 2013 (responsable INS, finalidad de orientación e investigación, datos recogidos, derechos del titular, canal contactenos@ins.gov.co, versión y fecha), marcado "Borrador para revisión de la Oficina Asesora Jurídica"; la vista muestra el mismo texto.
 - [ ] **Paso 5:** CI esperado: PASA. Commit `feat: registro e ingreso de reportantes con aceptación de la política de datos`.
 
-### Tarea 3: validación y registro del reporte en la capa de aplicación (HU-18, HU-19, HU-21 idempotencia)
+### Task 3: validación y registro del reporte en la capa de aplicación (HU-18, HU-19, HU-21 idempotencia)
 
 **Archivos:** Aplicacion/Reportes, Aplicacion/Geografia, Datos/Repositorios (`ReporteRepositorio`, `GeografiaRepositorio`), pruebas unitarias e integración de repositorio.
 
@@ -147,7 +147,7 @@ Reglas (mensajes exactos en las pruebas):
 - [ ] **Paso 3: prueba de integración** `ReporteRepositorioTests.Carrera_en_IdCliente_devuelve_el_existente`: dos `RegistrarAsync` en paralelo con el mismo `IdCliente` → un solo registro y los dos resultados con el mismo número.
 - [ ] **Paso 4:** ejecutar. FALLA. **Paso 5:** implementar. **Paso 6:** CI PASA y cobertura de Aplicacion ≥ 80 %. Commit `feat: validación y registro idempotente de reportes`.
 
-### Tarea 4: formulario de reporte, confirmación y Mis reportes (HU-18 a HU-20, HU-22)
+### Task 4: formulario de reporte, confirmación y Mis reportes (HU-18 a HU-20, HU-22)
 
 **Archivos:** `ReportesController`, `Api/GeografiaApiController`, vistas de `Reportes`, `wwwroot/js/reporte.js`, `sitio.css`, `_Navegacion` (enlace "Reportar incidente" destacado), `RutasPublicas.cs` no cambia (las rutas nuevas son privadas), `ReportesTests`.
 
@@ -174,7 +174,7 @@ Confirmación: `Recibido` muestra "Reporte número {N}", el estado "Recibido", e
   - `Api_municipios_devuelve_json_ordenado`.
 - [ ] **Paso 2:** ejecutar. FALLA. **Paso 3:** implementar. **Paso 4:** CI PASA. Agregar `/Cuenta/Registro`, `/Cuenta/Ingreso` y `/PoliticaDatos` a `herramientas/capturas.txt`. Las vistas con sesión (formulario, confirmación, Mis reportes) se capturan en la prueba de extremo a extremo de la tarea 6. Commit `feat: formulario de reporte, confirmación y Mis reportes [capturas]`.
 
-### Tarea 5: sincronización desde el teléfono (HU-21)
+### Task 5: sincronización desde el teléfono (HU-21)
 
 **Archivos:** `Api/ReportesApiController.cs`, `Program.cs` (`AddAntiforgery(o => o.HeaderName = "RequestVerificationToken")`), `SincronizacionTests`.
 
@@ -187,7 +187,7 @@ Confirmación: `Recibido` muestra "Reporte número {N}", el estado "Recibido", e
 - [ ] **Paso 1: pruebas que fallan:** `Sincronizar_nuevo_devuelve_201_y_numero`, `Sincronizar_dos_veces_devuelve_200_mismo_numero` (Foco 1), `Sincronizar_sin_sesion_devuelve_401_no_302`, `Sincronizar_sin_token_devuelve_400`, `Sincronizar_invalido_devuelve_problemas_por_campo`.
 - [ ] **Paso 2:** FALLA. **Paso 3:** implementar. **Paso 4:** CI PASA. Commit `feat: API de sincronización idempotente de reportes`.
 
-### Tarea 6: instalación, consulta sin conexión y borrador del reporte (HU-15, HU-20, HU-21)
+### Task 6: instalación, consulta sin conexión y borrador del reporte (HU-15, HU-20, HU-21)
 
 **Archivos:** `wwwroot/manifest.webmanifest`, `wwwroot/sw.js`, íconos, `_Layout` (enlace al manifiesto, `theme-color`, registro del service worker), `SinConexionController` y vista, `reporte.js` (cola en IndexedDB), `tests/js/reporte.test.mjs`, `tests/e2e/*`, `.github/workflows/e2e.yml`, `SinConexionTests`.
 
@@ -212,7 +212,7 @@ Borrador sin conexión: al enviar el formulario, si `navigator.onLine` es falso 
 - [ ] **Paso 3:** `e2e.yml`: en cada push, SQL Server como servicio (igual que `capturas.yml`), publica y arranca la app, `npm ci` en `tests/e2e`, `npx playwright install --with-deps chromium`, `npx playwright test`; también `node --test tests/js`. Esperado: FALLA.
 - [ ] **Paso 4:** implementar. **Paso 5:** CI y e2e PASAN. Commit `feat: instalación en el teléfono, consulta sin conexión y reportes pendientes`.
 
-### Tarea 7: documentación del plan 2
+### Task 7: documentación del plan 2
 
 **Archivos:** `docs/02-especificacion-requerimientos.md` (matriz HU-15 a HU-22 generada desde las etiquetas de las pruebas, como en el plan 1; HU-20 marcada "GPS en plan 2, mapa en plan 3"; en HU-18 cambiar "para contribuir a la vigilancia" por "para orientar la atención y apoyar la investigación"), `docs/03-modelo-aplicativo.md` (vistas de cuenta, reporte, Mis reportes y sin conexión, con capturas), `docs/04-diseno-base-datos.md` (tablas de identidad, consentimiento y reportes; diagrama actualizado), `docs/05-arquitectura-tecnica.md` (autenticación, service worker, sincronización y decisión de arquitectura sobre el mapa), `docs/09-politica-tratamiento-datos.md`.
 
