@@ -81,9 +81,9 @@ docs/09-politica-tratamiento-datos.md
 - Produce: `ConsentimientoDatos { int Id; int IdUsuario; string VersionPolitica; DateTimeOffset FechaAceptacion; string Ip }`.
 - Enumeraciones (texto en la base, como en el plan 1): `TipoAnimal { Serpiente, Escorpion, Arana, Otro }`, `Gravedad { Leve, Moderado, Grave, Fatal }`, `AreaOcurrencia { Cabecera, CentroPoblado, RuralDisperso }`, `Genero { Masculino, Femenino, Otro }`, `ParteCuerpo { Mano, Pie, Pierna, Brazo, Torso, Cabeza, Otro }`, `EstadoReporte { Recibido, EnVerificacion, Verificado, Descartado }`, `TamanoSerpiente { Menor30, De30a100, Mayor100 }`, `TamanoEscorpion { Menor5, De5a10, Mayor10 }`, `TamanoArana { Menor2, De2a5, Mayor5 }`, `TipoTela { Irregular, Circular, Embudo, SinTela, NoSabe }`. `GrupoDeclarado` reutiliza `NivelRiesgo` (G1 a G5) y admite nulo como "desconocido".
 
-- [ ] **Paso 1: prueba que falla.** `EsquemaTests.Indice_unico_en_IdCliente` (HU-21, Foco 1): inserta dos `Reporte` con el mismo `IdCliente` mediante `FabricaAplicativo.CrearDbContext()` y espera `DbUpdateException`. `EsquemaTests.Tablas_de_identidad_existen`: consulta `INFORMATION_SCHEMA.TABLES` y espera `AspNetUsers`, `Consentimiento`, `Reporte`, `ReporteSerpiente`.
+- [ ] **Paso 1: prueba que falla.** `EsquemaTests.Indice_unico_en_IdCliente` (HU-21, Foco 1): inserta dos `Reporte` con el mismo `IdCliente` mediante `FabricaAplicativo.CrearDbContext()` y espera `DbUpdateException`. `EsquemaTests.Tablas_de_identidad_existen`: consulta `INFORMATION_SCHEMA.TABLES` y espera `AspNetUsers`, `ConsentimientoDatos`, `Reporte`, `ReporteSerpiente`, `ReporteEscorpion`, `ReporteArana` y `ReporteOtro`.
 - [ ] **Paso 2:** ejecutar en CI. Esperado: FALLA (no compila: `Reporte` no existe).
-- [ ] **Paso 3:** implementar entidades, configuraciones (índice único en `IdCliente`; FK a `Municipio`, `Departamento`, `Hospital` y `AspNetUsers` con `Restrict`; `Descripcion` hasta 1000, `HospitalOtro` hasta 200, colores y marcas hasta 100) y el paso a `IdentityDbContext`. Registrar los convertidores de las enumeraciones nuevas en `ConfigureConventions`.
+- [ ] **Paso 3:** implementar entidades, configuraciones (tablas `Reporte`, `ReporteSerpiente`, `ReporteEscorpion`, `ReporteArana`, `ReporteOtro` y `ConsentimientoDatos`; cada detalle con `OwnsOne(...).ToTable(...)` y `WithOwner().HasForeignKey("IdReporte")`; índice único en `IdCliente`; FK a `Municipio`, `Departamento`, `Hospital` y `AspNetUsers` con `Restrict`; `Descripcion` hasta 1000, `HospitalOtro` hasta 200, colores y marcas hasta 100) y el paso a `IdentityDbContext`. Registrar los convertidores de las enumeraciones nuevas en `ConfigureConventions`.
 - [ ] **Paso 4:** commit con `[migracion:CuentasYReportes]`; esperar el commit del bot; `git pull`; commit propio vacío o con el siguiente cambio para disparar el CI.
 - [ ] **Paso 5:** CI esperado: PASA, y la migración `CuentasYReportes` y `docs/sql/esquema-aplicativo.sql` incluyen las tablas nuevas.
 
@@ -94,11 +94,14 @@ docs/09-politica-tratamiento-datos.md
 **Interfaces:**
 - Produce: `ICuentaService.RegistrarAsync(RegistroDto dto, string ip, CancellationToken ct) : Task<ResultadoRegistro>`; `RegistroDto(string Nombre, string Celular, string Contrasena, string ConfirmacionContrasena, bool AceptaPolitica)`; `ResultadoRegistro(bool Exito, int? IdUsuario, IReadOnlyDictionary<string, string> Errores)`. Errores indexados por nombre de propiedad del DTO.
 - Produce: `PoliticaDatos.VersionVigente = "1.0"` (constante en Aplicacion).
+- Produce (pruebas): `Sesiones.IniciarSesionAsync(FabricaAplicativo f) : Task<(HttpClient cliente, string celular)>` en el proyecto de integración. Registra una cuenta con un celular único (`"3" + 9 dígitos de un contador atómico`) porque todas las pruebas comparten la misma base, y devuelve un cliente con la cookie (`HandleCookies = true`, `AllowAutoRedirect = false`). Lee el token antifalsificación del formulario.
 - Rutas: `GET/POST /Cuenta/Registro`, `GET/POST /Cuenta/Ingreso?returnUrl=`, `POST /Cuenta/Salir`, `GET /PoliticaDatos`.
 
-Configuración de Identity: `RequiredLength = 10`, sin `RequireDigit/Lowercase/Uppercase/NonAlphanumeric`, `RequireUniqueEmail = false`, `Lockout.MaxFailedAccessAttempts = 5`, `DefaultLockoutTimeSpan = 15 min`, `AllowedForNewUsers = true`. Cookie: `LoginPath = /Cuenta/Ingreso`, `HttpOnly`, `SecurePolicy = Always`, `SameSite = Lax`, 30 días deslizantes (el reportante vuelve a la vereda sin señal y necesita la sesión activa para sincronizar). `ValidadorContrasenaGenerica : IPasswordValidator<Usuario>` rechaza contraseñas de `contrasenas-genericas.txt` (comparación sin mayúsculas) y las que contienen el `UserName`.
+Configuración de Identity: `RequiredLength = 10`, sin `RequireDigit/Lowercase/Uppercase/NonAlphanumeric`, `RequireUniqueEmail = false`, `Lockout.MaxFailedAccessAttempts = 5`, `DefaultLockoutTimeSpan = 15 min`, `AllowedForNewUsers = true`. Cookie: `LoginPath = /Cuenta/Ingreso`, `HttpOnly`, `SecurePolicy = Always` (en el ambiente `Development`, `SameAsRequest`, porque el script local `herramientas/local/iniciar-mac.command` sirve por http://localhost), `SameSite = Lax`, 30 días deslizantes (el reportante vuelve a la vereda sin señal y necesita la sesión activa para sincronizar). `ValidadorContrasenaGenerica : IPasswordValidator<Usuario>` rechaza contraseñas de `contrasenas-genericas.txt` (comparación sin mayúsculas) y las que contienen el `UserName`.
 
-Registro y consentimiento en una sola transacción: crear usuario y `ConsentimientoDatos` o ninguno.
+Registro y consentimiento en una sola transacción: crear usuario y `ConsentimientoDatos` o ninguno. Para no revelar por tiempo de respuesta que un celular existe, el servicio calcula el hash de la contraseña también cuando el celular está repetido.
+
+`Program.cs`: `AddIdentity<Usuario, IdentityRole<int>>().AddEntityFrameworkStores<AplicativoDbContext>().AddDefaultTokenProviders()`, `UseAuthentication()` y `UseAuthorization()` después de `UseRouting()`. Agregar `/Cuenta/Registro`, `/Cuenta/Ingreso`, `/PoliticaDatos` y `/SinConexion` (tarea 6) a `RutasPublicas.Todas`, que ya prueba los botones de emergencia en cada ruta.
 
 - [ ] **Paso 1: pruebas unitarias que fallan** (`CuentaServiceTests`, con un `IRepositorioCuentas` falso):
   - `Registro_sin_aceptar_politica_falla` → `Errores["AceptaPolitica"]` = "Debes aceptar la política de tratamiento de datos para crear la cuenta."
@@ -108,7 +111,7 @@ Registro y consentimiento en una sola transacción: crear usuario y `Consentimie
 - [ ] **Paso 2: pruebas de integración que fallan** (`CuentaTests`):
   - `Registro_crea_cuenta_y_deja_sesion_iniciada` → POST válido redirige a `/Reportes/Nuevo` y fija la cookie.
   - `Contrasena_corta_o_generica_se_rechaza` con `"corta123"` y `"1234567890"` → 200 con mensaje en el campo.
-  - `Celular_repetido_no_revela_la_cuenta` (Foco 4) → mensaje exacto "No pudimos crear la cuenta con ese celular. Si ya tienes una, ingresa." y el HTML no contiene el nombre de la cuenta existente.
+  - `Celular_repetido_no_revela_la_cuenta` (Foco 4) → mensaje exacto "No pudimos crear la cuenta con ese celular. Si ya tienes una, ingresa." y el HTML no contiene el nombre de la cuenta existente. (El tiempo de respuesta no se mide en la prueba; lo garantiza el hash siempre calculado.)
   - `Cinco_fallos_bloquean_quince_minutos` → el sexto intento con la contraseña correcta muestra "Tu cuenta está bloqueada por 15 minutos".
   - `Politica_de_datos_es_publica` → `GET /PoliticaDatos` 200 y contiene "Versión 1.0".
   - `Registro_sin_token_es_rechazado` → 400.
@@ -152,6 +155,10 @@ Reglas (mensajes exactos en las pruebas):
 - Consume: `IReporteService`, `IGeografiaService`.
 - Rutas: `GET /Reportes/Nuevo?tipo=&departamento=` y `POST /Reportes/Nuevo` (`[Authorize]`), `GET /Reportes/Recibido/{numero}`, `GET /Reportes` (Mis reportes), `GET /api/geografia/municipios/{departamento}` y `/api/geografia/hospitales/{departamento}` (JSON público).
 
+Navegación: se agrega "Reportar incidente" (`/Reportes/Nuevo`) después de "Centro educativo", como en el menú del prototipo; `PlantillaTests.Menu_tiene_las_secciones_en_orden` se actualiza en el mismo commit. La cabecera muestra "Ingresar" sin sesión y "Mis reportes" y "Salir" con sesión.
+
+`Program.cs`: `AddControllersWithViews(...).AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))`.
+
 Comportamiento sin JavaScript: el tipo de animal es un grupo de botones de envío (`name="tipo"`, `formmethod="get"`) que recarga el formulario con los campos del tipo; el departamento tiene botón "Cargar municipios" que recarga con `?departamento=`. El formulario lleva un campo oculto `IdCliente` con `Guid.NewGuid()` generado en el servidor. Con JavaScript, `reporte.js` oculta esos botones, filtra municipios y hospitales por la API y agrega el botón "Usar mi ubicación" (`navigator.geolocation`, guarda latitud y longitud en campos ocultos y muestra "Ubicación tomada del GPS" con la precisión en metros). El hospital es una lista del directorio del departamento con la opción final "Otro (escribir)".
 
 Confirmación: `Recibido` muestra "Reporte número {N}", el estado "Recibido", el texto "Tu reporte sirve para orientar e investigar. No reemplaza la atención médica: si hubo mordedura, ve al hospital o llama al 123." y los botones de emergencia.
@@ -165,7 +172,7 @@ Confirmación: `Recibido` muestra "Reporte número {N}", el estado "Recibido", e
   - `Envio_con_municipio_ajeno_muestra_error_en_el_campo` (Foco 2).
   - `Mis_reportes_lista_solo_los_propios_con_estado` (HU-22): dos usuarios, cada uno ve solo los suyos.
   - `Api_municipios_devuelve_json_ordenado`.
-- [ ] **Paso 2:** ejecutar. FALLA. **Paso 3:** implementar. **Paso 4:** CI PASA. Actualizar `capturas.yml` con `Reportes/Nuevo?tipo=Serpiente` (iniciar sesión en el flujo con una cuenta de prueba creada por `curl` contra `/Cuenta/Registro`, leyendo el token del formulario). Commit `feat: formulario de reporte, confirmación y Mis reportes [capturas]`.
+- [ ] **Paso 2:** ejecutar. FALLA. **Paso 3:** implementar. **Paso 4:** CI PASA. Agregar `/Cuenta/Registro`, `/Cuenta/Ingreso` y `/PoliticaDatos` a `herramientas/capturas.txt`. Las vistas con sesión (formulario, confirmación, Mis reportes) se capturan en la prueba de extremo a extremo de la tarea 6. Commit `feat: formulario de reporte, confirmación y Mis reportes [capturas]`.
 
 ### Tarea 5: sincronización desde el teléfono (HU-21)
 
@@ -173,6 +180,7 @@ Confirmación: `Recibido` muestra "Reporte número {N}", el estado "Recibido", e
 
 **Interfaces:**
 - Consume: `IReporteService.RegistrarAsync`.
+- El filtro global `AutoValidateAntiforgeryTokenAttribute` del plan 1 ya cubre los controladores `[ApiController]`; solo se agrega el nombre de la cabecera.
 - Produce: `POST /api/reportes/sincronizar` (`[Authorize]`, `[ApiController]`), cuerpo `NuevoReporteDto` en JSON (enumeraciones como texto), respuestas: `201` con `{ numero, estado }` si es nuevo; `200` con el mismo cuerpo si `YaExistia`; `400` con `ValidationProblemDetails` (claves en camelCase) si hay errores; `401` sin sesión (no redirige: `OnRedirectToLogin` devuelve 401 para rutas `/api`).
 - Produce: `GET /api/antifalsificacion` (`[Authorize]`) devuelve `{ token }` para la cabecera.
 
@@ -192,12 +200,15 @@ Service worker (`sw.js`, versión en una constante `VERSION`):
 - Navegación: red primero; si falla, caché; si no hay caché, `/SinConexion`.
 - Estáticos: caché primero.
 - Nunca guarda en caché respuestas de `/api/`, `/Cuenta/` ni `/Reportes` (datos personales).
+- `Program.cs`: `UseStaticFiles` con `OnPrepareResponse` que pone `Cache-Control: no-cache` a `/sw.js`, para que una versión nueva se instale sin esperar.
 - Al abrir `/Hospitales?departamento=XX` con conexión, la respuesta queda en caché (consulta del departamento del usuario).
 
 Borrador sin conexión: al enviar el formulario, si `navigator.onLine` es falso o el `fetch` falla, `reporte.js` guarda el objeto en IndexedDB (`aplicativo-ofidico`, almacén `reportes-pendientes`, llave `idCliente`), muestra "Guardado en tu teléfono. Se enviará cuando haya señal." y el estado "Pendiente de envío". Se intenta enviar en el evento `online`, al cargar cualquier página con sesión y con el botón "Enviar ahora" de Mis reportes, que además lista los pendientes leídos de IndexedDB. Las coordenadas del GPS se guardan aunque no haya mapa (HU-20, parte de GPS; la confirmación en mapa pasa al plan 3).
 
+- Íconos: PNG de 192 y 512 px generados una vez con Python (Pillow) a partir del ícono SVG del encabezado, con fondo verde institucional; se versionan en el repositorio.
+
 - [ ] **Paso 1: pruebas que fallan.** `SinConexionTests`: `Manifiesto_valido` (JSON con `name`, `start_url = "/"`, `display = "standalone"`, `lang = "es-CO"` e íconos 192 y 512), `Service_worker_se_sirve_como_javascript_sin_cache_http` (`Content-Type` `text/javascript`, `Cache-Control: no-cache`), `Pagina_sin_conexion_tiene_botones_de_emergencia`. `tests/js/reporte.test.mjs`: `formularioAObjeto` convierte vacíos a null y números; `procesarCola` con respuestas 201, 200, 400, 401 y error de red.
-- [ ] **Paso 2: prueba de extremo a extremo que falla** (`tests/e2e/sin-conexion.spec.mjs`, Chromium 360 × 780): visita `/` y `/PrimerosAuxilios`, `context.setOffline(true)`, recarga `/PrimerosAuxilios` (se ve), abre `/CentroEducativo` (Foco 5: se ve "Sin conexión" y `a[href="tel:123"]`); registra una cuenta, llena un reporte de serpiente, lo envía sin conexión (ve "Pendiente de envío"), vuelve la conexión y en Mis reportes el reporte aparece "Recibido".
+- [ ] **Paso 2: prueba de extremo a extremo que falla** (`tests/e2e/sin-conexion.spec.mjs`, Chromium 360 × 780; guarda capturas de Registro, Nuevo reporte, Recibido, Mis reportes con un pendiente y Sin conexión en `tests/e2e/capturas`, publicadas como artefacto del flujo): visita `/` y `/PrimerosAuxilios`, `context.setOffline(true)`, recarga `/PrimerosAuxilios` (se ve), abre `/CentroEducativo` (Foco 5: se ve "Sin conexión" y `a[href="tel:123"]`); registra una cuenta, llena un reporte de serpiente, lo envía sin conexión (ve "Pendiente de envío"), vuelve la conexión y en Mis reportes el reporte aparece "Recibido".
 - [ ] **Paso 3:** `e2e.yml`: en cada push, SQL Server como servicio (igual que `capturas.yml`), publica y arranca la app, `npm ci` en `tests/e2e`, `npx playwright install --with-deps chromium`, `npx playwright test`; también `node --test tests/js`. Esperado: FALLA.
 - [ ] **Paso 4:** implementar. **Paso 5:** CI y e2e PASAN. Commit `feat: instalación en el teléfono, consulta sin conexión y reportes pendientes`.
 
@@ -209,6 +220,10 @@ Borrador sin conexión: al enviar el formulario, si `navigator.onLine` es falso 
 - [ ] **Paso 2:** CI PASA. Commit `docs: documentos 02 a 05 y 09 al cierre del plan 2`.
 
 ---
+
+## Vista local
+
+Al cierre de cada tarea, Sergio puede ver el avance con doble clic en `herramientas/local/iniciar-mac.command` (SQL Server en Docker y el aplicativo en http://localhost:5080). Cada tarea que cambie pantallas se verifica también así antes de marcarla completa, cuando el Mac esté conectado.
 
 ## Decisiones tomadas en este plan
 
