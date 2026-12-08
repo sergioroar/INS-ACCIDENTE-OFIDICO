@@ -6,6 +6,10 @@ const celular = "3" + String(Date.now()).slice(-9);
 async function llenarReporteSerpiente(page) {
   await page.getByLabel("Serpiente", { exact: true }).check();
   await expect(page.locator("fieldset[data-tipo='Serpiente']")).toBeVisible();
+  // Solo las preguntas del animal elegido; con JavaScript no se ven los botones que recargan la página.
+  for (const otro of ["Escorpion", "Arana", "Otro"]) await expect(page.locator(`fieldset[data-tipo='${otro}']`)).toBeHidden();
+  await expect(page.getByRole("button", { name: "Cargar municipios" })).toBeHidden();
+  await expect(page.locator("#HospitalOtro")).toBeHidden();
   await page.locator("#CodigoDepartamento").selectOption("68");
   await expect(page.locator("#CodigoMunicipio option[value='68689']")).toHaveCount(1);
   await page.locator("#CodigoMunicipio").selectOption("68689");
@@ -40,6 +44,10 @@ test("consulta sin conexión y reporte guardado en el teléfono", async ({ page,
   await page.screenshot({ path: `${capturas}/registro.png`, fullPage: true });
   await page.getByRole("button", { name: "Crear cuenta" }).click();
   await expect(page).toHaveURL(/\/Reportes\/Nuevo/);
+  // En 360 px el enlace de la cuenta no se monta sobre el nombre del aplicativo.
+  const marca = await page.locator(".marca").boundingBox();
+  const cuenta = await page.locator(".cuenta").boundingBox();
+  expect(marca.x + marca.width).toBeLessThanOrEqual(cuenta.x);
 
   // 4. Reporte enviado sin señal: queda guardado en el teléfono.
   await llenarReporteSerpiente(page);
