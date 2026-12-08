@@ -120,7 +120,15 @@ if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Pruebas"
 app.UseStatusCodePagesWithReExecute("/Error/{0}");
 
 app.UseHttpsRedirection();
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    // El navegador revisa el service worker en cada visita: una versión nueva se instala sin esperar la caché HTTP.
+    OnPrepareResponse = c =>
+    {
+        if (c.Context.Request.Path.Equals("/sw.js", StringComparison.OrdinalIgnoreCase))
+            c.Context.Response.Headers.CacheControl = "no-cache";
+    },
+});
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();

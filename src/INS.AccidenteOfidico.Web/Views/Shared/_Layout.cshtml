@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"] | Accidente ofídico INS</title>
     <link rel="stylesheet" href="~/css/sitio.css" asp-append-version="true" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#1f5c3a" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/icono-192.png" />
+    <link rel="apple-touch-icon" href="/img/icono-192.png" />
 </head>
 <body>
     <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -42,5 +46,11 @@
         <p>Instituto Nacional de Salud. Este aplicativo orienta y educa; no reemplaza la atención médica ni la notificación al Sivigila.</p>
     </footer>
     <script src="~/js/menu.js" asp-append-version="true"></script>
+    <script src="~/js/registro-sw.js" asp-append-version="true"></script>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        @* Formulario de reporte y envío de los reportes guardados en el teléfono. *@
+        <script src="~/js/reporte.js" asp-append-version="true"></script>
+    }
 </body>
 </html>
