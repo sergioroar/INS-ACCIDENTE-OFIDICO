@@ -6,6 +6,8 @@ using INS.AccidenteOfidico.Aplicacion.Ayuda;
 using INS.AccidenteOfidico.Aplicacion.Catalogo;
 using INS.AccidenteOfidico.Aplicacion.Contenido;
 using INS.AccidenteOfidico.Aplicacion.Cuentas;
+using INS.AccidenteOfidico.Aplicacion.Geografia;
+using INS.AccidenteOfidico.Aplicacion.Reportes;
 using INS.AccidenteOfidico.Aplicacion.Hospitales;
 using INS.AccidenteOfidico.Datos;
 using INS.AccidenteOfidico.Datos.Identidad;
@@ -36,6 +38,10 @@ builder.Services.AddScoped<IAvisoRepositorio, AvisoRepositorio>();
 builder.Services.AddScoped<IAvisoService, AvisoService>();
 builder.Services.AddScoped<IRepositorioCuentas, RepositorioCuentas>();
 builder.Services.AddScoped<ICuentaService, CuentaService>();
+builder.Services.AddScoped<IReporteRepositorio, ReporteRepositorio>();
+builder.Services.AddScoped<IReporteService, ReporteService>();
+builder.Services.AddScoped<IGeografiaRepositorio, GeografiaRepositorio>();
+builder.Services.AddScoped<IGeografiaService, GeografiaService>();
 builder.Services.AddSingleton(TimeProvider.System);
 
 // Cuentas de reportantes (RNF-03 a RNF-05): frase de al menos 10 caracteres y bloqueo tras 5 fallos.
