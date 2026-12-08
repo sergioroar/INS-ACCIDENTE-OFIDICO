@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Documento | Arquitectura técnica del aplicativo de prevención y orientación ante el accidente ofídico |
-| Alcance | Estado al cierre del plan 1 (consulta pública). Se actualiza al cierre de cada plan |
+| Alcance | Estado al cierre del plan 2 (consulta pública, cuentas, reporte y modo sin conexión). Se actualiza al cierre de cada plan |
 | Normas de referencia | PETIC 2017-2023 del INS, págs. 30 a 32 (infraestructura), 31 y 62 (desarrollo en .NET, SQL Server, tres capas y MVC) |
 | Diseño aprobado | `docs/superpowers/specs/2026-12-03-aplicativo-accidente-ofidico-net-design.md` |
 
@@ -42,7 +42,7 @@ flowchart TB
 | `INS.AccidenteOfidico.Datos` | Acceso a datos | Implementa los repositorios con EF Core, mapea las tablas, guarda las migraciones y carga la semilla | Aplicacion, Dominio |
 | `INS.AccidenteOfidico.Dominio` | Transversal | Entidades y enumeraciones, sin dependencias externas | Ninguno |
 
-La dependencia va de afuera hacia adentro: la capa de datos implementa interfaces que declara la capa de aplicación (`IEspecieRepositorio`, `IHospitalRepositorio`, `IContenidoRepositorio`, `IAyudaRepositorio`, `IAvisoRepositorio`). Así la lógica de negocio se prueba con repositorios falsos y sin base de datos.
+La dependencia va de afuera hacia adentro: la capa de datos implementa interfaces que declara la capa de aplicación (`IEspecieRepositorio`, `IHospitalRepositorio`, `IContenidoRepositorio`, `IAyudaRepositorio`, `IAvisoRepositorio` y, desde el plan 2, `IRepositorioCuentas`, `IReporteRepositorio`, `IGeografiaRepositorio`). Así la lógica de negocio se prueba con repositorios falsos y sin base de datos.
 
 ### 2.1 Componentes del plan 1
 
@@ -54,6 +54,40 @@ La dependencia va de afuera hacia adentro: la capa de datos implementa interface
 | Hospitales | `HospitalesController` | `IHospitalService` | `HospitalRepositorio` |
 | Centro de ayuda y centro educativo | `CentroAyudaController`, `CentroEducativoController` | `IAyudaService`, `IContenidoService` | `AyudaRepositorio` |
 | Errores 404 y 500 | `ErrorController` | Ninguno | Ninguno |
+
+### 2.2 Componentes del plan 2
+
+| Función | Controlador | Servicio | Repositorio |
+|---|---|---|---|
+| Registro, ingreso y salida | `CuentaController` (con `UserManager` y `SignInManager` de Identity) | `ICuentaService` | `RepositorioCuentas` (cuenta y consentimiento en una transacción) |
+| Política de datos | `PoliticaDatosController` | Ninguno | Ninguno |
+| Formulario, confirmación y Mis reportes | `ReportesController` | `IReporteService`, `IGeografiaService` | `ReporteRepositorio`, `GeografiaRepositorio` |
+| Listas para el formulario | `Api/GeografiaApiController` | `IGeografiaService` | `GeografiaRepositorio` |
+| Sincronización desde el teléfono | `Api/ReportesApiController` | `IReporteService` | `ReporteRepositorio` |
+| Página sin conexión | `SinConexionController` | Ninguno | Ninguno |
+
+Reglas en la capa de aplicación: `CuentaService` (celular, confirmación, aceptación de la política), `ValidadorReporte` (obligatorios, fechas en hora de Bogotá con `FechaBogota`, municipio del departamento, edad, coordenadas dentro de Colombia, hospital, detalle por tipo de animal, largos) y `ReporteService` (idempotencia por `IdCliente`).
+
+En el navegador: `wwwroot/sw.js` (service worker), `wwwroot/js/registro-sw.js` y `wwwroot/js/reporte.js` (formulario, cola de pendientes en IndexedDB y sincronización).
+
+```mermaid
+sequenceDiagram
+    participant T as Teléfono (reporte.js)
+    participant I as IndexedDB
+    participant S as Servidor
+    T->>S: POST /api/reportes/sincronizar (cabecera RequestVerificationToken)
+    alt sin señal o falla la red
+        T->>I: guarda { idCliente, datos, estado: pendiente }
+        Note over T: "Pendiente de envío"
+        T-->>T: evento online, nueva página o "Enviar ahora"
+        T->>S: GET /api/antifalsificacion
+        T->>S: POST /api/reportes/sincronizar
+    end
+    S->>S: ¿existe IdCliente? → 200 con el mismo número
+    S->>S: valida y guarda → 201 { numero, estado: Recibido }
+    S-->>T: 400 errores por campo · 401 sesión vencida
+    T->>I: quita lo enviado; marca rechazado el 400
+```
 
 ## 3. Despliegue
 
@@ -143,7 +177,38 @@ En `Development` se muestran los errores detallados. En los demás ambientes se 
 
 ### ADR-08. Protección CSRF global
 
-- **Decisión.** `AutoValidateAntiforgeryTokenAttribute` como filtro global: todo POST exige el token antifalsificación (RNF-09). Los formularios lo incluyen con el tag helper `form`.
+- **Decisión.** `AutoValidateAntiforgeryTokenAttribute` como filtro global: todo POST exige el token antifalsificación (RNF-09). Los formularios lo incluyen con el tag helper `form`; la API de sincronización lo recibe en la cabecera `RequestVerificationToken`.
+- **Consecuencia descubierta en el plan 2.** `UseStatusCodePagesWithReExecute` re-ejecuta la petición con su método original, así que un POST que terminaba en 404 llegaba a `/Error/404` como POST sin token y se volvía 400. `ErrorController` lleva `[IgnoreAntiforgeryToken]` (no cambia nada) y la API desactiva las páginas de estado en sus 401 y 403.
+
+### ADR-09. Cuentas con ASP.NET Core Identity y sesión de 30 días
+
+- **Contexto.** Quien reporta vive en veredas sin señal estable y sincroniza cuando vuelve la conexión; no puede volver a ingresar sin internet. El PETIC exige contraseñas cifradas, mínimo 10 caracteres y bloqueo.
+- **Decisión.** Identity con llave entera y el celular como usuario. Contraseña de 10 caracteres sin reglas de composición, más una lista de contraseñas genéricas (`ValidadorContrasenaGenerica`). Bloqueo de 15 minutos tras 5 fallos. Cookie `HttpOnly`, `SameSite=Lax`, `Secure` fuera de `Development`, con 30 días deslizantes. Las rutas `/api` responden 401 en vez de redirigir.
+- **Consecuencias.** Se acorta la sesión en el plan 5 si la OTIC lo exige; los pendientes esperan al siguiente ingreso. Nombre y celular se cifran en el plan 5 (RNF-07).
+
+### ADR-10. Aplicación instalable con service worker propio
+
+- **Contexto.** En el campo no hay señal, pero primeros auxilios y los números de emergencia tienen que estar a mano.
+- **Decisión.** Manifiesto y `sw.js` escrito a mano, sin librerías. Precarga Inicio, Primeros auxilios, Prevención, Serpientes, `/SinConexion` y los estáticos. Navegación: red primero, luego copia guardada, luego `/SinConexion`. Estáticos: caché primero. Nunca guarda `/api`, `/Cuenta` ni `/Reportes`. `/sw.js` se sirve con `Cache-Control: no-cache` y la caché lleva la constante `VERSION`.
+- **Consecuencias.** Al publicar cambios de CSS o JavaScript hay que subir `VERSION` para que los teléfonos renueven la copia. El formulario de reporte no se guarda (es privado): se puede enviar sin señal uno ya abierto, pero no abrirlo sin señal.
+
+### ADR-11. Reportes idempotentes con identificador del cliente
+
+- **Contexto.** Un reporte guardado sin señal puede enviarse dos veces (reintento, dos pestañas, evento `online` y botón a la vez).
+- **Decisión.** El teléfono genera un GUID (`IdCliente`) por reporte. El servidor busca primero ese GUID y, si es de la misma persona, devuelve el mismo número con 200. Una carrera que viola el índice único se captura (errores 2601 y 2627 de SQL Server) y se resuelve igual. Si el GUID es de otra persona, responde un error general que no revela nada.
+- **Consecuencias.** Hay una prueba de integración con dos envíos en paralelo contra SQL Server real.
+
+### ADR-12. Mapa del formulario en el plan 3
+
+- **Contexto.** Marcar el punto en un mapa necesita teselas. Las de OpenStreetMap son un servicio externo (choca con ADR-05) y su política de uso no admite tráfico de una aplicación institucional.
+- **Decisión.** En el plan 2 el formulario guarda las coordenadas del GPS con su precisión. El mapa llega en el plan 3, con Leaflet copiado en `wwwroot/lib` y un servidor de teselas de la OTIC, el mismo que usará el mapa de inicio.
+- **Consecuencias.** Sin GPS, el reporte queda con departamento y municipio, que es la unidad que usan el tablero y el mapa (nunca un punto exacto).
+
+### ADR-13. Formularios leídos con cultura invariante
+
+- **Contexto.** Con `es-CO`, el punto es separador de miles: la latitud `6.8812` se leería como 68812.
+- **Decisión.** `FormularioInvarianteFactory` reemplaza al proveedor de valores de formulario y lee con cultura invariante, como ya se leen la URL y el JSON. Las vistas escriben los decimales con cultura invariante.
+- **Consecuencias.** La interfaz sigue en `es-CO`; solo cambia cómo se leen los datos enviados.
 
 ## 6. Calidad e integración continua
 
@@ -155,6 +220,8 @@ En `Development` se muestran los errores detallados. En los demás ambientes se 
 | Cobertura de la capa de aplicación ≥ 80 % (RNF-15) | coverlet y `herramientas/cobertura.py`, que combina unitarias e integración y falla bajo el umbral | `.github/workflows/ci.yml` |
 | Migraciones y script SQL | `dotnet ef` | `.github/workflows/migracion.yml` |
 | Capturas de pantalla | Aplicativo publicado contra SQL Server real y Playwright | `.github/workflows/capturas.yml` |
+| Pruebas de JavaScript (RNF-16) | `node --test` sobre `formularioAObjeto` y `procesarCola` de `reporte.js` | `tests/js`, `.github/workflows/e2e.yml` |
+| Prueba de extremo a extremo sin conexión | Playwright con Chromium 360 × 780 contra el aplicativo publicado: consulta sin señal, registro, reporte guardado en el teléfono, sincronización. Con `[capturas]` sube las capturas con sesión a `docs/capturas` | `tests/e2e`, `.github/workflows/e2e.yml` |
 
 ## 7. Paquetes de terceros
 
@@ -165,6 +232,7 @@ Versiones fijadas en `Directory.Packages.props` (gestión central de paquetes).
 | .NET SDK y ASP.NET Core | 10.0 (`global.json`: 10.0.100 o superior en la banda) | MIT | Plataforma |
 | Microsoft.EntityFrameworkCore.SqlServer | 10.0.15 | MIT | Acceso a SQL Server |
 | Microsoft.EntityFrameworkCore.Design | 10.0.15 | MIT | Generación de migraciones (solo diseño, no se publica) |
+| Microsoft.AspNetCore.Identity.EntityFrameworkCore | 10.0.15 | MIT | Cuentas, contraseñas y bloqueo |
 | Microsoft.AspNetCore.Mvc.Testing | 10.0.15 | MIT | Pruebas de integración |
 | Microsoft.NET.Test.Sdk | 18.12.0 | MIT | Ejecución de pruebas |
 | xunit | 2.9.3 | Apache-2.0 | Marco de pruebas |
@@ -172,5 +240,6 @@ Versiones fijadas en `Directory.Packages.props` (gestión central de paquetes).
 | coverlet.collector | 6.0.4 | MIT | Cobertura |
 | Testcontainers.MsSql | 4.17.0 | MIT | SQL Server en contenedor para pruebas |
 | AngleSharp | 1.11.0 | MIT | Lectura del HTML en pruebas |
+| @playwright/test (npm, `tests/e2e`) | 1.65.2 | Apache-2.0 | Prueba de extremo a extremo |
 
-Solo la plataforma y Microsoft.EntityFrameworkCore.SqlServer llegan al servidor de producción; los demás son de diseño o de prueba.
+Solo la plataforma, Microsoft.EntityFrameworkCore.SqlServer y Microsoft.AspNetCore.Identity.EntityFrameworkCore llegan al servidor de producción; los demás son de diseño o de prueba.

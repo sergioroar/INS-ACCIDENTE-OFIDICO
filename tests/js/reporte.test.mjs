@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { formularioAObjeto, procesarCola } = require("../../src/INS.AccidenteOfidico.Web/wwwroot/js/reporte.js");
 
+// HU-19, HU-20, HU-21
 test("formularioAObjeto convierte vacíos a null, números, casillas y detalle anidado", () => {
   const objeto = formularioAObjeto([
     ["__RequestVerificationToken", "token"],
@@ -48,6 +49,7 @@ test("formularioAObjeto convierte vacíos a null, números, casillas y detalle a
   });
 });
 
+// HU-21
 test("formularioAObjeto sin la casilla de autorización la deja en false", () => {
   assert.equal(formularioAObjeto([["TipoAnimal", "Arana"]]).autorizaDatos, false);
   assert.equal(formularioAObjeto([["Escorpion.TenazasGrandes", "false"]]).escorpion.tenazasGrandes, false);
@@ -55,6 +57,7 @@ test("formularioAObjeto sin la casilla de autorización la deja en false", () =>
 
 const item = (id) => ({ idCliente: id, datos: { idCliente: id }, estado: "pendiente" });
 
+// HU-21
 test("procesarCola: 201 y 200 se quitan; 400 queda rechazado con los errores", async () => {
   const respuestas = { a: 201, b: 200, c: { codigo: 400, errores: { codigoMunicipio: ["Elige un municipio del departamento seleccionado."] } } };
   const r = await procesarCola([item("a"), item("b"), item("c")], async (datos) => respuestas[datos.idCliente]);
@@ -64,6 +67,7 @@ test("procesarCola: 201 y 200 se quitan; 400 queda rechazado con los errores", a
   assert.deepEqual(r.pendientes[0].errores, respuestas.c.errores);
 });
 
+// HU-21
 test("procesarCola: 401 deja todo pendiente y no sigue intentando", async () => {
   let llamadas = 0;
   const r = await procesarCola([item("a"), item("b")], async () => { llamadas++; return 401; });
@@ -73,6 +77,7 @@ test("procesarCola: 401 deja todo pendiente y no sigue intentando", async () => 
   assert.equal(r.sesionVencida, true);
 });
 
+// HU-21
 test("procesarCola: un error de red deja el reporte pendiente", async () => {
   const r = await procesarCola([item("a"), item("b")], async (datos) => {
     if (datos.idCliente === "a") throw new TypeError("Failed to fetch");
@@ -82,6 +87,7 @@ test("procesarCola: un error de red deja el reporte pendiente", async () => {
   assert.deepEqual(r.pendientes.map((p) => p.estado), ["pendiente", "pendiente"]);
 });
 
+// HU-21
 test("procesarCola: los rechazados no se reintentan", async () => {
   let llamadas = 0;
   const rechazado = { ...item("x"), estado: "rechazado", errores: {} };

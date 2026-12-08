@@ -120,7 +120,7 @@ Como reportante quiero iniciar sesión, para enviar reportes.
 - Dado que fallo la contraseña 5 veces, entonces la cuenta se bloquea por 15 minutos.
 
 **HU-18. Reporte de incidente.** Plan 2.
-Como reportante quiero registrar un incidente con un animal ponzoñoso, para contribuir a la vigilancia.
+Como reportante quiero registrar un incidente con un animal ponzoñoso, para orientar la atención y apoyar la investigación.
 - Campos obligatorios: tipo de animal, fecha, departamento, municipio, gravedad y autorización de tratamiento de datos.
 - Campos opcionales: hora aproximada, área de ocurrencia (cabecera, centro poblado, rural disperso), ubicación, edad, género, parte del cuerpo, hospital (lista del directorio u "Otro"), descripción.
 - El municipio se elige de una lista filtrada por departamento, con código DIVIPOLA.
@@ -133,15 +133,18 @@ Como reportante quiero que el formulario me pida los datos del animal que me afe
 - Araña: color, tamaño con patas (< 2 cm, 2 a 5 cm, > 5 cm), marcas, tipo de tela, especie si la conozco.
 - Otro: descripción del animal, color y tamaño.
 
-**HU-20. Ubicación.** Plan 2.
+**HU-20. Ubicación.** Plan 2 (GPS) y plan 3 (mapa).
 Como reportante quiero marcar dónde ocurrió el incidente con el GPS de mi teléfono o en el mapa.
-- Dado que no tengo conexión, entonces se guardan las coordenadas del GPS sin mostrar el mapa, y al recuperar la señal se me pide confirmar el punto.
+- Dado que uso el GPS, entonces se guardan latitud y longitud con la precisión en metros, aunque no tenga conexión (plan 2).
+- Dado que la ubicación está fuera de Colombia o incompleta, entonces el reporte se rechaza con un mensaje en el campo.
+- Elegir o confirmar el punto en un mapa llega en el plan 3, con el servidor de teselas de la OTIC.
 
 **HU-21. Reporte sin conexión.** Plan 2.
 Como reportante quiero guardar el reporte cuando no tengo señal y que se envíe solo cuando vuelva, para no perderlo.
 - Dado que no hay conexión, cuando envío el reporte, entonces queda en mi teléfono con el estado "Pendiente de envío".
 - Cuando vuelve la conexión y tengo sesión activa, entonces el reporte se envía y su estado cambia a "Recibido".
 - Dado que el mismo reporte se envía dos veces, entonces el servidor lo registra una sola vez.
+- El formulario se abre con conexión; si la señal se pierde antes de enviarlo, el reporte queda guardado en el teléfono.
 
 **HU-22. Mis reportes.** Plan 2.
 Como reportante quiero ver el estado de mis reportes.
@@ -203,12 +206,12 @@ Como referente quiero exportar los reportes verificados de mi territorio en JSON
 
 ## 4. Matriz de trazabilidad
 
-Generada a partir de las etiquetas `// HU-xx` y `// RNF-xx` de cada prueba al cierre del plan 1 (4 de diciembre de 2026). Todas las pruebas listadas pasan en CI.
+Generada con `herramientas/trazabilidad.py` a partir de las etiquetas `// HU-xx` y `// RNF-xx` de cada prueba al cierre del plan 2 (8 de diciembre de 2026). Todas las pruebas listadas pasan en CI. Cuando las pruebas de una historia vienen de varios planes, la tarea se escribe como plan.tarea.
 
 | Historia | Plan | Tarea | Prueba |
 |---|---|---|---|
 | HU-01 | 1 | 2, 10 | `HumoTests.Inicio_responde_200_en_espanol`, `InicioTests.Inicio_no_muestra_datos_de_demostracion`, `InicioTests.Inicio_tiene_cuatro_accesos_y_enlaces_ins` |
-| HU-02 | 1 | 4 | `PlantillaTests.Menu_tiene_las_secciones_en_orden`, `PlantillaTests.Pagina_inexistente_responde_404_con_emergencias`, `PlantillaTests.Todas_las_paginas_publicas_muestran_emergencias` |
+| HU-02 | 1, 2 | 1.4, 2.5 | `PlantillaTests.Menu_tiene_las_secciones_en_orden`, `PlantillaTests.Pagina_de_error_con_codigo_no_valido_responde_404`, `PlantillaTests.Pagina_inexistente_responde_404_con_emergencias`, `PlantillaTests.Post_a_ruta_inexistente_devuelve_404_con_emergencias`, `PlantillaTests.Todas_las_paginas_publicas_muestran_emergencias` |
 | HU-03 | 1 | 5 | `CatalogoServiceTests.ListarAsync_busca_en_nombre_comun_y_cientifico`, `CatalogoServiceTests.ListarAsync_filtra_por_nivel_y_busqueda_sin_tildes`, `CatalogoServiceTests.ListarAsync_sin_filtros_devuelve_todas_con_descripcion_de_nivel`, `NormalizadorTextoTests.ParaBusqueda_normaliza`, `SerpientesTests.Catalogo_filtra_por_nivel_y_busqueda`, `SerpientesTests.Catalogo_muestra_seis_especies_y_cinco_niveles` |
 | HU-04 | 1 | 5 | `CatalogoServiceTests.ObtenerAsync_de_otro_grupo_devuelve_null`, `SerpientesTests.Ficha_inexistente_responde_404`, `SerpientesTests.Ficha_muestra_las_tres_pestanas` |
 | HU-05 | 1 | 6 | `EscorpionesAranasTests.Catalogo_vacio_muestra_mensaje_y_filtros`, `EscorpionesAranasTests.Ficha_de_escorpion_inexistente_responde_404`, `EscorpionesAranasTests.Filtro_con_nivel_invalido_no_falla` |
@@ -221,18 +224,28 @@ Generada a partir de las etiquetas `// HU-xx` y `// RNF-xx` de cada prueba al ci
 | HU-12 | 1 | 9 | `AyudaEducativoTests.CentroEducativo_lista_articulos_y_cuestionarios`, `AyudaEducativoTests.Contenido_inexistente_responde_404`, `AyudaEducativoTests.Cuestionario_post_muestra_puntaje`, `AyudaServiceTests.CalificarAsync_cuenta_correctas`, `AyudaServiceTests.CalificarAsync_cuestionario_inexistente_devuelve_null`, `AyudaServiceTests.CalificarAsync_pregunta_sin_responder_cuenta_como_incorrecta` |
 | HU-13 | 1 | 10 | `AvisoServiceTests.VigentesAsync_excluye_vencidos_y_futuros_y_ordena_por_nivel_y_fecha`, `InicioTests.Avisos_muestra_solo_vigentes_con_fuente` |
 | HU-14 | 1 | 3, 5 | `SemillaTests.Semilla_carga_los_conteos_del_prototipo`, `SemillaTests.Semilla_es_idempotente`, `SerpientesTests.Contenido_pendiente_muestra_aviso` |
-| HU-15 | 2 | por definir | por definir |
-| HU-16 a HU-22 | 2 | por definir | por definir |
+| HU-15 | 2 | 6 | `SinConexionTests.Manifiesto_valido`, `SinConexionTests.Pagina_sin_conexion_tiene_botones_de_emergencia`, `SinConexionTests.Plantilla_enlaza_manifiesto_y_registra_el_service_worker`, `SinConexionTests.Service_worker_se_sirve_como_javascript_sin_cache_http` |
+| HU-16 | 2 | 1, 2 | `CuentaServiceTests.Celular_invalido_falla`, `CuentaServiceTests.Confirmacion_distinta_falla`, `CuentaServiceTests.Registro_sin_aceptar_politica_falla`, `CuentaServiceTests.Registro_valido_guarda_consentimiento_con_version_e_ip`, `CuentaTests.Celular_repetido_no_revela_la_cuenta`, `CuentaTests.Contrasena_corta_o_generica_se_rechaza`, `CuentaTests.Registro_crea_cuenta_y_deja_sesion_iniciada`, `EsquemaTests.Tablas_de_identidad_existen` |
+| HU-17 | 2 | 2 | `CuentaTests.Cinco_fallos_bloquean_quince_minutos`, `CuentaTests.Ingreso_correcto_redirige_al_returnUrl_local` |
+| HU-18 | 2 | 1, 3, 4 | `EsquemaTests.Tablas_de_identidad_existen`, `ReporteServiceTests.Registro_valido_queda_Recibido_con_numero`, `ReportesTests.Envio_valido_muestra_numero_y_estado_Recibido`, `ReportesTests.Formulario_tiene_campos_obligatorios_y_autorizacion`, `ReportesTests.Nuevo_sin_sesion_redirige_a_ingreso` |
+| HU-19 | 2 | 1, 3, 4, 5, 6 | `EsquemaTests.Detalle_de_serpiente_se_guarda_en_su_tabla`, `GeografiaServiceTests.Departamentos_y_municipios_salen_en_orden_alfabetico`, `GeografiaServiceTests.Hospitales_salen_en_orden_alfabetico`, `ReporteServiceTests.Fecha_de_hoy_en_Bogota_se_acepta_aunque_en_UTC_sea_manana`, `ReporteServiceTests.Registro_valido_queda_Recibido_con_numero`, `ReportesTests.Api_municipios_devuelve_json_ordenado`, `ReportesTests.Campos_por_tipo_de_animal`, `ReportesTests.Cargar_municipios_sin_javascript_filtra_por_departamento`, `ReportesTests.Envio_con_municipio_ajeno_muestra_error_en_el_campo`, `ReportesTests.Formulario_tiene_campos_obligatorios_y_autorizacion`, `SincronizacionTests.Sincronizar_invalido_devuelve_problemas_por_campo`, `ValidadorReporteTests.Campos_obligatorios_faltantes_se_reportan`, `ValidadorReporteTests.Detalle_que_no_corresponde_al_tipo_se_rechaza`, `ValidadorReporteTests.Edad_fuera_de_rango_se_rechaza`, `ValidadorReporteTests.Fecha_de_hace_mas_de_un_ano_se_rechaza`, `ValidadorReporteTests.Fecha_futura_se_rechaza`, `ValidadorReporteTests.Hospital_inexistente_se_rechaza`, `ValidadorReporteTests.Hospital_otro_exige_nombre`, `ValidadorReporteTests.Municipio_de_otro_departamento_se_rechaza`, `ValidadorReporteTests.Otro_animal_exige_descripcion`, `ValidadorReporteTests.Reporte_valido_no_tiene_errores`, `ValidadorReporteTests.Textos_largos_se_rechazan`, `reporte.test.mjs: formularioAObjeto convierte vacíos a null, números, casillas y detalle anidado` |
+| HU-20 | 2 (GPS en plan 2, mapa en plan 3) | 3, 4, 6 | `ReportesTests.Coordenadas_con_punto_decimal_se_guardan_exactas`, `ValidadorReporteTests.Coordenada_en_Colombia_se_acepta`, `ValidadorReporteTests.Coordenada_fuera_de_Colombia_se_rechaza`, `ValidadorReporteTests.Coordenada_incompleta_se_rechaza`, `reporte.test.mjs: formularioAObjeto convierte vacíos a null, números, casillas y detalle anidado` |
+| HU-21 | 2 | 1, 3, 5, 6 | `EsquemaTests.Indice_unico_en_IdCliente`, `ReporteRepositorioTests.Carrera_en_IdCliente_devuelve_el_existente`, `ReporteServiceTests.Carrera_perdida_devuelve_el_reporte_ganador`, `ReporteServiceTests.IdCliente_de_otro_reportante_falla_sin_revelar`, `ReporteServiceTests.Mismo_IdCliente_devuelve_el_mismo_numero_sin_duplicar`, `SincronizacionTests.Sincronizar_dos_veces_devuelve_200_mismo_numero`, `SincronizacionTests.Sincronizar_nuevo_devuelve_201_y_numero`, `SincronizacionTests.Sincronizar_sin_sesion_devuelve_401_no_302`, `ValidadorReporteTests.IdCliente_vacio_se_rechaza`, `reporte.test.mjs: formularioAObjeto convierte vacíos a null, números, casillas y detalle anidado`, `reporte.test.mjs: formularioAObjeto sin la casilla de autorización la deja en false`, `reporte.test.mjs: procesarCola: 201 y 200 se quitan; 400 queda rechazado con los errores`, `reporte.test.mjs: procesarCola: 401 deja todo pendiente y no sigue intentando`, `reporte.test.mjs: procesarCola: los rechazados no se reintentan`, `reporte.test.mjs: procesarCola: un error de red deja el reporte pendiente` |
+| HU-22 | 2 | 3, 4 | `ReporteServiceTests.MisReportes_lista_del_mas_reciente_al_mas_antiguo`, `ReportesTests.Mis_reportes_lista_solo_los_propios_con_estado` |
 | HU-23 a HU-27 | 3 | por definir | por definir |
 | HU-28 a HU-33, HU-35 | 4 | por definir | por definir |
 | HU-34 | 5 | por definir | por definir |
-| RNF-09 | 1 | 9 | `AyudaEducativoTests.Cuestionario_post_muestra_puntaje`, `AyudaEducativoTests.Cuestionario_post_sin_token_es_rechazado` |
+| RNF-03 | 2 | 2 | `CuentaTests.Contrasena_se_guarda_cifrada_y_el_consentimiento_con_version` |
+| RNF-04 | 2 | 2 | `CuentaTests.Contrasena_corta_o_generica_se_rechaza` |
+| RNF-05 | 2 | 2 | `CuentaTests.Cinco_fallos_bloquean_quince_minutos` |
+| RNF-08 | 2 | 2 | `CuentaServiceTests.Registro_valido_guarda_consentimiento_con_version_e_ip`, `CuentaTests.Contrasena_se_guarda_cifrada_y_el_consentimiento_con_version`, `CuentaTests.Politica_de_datos_es_publica` |
+| RNF-09 | 1, 2 | 1.9, 2.2, 2.5 | `AyudaEducativoTests.Cuestionario_post_muestra_puntaje`, `AyudaEducativoTests.Cuestionario_post_sin_token_es_rechazado`, `CuentaTests.Registro_sin_token_es_rechazado`, `SincronizacionTests.Sincronizar_sin_token_devuelve_400` |
 | RNF-11 | 1 | 4 | `PlantillaTests.Menu_movil_es_accesible` |
 | RNF-12 | 1 | 2 | `HumoTests.Inicio_responde_200_en_espanol` |
 | RNF-13 | 1 | 4 | `PlantillaTests.Menu_movil_es_accesible` |
-| RNF-14 | 1 | 10 | `InicioTests.Paginas_no_cargan_recursos_de_cdn` |
-| RNF-15 | 1 | 11 | `herramientas/cobertura.py` en `.github/workflows/ci.yml`: 97,9 % de líneas de la capa de aplicación al cierre del plan 1 |
-| RNF-16 | 1 | 2 | `.github/workflows/ci.yml` en cada cambio |
+| RNF-14 | 1 | 10 | `InicioTests.Paginas_no_cargan_recursos_de_cdn`, `InicioTests.Recursos_estaticos_referenciados_responden_200` |
+| RNF-15 | 1, 2 | 1.11 | `herramientas/cobertura.py` en `.github/workflows/ci.yml`: 97,6 % de líneas de la capa de aplicación al cierre del plan 2 |
+| RNF-16 | 1, 2 | 1.2, 2.6 | `.github/workflows/ci.yml` y `.github/workflows/e2e.yml` (JavaScript y Chromium 360 × 780) en cada cambio |
 
 ## 5. Lista de comprobación de cobertura
 

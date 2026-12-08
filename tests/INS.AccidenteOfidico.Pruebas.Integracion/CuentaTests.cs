@@ -1,4 +1,5 @@
 using System.Net;
+using Microsoft.EntityFrameworkCore;
 
 namespace INS.AccidenteOfidico.Pruebas.Integracion;
 
@@ -23,7 +24,7 @@ public class CuentaTests
         Assert.NotNull(doc.QuerySelector("form[action='/Cuenta/Salir']"));
     }
 
-    [Theory] // HU-16, RNF-03
+    [Theory] // HU-16, RNF-04
     [InlineData("corta123")]
     [InlineData("1234567890")]
     public async Task Contrasena_corta_o_generica_se_rechaza(string contrasena)
@@ -50,7 +51,7 @@ public class CuentaTests
         Assert.DoesNotContain("Nombre Reservado Ofidico", html);
     }
 
-    [Fact] // HU-17, RNF-04
+    [Fact] // HU-17, RNF-05
     public async Task Cinco_fallos_bloquean_quince_minutos()
     {
         var celular = Sesiones.CelularUnico();
@@ -80,6 +81,21 @@ public class CuentaTests
 
         Assert.Equal(HttpStatusCode.Redirect, respuesta.StatusCode);
         Assert.Equal("/Reportes/Nuevo", respuesta.Headers.Location?.OriginalString);
+    }
+
+    [Fact] // RNF-03, RNF-08
+    public async Task Contrasena_se_guarda_cifrada_y_el_consentimiento_con_version()
+    {
+        var celular = Sesiones.CelularUnico();
+        await Sesiones.RegistrarAsync(Sesiones.Cliente(_fabrica), celular);
+
+        await using var db = _fabrica.CrearDbContext();
+        var usuario = await db.Users.SingleAsync(u => u.UserName == celular);
+        Assert.NotNull(usuario.PasswordHash);
+        Assert.DoesNotContain(Sesiones.Contrasena, usuario.PasswordHash);
+        Assert.StartsWith("AQAAAA", usuario.PasswordHash); // formato v3 de Identity: PBKDF2
+        var consentimiento = await db.Consentimientos.SingleAsync(c => c.IdUsuario == usuario.Id);
+        Assert.Equal("1.0", consentimiento.VersionPolitica);
     }
 
     [Fact] // RNF-08
