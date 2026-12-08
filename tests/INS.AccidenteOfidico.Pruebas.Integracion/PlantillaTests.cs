@@ -59,4 +59,13 @@ public class PlantillaTests
         var respuesta = await _fabrica.CreateClient().GetAsync(ruta);
         Assert.Equal(HttpStatusCode.NotFound, respuesta.StatusCode);
     }
+
+    [Fact] // HU-02: la página de error se re-ejecuta con el mismo método; un POST no debe volverse 400
+    public async Task Post_a_ruta_inexistente_devuelve_404_con_emergencias()
+    {
+        var respuesta = await _fabrica.CreateClient().PostAsync("/no-existe", new StringContent(""));
+        Assert.Equal(HttpStatusCode.NotFound, respuesta.StatusCode);
+        var doc = await Html.LeerAsync(respuesta);
+        Assert.NotNull(doc.QuerySelector("a[href='tel:123']"));
+    }
 }
