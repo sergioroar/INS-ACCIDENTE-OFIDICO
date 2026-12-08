@@ -22,7 +22,7 @@ El propósito es reconstruir el aplicativo en la tecnología estándar del INS, 
 
 ### No objetivos
 - No notifica al Sivigila ni reemplaza la ficha de notificación del evento 100.
-- No se integra todavía con el módulo de Vigilancia Basada en Comunidad del Sivigila 4.0. Se deja el diseño preparado (sección 9) y la integración se acuerda con la Dirección de Vigilancia y la OTIC.
+- No se integra con ningún sistema de vigilancia. Sus reportes sirven para orientar e investigar y no constituyen notificación (decisión del 7 de diciembre de 2026, sección 13).
 - No es una aplicación nativa de tiendas (Android o iOS). Es una aplicación web que se puede instalar en el teléfono desde el navegador.
 - No genera alertas epidemiológicas automáticas ni modelos predictivos.
 
@@ -150,11 +150,10 @@ Los datos personales (nombre y celular del reportante, edad y género del pacien
 - Verificación con OWASP ASVS nivel 2 antes del paso a producción.
 - Registro de eventos con Serilog hacia archivo y hacia el visor de eventos de Windows.
 
-## 9. Preparación para la integración con la REVCom
+## 9. Exportación de reportes
 
-- La capa de aplicación expone una interfaz `IIntegracionVigilanciaComunitaria` con una implementación vacía en la primera versión.
-- El reporte verificado se puede exportar a un formato intercambiable (JSON y CSV) con las variables mapeadas a la ficha del evento 100 y al reporte de la REVCom.
-- La integración real se especifica con la Dirección de Vigilancia y la OTIC cuando se conozca el mecanismo del módulo de Vigilancia Basada en Comunidad del Sivigila 4.0.
+- El reporte verificado se puede exportar en JSON y CSV con las variables mapeadas a la ficha del evento 100, para análisis de la investigación. La exportación no incluye datos de contacto del reportante.
+- No hay integración con el Sivigila ni con otros sistemas de vigilancia.
 
 ## 10. Documentación que se entrega
 
@@ -195,6 +194,8 @@ Organizada según los pasos mínimos del PETIC, en la carpeta `docs/` del reposi
 
 ## 13. Decisiones de Sergio sobre los asuntos abiertos (3 de diciembre de 2026)
 
-1. **Alcance de la primera versión.** El reporte de avistamientos, la carga de fotografías y el catálogo de especies de Tierralta no entran en la primera versión. Quedan para el OE3 de la propuesta, donde se definen con la comunidad y se implementan sobre esta versión. El modelo de datos no los incluye todavía.
+1. **Alcance de la primera versión.** El reporte de avistamientos, la carga de fotografías y el catálogo de especies del territorio de estudio no entran en la primera versión. Quedan para el OE3 de la propuesta, donde se definen con la comunidad y se implementan sobre esta versión. El modelo de datos no los incluye todavía.
 2. **Origen y validación del contenido.** La Dirección de Producción, con el Grupo de Investigación en Animales Ponzoñosos y sus Venenos, entrega y valida las especies, los hospitales con antiveneno y los textos de primeros auxilios, prevención y centro educativo. Mientras tanto, los datos semilla se toman del prototipo y se marcan como pendientes de validación.
 3. **Repositorio.** Por ahora el código vive en el repositorio personal `sergioroar/INS-ACCIDENTE-OFIDICO`. El traslado a un repositorio de la OTIC se hace en la transferencia (documento 10).
+4. **Sin integración con vigilancia (7 de diciembre de 2026).** Se retira la integración con la Red de Vigilancia Epidemiológica Basada en Comunidad (REVCom) del Sivigila 4.0. El aplicativo mantiene su propio formulario de reporte y no notifica a ningún sistema.
+5. **Territorio de estudio (7 de diciembre de 2026).** El municipio es San Vicente de Chucurí (Santander), código DIVIPOLA 68689.

@@ -157,4 +157,4 @@ El cuestionario se responde en un solo formulario y se califica en el servidor. 
 | Notificaciones con tres avisos de ejemplo | Avisos vigentes con fecha de vigencia y fuente | Los ejemplos eran ficticios; la administración de avisos llega en el plan 4 |
 | Glosario repetido en varias vistas | Glosario único de 23 términos | Evitar duplicados y contradicciones |
 | Cifras sin fuente ("90 %", "más de 270 especies") | Retiradas | Todo dato debe tener fuente verificable |
-| Avistamientos, fotos y catálogo de Tierralta | Fuera de la primera versión | Decisión del 3 de diciembre de 2026: pasan al OE3 |
+| Avistamientos, fotos y catálogo del territorio de estudio | Fuera de la primera versión | Decisión del 3 de diciembre de 2026: pasan al OE3 |

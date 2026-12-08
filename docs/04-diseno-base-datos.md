@@ -13,7 +13,7 @@
 1. **Tercera forma normal** para la información consultable por filtros: geografía, especies por departamento, antivenenos por hospital.
 2. **Listas sin consulta propia en JSON** (`nvarchar(max)`): nombres comunes, síntomas, pasos, opciones de cuestionario y secciones de artículo. Se leen siempre completas con su registro padre y nunca se filtran por su contenido. Esto evita seis tablas hijas sin valor de consulta.
 3. **Enumeraciones guardadas como texto** (`Grupo`, `Nivel`, `Tipo`, `Categoria`). El dato se entiende sin el código fuente y resiste el reordenamiento de los `enum`.
-4. **Códigos DIVIPOLA como llave natural** de departamentos (`nchar(2)`) y municipios (`nchar(5)`). Son los códigos de DANE que usan SIVIGILA y REPS, lo que facilita el cruce con REVCom.
+4. **Códigos DIVIPOLA como llave natural** de departamentos (`nchar(2)`) y municipios (`nchar(5)`). Son los códigos de DANE que usan el Sivigila y el REPS, lo que facilita cruzar los datos con ellos en el análisis.
 5. **`PendienteValidacion` en todo contenido sanitario.** Ningún texto de la semilla está validado todavía por la Dirección de Producción y el Grupo de Investigación de Animales Venenosos. La interfaz muestra la marca hasta que se valide (HU-33, plan 4).
 6. **Semilla idempotente.** `CargadorSemilla.CargarAsync` llena cada tabla solo si está vacía, así que puede ejecutarse en cada despliegue.
 

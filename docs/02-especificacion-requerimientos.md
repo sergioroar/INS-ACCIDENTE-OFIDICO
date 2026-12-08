@@ -160,7 +160,7 @@ Como referente quiero registrar la verificación de un reporte y la orientación
 - Cada cambio queda en la auditoría con usuario, fecha y valores anteriores y nuevos.
 
 **HU-25. Exportación.** Plan 3.
-Como referente quiero exportar los reportes verificados de mi territorio en JSON y CSV, con las variables mapeadas a la ficha del evento 100 y al reporte de la REVCom.
+Como referente quiero exportar los reportes verificados de mi territorio en JSON y CSV, con las variables mapeadas a la ficha del evento 100.
 - La exportación no incluye nombre ni celular del reportante.
 
 ### 2.4 Administrador de contenido
@@ -257,5 +257,5 @@ Generada a partir de las etiquetas `// HU-xx` y `// RNF-xx` de cada prueba al ci
 | Diseño 6.2 formulario | HU-18 a HU-21 |
 | Diseño 6.3 verificación | HU-23 a HU-25 |
 | Diseño 6.4 administración | HU-28 a HU-32 |
-| Diseño 9 REVCom | HU-25 |
-| Fuera de alcance (OE3) | Avistamientos, fotografías, catálogo de Tierralta |
+| Diseño 9 exportación | HU-25 |
+| Fuera de alcance (OE3) | Avistamientos, fotografías, catálogo del territorio de estudio |

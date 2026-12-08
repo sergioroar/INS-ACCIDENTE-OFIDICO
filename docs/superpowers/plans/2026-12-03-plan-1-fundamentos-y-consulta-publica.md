@@ -21,7 +21,7 @@
 - Botones "Emergencias: 123" (`tel:123`) y "Línea Toxicológica INS: 018000 916012" (`tel:018000916012`) visibles en todas las páginas, también en las de error.
 - Ningún recurso estático se carga desde un CDN externo: el aplicativo se aloja en el datacenter del INS.
 - Contenido semilla marcado con `PendienteValidacion = true` hasta que la Dirección de Producción lo valide (diseño, sección 13).
-- Alcance excluido de este plan y de la primera versión: reporte de avistamientos, fotografías en reportes, catálogo de Tierralta (diseño, sección 13).
+- Alcance excluido de este plan y de la primera versión: reporte de avistamientos, fotografías en reportes, catálogo del territorio de estudio (diseño, sección 13).
 - Mensajes de commit en español, con prefijo convencional (`feat:`, `docs:`, `test:`, `chore:`).
 
 ## Foco de revisión
