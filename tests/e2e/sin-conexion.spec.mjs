@@ -13,6 +13,11 @@ async function llenarReporteSerpiente(page) {
   await page.locator("#CodigoDepartamento").selectOption("68");
   await expect(page.locator("#CodigoMunicipio option[value='68689']")).toHaveCount(1);
   await page.locator("#CodigoMunicipio").selectOption("68689");
+  // Ningún control pasa del ancho del teléfono.
+  for (const id of ["#CodigoDepartamento", "#CodigoMunicipio", "#AreaOcurrencia", "#Genero", "#IdHospital"]) {
+    const caja = await page.locator(id).boundingBox();
+    expect(caja.x + caja.width, id).toBeLessThanOrEqual(360);
+  }
   await page.locator("input[name='Gravedad'][value='Moderado']").check();
   await page.locator("#Serpiente_ColorPatron").fill("Café con rombos oscuros");
   await page.locator("#AutorizaDatos").check();
@@ -47,7 +52,9 @@ test("consulta sin conexión y reporte guardado en el teléfono", async ({ page,
   // En 360 px el enlace de la cuenta no se monta sobre el nombre del aplicativo.
   const marca = await page.locator(".marca__texto").boundingBox();
   const cuenta = await page.locator(".cuenta").boundingBox();
-  expect(marca.x + marca.width).toBeLessThanOrEqual(cuenta.x);
+  const seCruzan = marca.x < cuenta.x + cuenta.width && cuenta.x < marca.x + marca.width
+    && marca.y < cuenta.y + cuenta.height && cuenta.y < marca.y + marca.height;
+  expect(seCruzan).toBe(false);
 
   // 4. Reporte enviado sin señal: queda guardado en el teléfono.
   await llenarReporteSerpiente(page);

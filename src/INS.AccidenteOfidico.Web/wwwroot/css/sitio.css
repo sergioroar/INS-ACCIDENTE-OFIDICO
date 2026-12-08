@@ -208,13 +208,13 @@ span.nivel--bajo { background: var(--verde-claro); color: var(--verde); }
 /* El atributo hidden siempre oculta, aunque la clase defina display (grupos del formulario, botones sin JavaScript). */
 [hidden] { display: none !important; }
 
-/* Cabecera con cuenta: el nombre cede espacio y el enlace no se parte en dos líneas. */
-.marca { flex: 1 1 auto; }
-.marca__texto { overflow-wrap: anywhere; }
-.cuenta { flex: none; }
+/* Cabecera con cuenta: en el teléfono la cuenta baja a su propia fila y el nombre no se parte. */
 .cuenta a { white-space: nowrap; }
 @media (max-width: 30rem) {
-  .marca__texto { font-size: .75rem; }
-  .cuenta { gap: .25rem; }
-  .cuenta a, .cuenta button { font-size: .8rem; }
+  .encabezado__barra { flex-wrap: wrap; }
+  .cuenta { order: 3; width: 100%; justify-content: flex-end; margin: -.25rem 0 0; }
 }
+
+/* Los controles nunca pasan del ancho del formulario. */
+.formulario__campo, .formulario__fila > * { min-width: 0; }
+.formulario select, .formulario input:not([type="radio"]):not([type="checkbox"]), .formulario textarea { width: 100%; max-width: 100%; box-sizing: border-box; }
