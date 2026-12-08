@@ -1,0 +1,17 @@
+// Vista del aplicativo en GitHub Codespaces: .NET 10 y SQL Server 2022, sin instalar nada en el equipo.
+// Al abrir el codespace, la app arranca sola en el puerto 5080 (pestaña "Ports").
+{
+  "name": "Aplicativo accidente ofídico",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [5080],
+  "portsAttributes": {
+    "5080": { "label": "Aplicativo", "onAutoForward": "openBrowser" }
+  },
+  "postCreateCommand": "dotnet restore INS.AccidenteOfidico.sln",
+  "postStartCommand": "bash herramientas/codespaces/iniciar.sh",
+  "customizations": {
+    "vscode": { "extensions": ["ms-dotnettools.csdevkit"] }
+  }
+}
