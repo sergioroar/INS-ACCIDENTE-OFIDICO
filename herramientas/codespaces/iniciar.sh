@@ -9,4 +9,5 @@ for i in $(seq 1 30); do
   sleep 5
 done
 echo "== Aplicativo en el puerto 5080 (registro en $registro)" | tee -a "$registro"
-nohup dotnet run --no-build --project src/INS.AccidenteOfidico.Web >> "$registro" 2>&1 &
+# setsid: el proceso sobrevive al terminar postStartCommand (Codespaces cierra su grupo de procesos).
+setsid nohup dotnet run --no-build --project src/INS.AccidenteOfidico.Web >> "$registro" 2>&1 < /dev/null &
