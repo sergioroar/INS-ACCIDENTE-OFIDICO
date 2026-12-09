@@ -1,6 +1,6 @@
 // Service worker del aplicativo (HU-15). Cambiar VERSION al publicar para renovar la caché.
 "use strict";
-const VERSION = "2026-12-08.2";
+const VERSION = "2026-12-08.3";
 const CACHE = "ofidismo-" + VERSION;
 
 // Lo esencial para orientar sin señal.
@@ -18,6 +18,12 @@ const PRECARGA = [
   "/manifest.webmanifest",
   "/img/icono-192.png",
   "/img/icono-512.png",
+  "/img/marca/logo-ins-negativo.png",
+  "/img/marca/govco.png",
+  "/fonts/poppins-latin-400-normal.woff2",
+  "/fonts/poppins-latin-500-normal.woff2",
+  "/fonts/poppins-latin-600-normal.woff2",
+  "/fonts/poppins-latin-700-normal.woff2",
   "/img/serpiente-generica.svg",
   "/img/escorpion-generico.svg",
   "/img/arana-generica.svg",

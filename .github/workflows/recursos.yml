@@ -24,8 +24,13 @@ jobs:
           curl -sfL https://cdn.www.gov.co/assets/images/logoGovCO.png -o /tmp/govco.png
           file /tmp/govco.png
           # 60 px de alto: el doble del tamaño en pantalla, para pantallas de alta densidad.
-          convert /tmp/govco.png -resize x60 -strip src/INS.AccidenteOfidico.Web/wwwroot/img/marca/govco.png
-          identify src/INS.AccidenteOfidico.Web/wwwroot/img/marca/govco.png
+          pip install --quiet pillow
+          python3 -c "
+          from PIL import Image
+          im = Image.open('/tmp/govco.png')
+          im = im.resize((round(im.width * 60 / im.height), 60), Image.LANCZOS)
+          im.save('src/INS.AccidenteOfidico.Web/wwwroot/img/marca/govco.png', optimize=True)
+          print(im.size)"
       - name: Subir
         run: |
           git config user.name "github-actions[bot]"

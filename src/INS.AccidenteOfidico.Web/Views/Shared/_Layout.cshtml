@@ -4,18 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"] | Accidente ofídico INS</title>
+    <meta name="description" content="@(ViewData["Descripcion"] as string ?? "Aplicativo del Instituto Nacional de Salud para prevenir y orientar la atención de mordeduras de serpiente y picaduras de escorpiones y arañas.")" />
     <link rel="stylesheet" href="~/css/sitio.css" asp-append-version="true" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#1f5c3a" />
+    <meta name="theme-color" content="#223A7B" />
     <link rel="icon" type="image/png" sizes="192x192" href="/img/icono-192.png" />
     <link rel="apple-touch-icon" href="/img/icono-192.png" />
 </head>
 <body>
     <a class="saltar" href="#contenido">Ir al contenido</a>
+    @* Barra superior GOV.CO, obligatoria en todas las páginas (Resolución 1519 de 2020, Anexo 2). *@
+    <div class="barra-govco">
+        <div class="barra-govco__contenido">
+            <a href="https://www.gov.co/" rel="noopener" target="_blank"><img src="/img/marca/govco.png" alt="GOV.CO" width="98" height="30" /></a>
+        </div>
+    </div>
     <header class="encabezado">
         <div class="encabezado__barra">
             <a class="marca" href="/">
-                <span class="marca__sigla">INS</span>
+                <img class="marca__logo" src="/img/marca/logo-ins-negativo.png" alt="Instituto Nacional de Salud" width="202" height="120" />
                 <span class="marca__texto">Prevención y orientación ante el accidente ofídico</span>
             </a>
             <div class="cuenta">
@@ -43,8 +50,31 @@
         @RenderBody()
     </main>
     <footer class="pie">
-        <p>Instituto Nacional de Salud. Este aplicativo orienta y educa; no reemplaza la atención médica ni la notificación al Sivigila.</p>
+        <div class="pie__contenido">
+            <div>
+                <img class="pie__logo" src="/img/marca/logo-ins-negativo.png" alt="Instituto Nacional de Salud" width="202" height="120" loading="lazy" />
+            </div>
+            <div>
+                <p><strong>Instituto Nacional de Salud</strong></p>
+                <p>Avenida calle 26 No. 51-20, Zona 6 CAN, Bogotá, D. C. Código postal 111321</p>
+                <p>Lunes a viernes de 8:00 a. m. a 5:00 p. m.</p>
+            </div>
+            <div>
+                <p>Conmutador: <a href="tel:+576012207700">+57 (601) 220 7700</a></p>
+                <p>Línea gratuita: <a href="tel:018000113400">01 8000 113 400</a></p>
+                <p>Correo: <a href="mailto:contactenos@ins.gov.co">contactenos@ins.gov.co</a></p>
+                <p>Notificaciones judiciales: <a href="mailto:procesosjudiciales@ins.gov.co">procesosjudiciales@ins.gov.co</a></p>
+            </div>
+            <p class="pie__aviso">Este aplicativo orienta y educa. No reemplaza la atención médica ni la notificación al Sivigila. <a href="/PoliticaDatos">Política de tratamiento de datos</a> · <a href="https://www.ins.gov.co/" rel="noopener">www.ins.gov.co</a></p>
+        </div>
     </footer>
+    @* Barra inferior GOV.CO (Resolución 1519 de 2020, Anexo 2). *@
+    <div class="pie-govco">
+        <div class="pie-govco__contenido">
+            <a href="https://www.gov.co/" rel="noopener" target="_blank"><img src="/img/marca/govco.png" alt="GOV.CO" width="98" height="30" loading="lazy" /></a>
+            <a href="https://www.gov.co/" rel="noopener" target="_blank">Conoce a GOV.CO</a>
+        </div>
+    </div>
     <script src="~/js/menu.js" asp-append-version="true"></script>
     <script src="~/js/registro-sw.js" asp-append-version="true"></script>
     @if (User.Identity?.IsAuthenticated == true)
