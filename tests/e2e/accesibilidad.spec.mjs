@@ -39,3 +39,18 @@ test("enlaces de la página sin conexión de 44 px", async ({ page }) => {
   expect(altos.length).toBe(4);
   for (const alto of altos) expect(alto).toBeGreaterThanOrEqual(44);
 });
+
+test("menú principal en una fila desde 1280 px", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const filas = await page.locator("#menu-principal .menu__lista > li").evaluateAll((els) => new Set(els.map((e) => e.offsetTop)).size);
+  expect(filas).toBe(1);
+});
+
+test("nombre del aplicativo visible bajo la cabecera en el teléfono", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".encabezado__nombre")).toBeVisible();
+  await expect(page.locator(".encabezado__nombre")).toHaveText("Prevención y orientación ante el accidente ofídico");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(page.locator(".encabezado__nombre")).toBeHidden();
+});
