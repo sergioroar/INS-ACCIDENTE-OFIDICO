@@ -1,7 +1,9 @@
 using INS.AccidenteOfidico.Datos;
 using INS.AccidenteOfidico.Datos.Semilla;
 using INS.AccidenteOfidico.Dominio;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace INS.AccidenteOfidico.Pruebas.Integracion;
 
@@ -34,5 +36,18 @@ public class SemillaTests
         await using var db = _fabrica.CrearDbContext();
         await CargadorSemilla.CargarAsync(db, _fabrica.RutaSemilla, default);
         Assert.Equal(6, await db.Especies.CountAsync());
+    }
+
+    [Fact] // HU-14, plan 2b tarea 3: cada especie de la semilla tiene imagen servida desde wwwroot y su crédito
+    public async Task Imagenes_de_la_semilla_existen_en_wwwroot()
+    {
+        await using var db = _fabrica.CrearDbContext();
+        var raiz = _fabrica.Services.GetRequiredService<IWebHostEnvironment>().WebRootFileProvider;
+        foreach (var e in await db.Especies.ToListAsync())
+        {
+            Assert.False(string.IsNullOrWhiteSpace(e.Imagen), e.NombreCientifico);
+            Assert.True(raiz.GetFileInfo(e.Imagen!).Exists, e.Imagen);
+            Assert.Contains("CC BY-NC-ND 4.0", e.CreditoImagen);
+        }
     }
 }

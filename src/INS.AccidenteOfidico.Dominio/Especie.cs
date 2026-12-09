@@ -24,6 +24,8 @@ public class Especie
     public string? AntivenenoRecomendado { get; set; }
     public List<string> PasosSiLaEncuentra { get; set; } = [];
     public string? Imagen { get; set; }
+    /// <summary>Autor, fuente y licencia de la imagen; se muestra junto a ella (CC BY-NC-ND 4.0 exige atribución).</summary>
+    public string? CreditoImagen { get; set; }
     public bool PendienteValidacion { get; set; }
     public List<EspecieDepartamento> Departamentos { get; set; } = [];
 }

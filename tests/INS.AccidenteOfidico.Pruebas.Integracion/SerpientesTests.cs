@@ -71,4 +71,40 @@ public class SerpientesTests
         Assert.NotNull(doc.QuerySelector(".catalogo__vacio"));
         Assert.Equal("zzzz", doc.QuerySelector("form.filtro input#q")!.GetAttribute("value"));
     }
+
+    [Fact] // HU-03, plan 2b tarea 3: ilustraciones del libro del INS con crédito y licencia
+    public async Task Catalogo_muestra_ilustraciones_con_credito()
+    {
+        var cliente = _fabrica.CreateClient();
+        var doc = await Html.LeerAsync(await cliente.GetAsync("/Serpientes"));
+        var tarjetas = doc.QuerySelectorAll(".tarjeta-especie").ToArray();
+        Assert.Equal(6, tarjetas.Length);
+        foreach (var t in tarjetas)
+        {
+            var img = t.QuerySelector("img")!;
+            var src = img.GetAttribute("src")!;
+            Assert.StartsWith("/img/especies/", src);
+            Assert.EndsWith(".webp", src);
+            Assert.False(string.IsNullOrWhiteSpace(img.GetAttribute("alt")));
+            Assert.Equal(System.Net.HttpStatusCode.OK, (await cliente.GetAsync(src)).StatusCode);
+            Assert.Contains("CC BY-NC-ND 4.0", t.QuerySelector(".credito")!.TextContent);
+        }
+        var asper = tarjetas.Single(t => t.TextContent.Contains("Bothrops asper")).QuerySelector("img")!;
+        Assert.Contains("/img/especies/bothrops-asper-800.webp 800w", asper.GetAttribute("srcset"));
+        // La fotografía de la coral no tiene versión de 800 px: no se amplía.
+        var coral = tarjetas.Single(t => t.TextContent.Contains("Micrurus mipartitus")).QuerySelector("img")!;
+        Assert.DoesNotContain("800w", coral.GetAttribute("srcset") ?? "");
+    }
+
+    [Fact] // HU-04, plan 2b tarea 3
+    public async Task Ficha_muestra_ilustracion_con_credito()
+    {
+        var id = await IdAsync("bothrops-asper");
+        var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync($"/Serpientes/Detalle/{id}"));
+        var figura = doc.QuerySelector("figure.ficha__ilustracion")!;
+        Assert.Contains("bothrops-asper-800.webp", figura.QuerySelector("img")!.GetAttribute("srcset"));
+        var pie = figura.QuerySelector("figcaption")!;
+        Assert.Contains("Óscar A. Ramírez Ruiz", pie.TextContent);
+        Assert.NotNull(pie.QuerySelector("a[href='https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es']"));
+    }
 }
