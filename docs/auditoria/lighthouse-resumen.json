@@ -4,114 +4,95 @@
     "rendimiento": 100,
     "accesibilidad": 100,
     "buenasPracticas": 100,
-    "seo": 90,
-    "lcp": "1.0 s",
-    "cls": "0",
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0.005",
     "tbt": "0 ms",
-    "peso": "Total size was 31 KiB",
-    "fallas": [
-      "meta-description"
-    ]
+    "peso": "Total size was 89 KiB",
+    "fallas": []
   },
   {
     "pagina": "CentroEducativo",
     "rendimiento": 100,
     "accesibilidad": 100,
     "buenasPracticas": 100,
-    "seo": 90,
+    "seo": 100,
     "lcp": "0.9 s",
-    "cls": "0",
+    "cls": "0.014",
     "tbt": "0 ms",
-    "peso": "Total size was 25 KiB",
-    "fallas": [
-      "meta-description"
-    ]
+    "peso": "Total size was 83 KiB",
+    "fallas": []
   },
   {
     "pagina": "Cuenta-Registro",
     "rendimiento": 100,
     "accesibilidad": 100,
     "buenasPracticas": 100,
-    "seo": 90,
+    "seo": 100,
     "lcp": "0.9 s",
-    "cls": "0",
+    "cls": "0.028",
     "tbt": "0 ms",
-    "peso": "Total size was 26 KiB",
-    "fallas": [
-      "meta-description"
-    ]
+    "peso": "Total size was 68 KiB",
+    "fallas": []
   },
   {
     "pagina": "Hospitales",
     "rendimiento": 100,
     "accesibilidad": 100,
     "buenasPracticas": 100,
-    "seo": 90,
-    "lcp": "1.0 s",
-    "cls": "0",
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0.027",
     "tbt": "0 ms",
-    "peso": "Total size was 32 KiB",
-    "fallas": [
-      "meta-description"
-    ]
+    "peso": "Total size was 90 KiB",
+    "fallas": []
   },
   {
     "pagina": "PrimerosAuxilios",
     "rendimiento": 100,
     "accesibilidad": 100,
     "buenasPracticas": 100,
-    "seo": 90,
+    "seo": 100,
     "lcp": "0.9 s",
-    "cls": "0",
+    "cls": "0.028",
     "tbt": "0 ms",
-    "peso": "Total size was 26 KiB",
-    "fallas": [
-      "meta-description"
-    ]
+    "peso": "Total size was 84 KiB",
+    "fallas": []
   },
   {
     "pagina": "Serpientes-Detalle-1",
     "rendimiento": 100,
-    "accesibilidad": 88,
+    "accesibilidad": 100,
     "buenasPracticas": 100,
-    "seo": 91,
-    "lcp": "0.9 s",
-    "cls": "0",
+    "seo": 100,
+    "lcp": "1.7 s",
+    "cls": "0.002",
     "tbt": "0 ms",
-    "peso": "Total size was 29 KiB",
-    "fallas": [
-      "aria-required-children",
-      "aria-required-parent",
-      "listitem",
-      "meta-description"
-    ]
+    "peso": "Total size was 153 KiB",
+    "fallas": []
   },
   {
     "pagina": "Serpientes",
     "rendimiento": 100,
     "accesibilidad": 100,
     "buenasPracticas": 100,
-    "seo": 91,
+    "seo": 100,
     "lcp": "0.9 s",
-    "cls": "0",
+    "cls": "0.003",
     "tbt": "0 ms",
-    "peso": "Total size was 29 KiB",
-    "fallas": [
-      "meta-description"
-    ]
+    "peso": "Total size was 511 KiB",
+    "fallas": []
   },
   {
     "pagina": "inicio",
     "rendimiento": 100,
     "accesibilidad": 100,
     "buenasPracticas": 100,
-    "seo": 90,
+    "seo": 100,
     "lcp": "0.9 s",
-    "cls": "0",
+    "cls": "0.032",
     "tbt": "0 ms",
-    "peso": "Total size was 25 KiB",
-    "fallas": [
-      "meta-description"
-    ]
+    "peso": "Total size was 76 KiB",
+    "fallas": []
   }
 ]
