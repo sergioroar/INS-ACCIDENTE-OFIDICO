@@ -16,4 +16,7 @@ public record CatalogoViewModel(
     string? Busqueda)
 {
     public bool HayContenidoPendiente => Especies.Any(e => e.PendienteValidacion);
+
+    /// <summary>Con el catálogo vacío y sin filtro aplicado no hay nada que filtrar; una búsqueda sin resultados conserva el filtro.</summary>
+    public bool MostrarFiltros => Especies.Count > 0 || NivelSeleccionado is not null || !string.IsNullOrWhiteSpace(Busqueda);
 }

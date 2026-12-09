@@ -16,6 +16,15 @@
 <h1>Reportar un incidente con un animal venenoso</h1>
 <p class="introduccion">Si alguien fue mordido o picado, primero ve al hospital o llama al 123. Este reporte sirve para orientar e investigar; puedes llenarlo después.</p>
 
+<nav class="pasos-reporte" aria-label="Partes del reporte">
+    <ol>
+        <li><a href="#paso-animal">Animal</a></li>
+        <li><a href="#paso-lugar">Lugar</a></li>
+        <li><a href="#paso-gravedad">Gravedad</a></li>
+        <li><a href="#paso-persona">Persona</a></li>
+    </ol>
+</nav>
+
 <form method="post" action="/Reportes/Nuevo" class="formulario formulario--reporte" id="formulario-reporte" data-hoy="@Model.Hoy.ToString("yyyy-MM-dd")">
     @Html.AntiForgeryToken()
     <input type="hidden" name="IdCliente" value="@r.IdCliente" />
@@ -24,7 +33,7 @@
         <p class="formulario__resumen" role="alert">@general</p>
     }
 
-    <fieldset class="formulario__grupo">
+    <fieldset class="formulario__grupo" id="paso-animal">
         <legend>¿Qué animal fue?</legend>
         <div class="opciones opciones--tipo">
             @foreach (var t in tipos)
@@ -48,7 +57,7 @@
         </div>
     </div>
 
-    <fieldset class="formulario__grupo">
+    <fieldset class="formulario__grupo" id="paso-lugar">
         <legend>¿Dónde ocurrió?</legend>
         <div class="formulario__campo">
             <label for="CodigoDepartamento">Departamento</label>
@@ -92,7 +101,7 @@
         </div>
     </fieldset>
 
-    <fieldset class="formulario__grupo">
+    <fieldset class="formulario__grupo" id="paso-gravedad">
         <legend>¿Qué tan grave fue?</legend>
         <div class="opciones">
             @foreach (var g in Enum.GetValues<Gravedad>())
@@ -215,8 +224,11 @@
         </div>
     </fieldset>
 
+    @* Llega abierta para que sin JavaScript todo se vea; reporte.js la pliega si está vacía y sin errores. *@
+    <details class="plegable" id="paso-persona" open>
+    <summary>Sobre la persona afectada (opcional)</summary>
     <fieldset class="formulario__grupo">
-        <legend>Sobre la persona afectada (opcional)</legend>
+        <legend class="visualmente-oculto">Sobre la persona afectada (opcional)</legend>
         <div class="formulario__fila">
             <div class="formulario__campo">
                 <label for="EdadPaciente">Edad</label>
@@ -267,6 +279,7 @@
             <span class="formulario__error" data-valmsg-for="Descripcion">@Error("Descripcion")</span>
         </div>
     </fieldset>
+    </details>
 
     <div class="formulario__campo formulario__campo--casilla">
         <input type="checkbox" id="AutorizaDatos" name="AutorizaDatos" value="true" checked="@r.AutorizaDatos" required />

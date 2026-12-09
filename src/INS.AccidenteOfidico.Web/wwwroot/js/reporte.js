@@ -234,6 +234,23 @@
     var campoOtro = document.getElementById("campo-hospital-otro");
     function mostrarOtro() { campoOtro.hidden = hospital.value !== "-1"; }
     hospital.addEventListener("change", mostrarOtro);
+
+    // La sección de la persona llega abierta (sin JavaScript todo se ve). Se pliega si está vacía y sin
+    // errores, y se abre al seguir su enlace del indicador de pasos o si el navegador la necesita para validar.
+    var persona = document.getElementById("paso-persona");
+    if (persona) {
+      var conDatos = Array.prototype.some.call(persona.querySelectorAll("input, select, textarea"), function (c) {
+        return c.value !== "";
+      });
+      var conErrores = Array.prototype.some.call(persona.querySelectorAll(".formulario__error"), function (e) {
+        return e.textContent.trim() !== "";
+      });
+      if (!conDatos && !conErrores) persona.open = false;
+      document.querySelectorAll("a[href='#paso-persona']").forEach(function (a) {
+        a.addEventListener("click", function () { persona.open = true; });
+      });
+      persona.addEventListener("invalid", function () { persona.open = true; }, true);
+    }
     mostrarOtro();
 
     // Ubicación del GPS, con la precisión en metros. Se guarda aunque todavía no haya mapa.

@@ -49,12 +49,11 @@ test("consulta sin conexión y reporte guardado en el teléfono", async ({ page,
   await page.screenshot({ path: `${capturas}/registro.png`, fullPage: true });
   await page.getByRole("button", { name: "Crear cuenta" }).click();
   await expect(page).toHaveURL(/\/Reportes\/Nuevo/);
-  // En 360 px el enlace de la cuenta no se monta sobre el nombre del aplicativo.
-  const marca = await page.locator(".marca__texto").boundingBox();
-  const cuenta = await page.locator(".cuenta").boundingBox();
-  const seCruzan = marca.x < cuenta.x + cuenta.width && cuenta.x < marca.x + marca.width
-    && marca.y < cuenta.y + cuenta.height && cuenta.y < marca.y + marca.height;
-  expect(seCruzan).toBe(false);
+  // En 360 px, con sesión, logo, cuenta y menú caben en una sola fila sin cruzarse.
+  const cajas = await Promise.all([".marca", ".cuenta", ".boton-menu"].map((s) => page.locator(s).boundingBox()));
+  const centros = cajas.map((c) => c.y + c.height / 2);
+  expect(Math.max(...centros) - Math.min(...centros)).toBeLessThanOrEqual(8);
+  for (let i = 0; i + 1 < cajas.length; i++) expect(cajas[i].x + cajas[i].width).toBeLessThanOrEqual(cajas[i + 1].x);
 
   // 4. Reporte enviado sin señal: queda guardado en el teléfono.
   await llenarReporteSerpiente(page);

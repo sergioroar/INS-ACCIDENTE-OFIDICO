@@ -167,4 +167,38 @@ public class ReportesTests
         Assert.Equal(nombres.OrderBy(n => n, es), nombres);
         Assert.Equal("68689", json.RootElement.EnumerateArray().First(e => e.GetProperty("nombre").GetString() == "San Vicente de Chucurí").GetProperty("codigo").GetString());
     }
+
+    [Fact] // HU-18, plan 2b tarea 2: indicador de pasos con enlaces a secciones que existen
+    public async Task Formulario_tiene_indicador_de_pasos()
+    {
+        var (cliente, _) = await Sesiones.IniciarSesionAsync(_fabrica);
+        var doc = await Html.LeerAsync(await cliente.GetAsync("/Reportes/Nuevo"));
+        var pasos = doc.QuerySelectorAll("nav.pasos-reporte a").ToArray();
+        Assert.Equal(["Animal", "Lugar", "Gravedad", "Persona"], pasos.Select(a => a.TextContent.Trim()).ToArray());
+        foreach (var a in pasos)
+            Assert.NotNull(doc.GetElementById(a.GetAttribute("href")!.TrimStart('#')));
+    }
+
+    [Fact] // HU-18, plan 2b tarea 2: sin JavaScript la sección de la persona llega abierta
+    public async Task Seccion_persona_es_plegable_y_llega_abierta()
+    {
+        var (cliente, _) = await Sesiones.IniciarSesionAsync(_fabrica);
+        var doc = await Html.LeerAsync(await cliente.GetAsync("/Reportes/Nuevo"));
+        var plegable = doc.QuerySelector("details#paso-persona");
+        Assert.NotNull(plegable);
+        Assert.True(plegable!.HasAttribute("open"));
+        Assert.NotNull(plegable.QuerySelector("summary"));
+        Assert.NotNull(plegable.QuerySelector("#EdadPaciente"));
+    }
+
+    [Fact] // HU-22, plan 2b tarea 2
+    public async Task Mis_reportes_vacio_muestra_mensaje_y_boton()
+    {
+        var (cliente, _) = await Sesiones.IniciarSesionAsync(_fabrica);
+        var doc = await Html.LeerAsync(await cliente.GetAsync("/Reportes"));
+        var vacio = doc.QuerySelector(".reportes__vacio");
+        Assert.NotNull(vacio);
+        Assert.Contains("Todavía no has enviado reportes", vacio!.TextContent);
+        Assert.NotNull(vacio.QuerySelector("a.boton[href='/Reportes/Nuevo']"));
+    }
 }

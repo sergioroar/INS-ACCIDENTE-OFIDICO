@@ -3,7 +3,10 @@
     ViewData["Title"] = "Mis reportes";
 }
 <h1>Mis reportes</h1>
-<p><a class="boton" href="/Reportes/Nuevo">Reportar un incidente</a></p>
+@if (Model.Count > 0)
+{
+    <p><a class="boton" href="/Reportes/Nuevo">Reportar un incidente</a></p>
+}
 
 <section id="pendientes" hidden aria-labelledby="titulo-pendientes">
     <h2 id="titulo-pendientes">Guardados en este teléfono</h2>
@@ -13,7 +16,10 @@
 
 @if (Model.Count == 0)
 {
-    <p>Todavía no has enviado reportes.</p>
+    <div class="reportes__vacio">
+        <p><strong>Todavía no has enviado reportes.</strong> Si tú o alguien cercano tuvo un incidente con un animal venenoso, cuéntanos dónde y cómo fue.</p>
+        <p><a class="boton" href="/Reportes/Nuevo">Reportar un incidente</a></p>
+    </div>
 }
 else
 {

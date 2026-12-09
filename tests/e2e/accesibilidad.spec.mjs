@@ -13,3 +13,22 @@ for (const ruta of rutas) {
     expect(desborde).toBeLessThanOrEqual(0);
   });
 }
+
+test("cabecera en una fila y franja de emergencias en una línea a 360 px", async ({ page }) => {
+  await page.goto("/");
+  const cajas = await Promise.all([".marca", ".cuenta", ".boton-menu"].map((s) => page.locator(s).boundingBox()));
+  const centros = cajas.map((c) => c.y + c.height / 2);
+  expect(Math.max(...centros) - Math.min(...centros)).toBeLessThanOrEqual(8);
+  const botones = await page.locator(".emergencias__boton").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
+  expect(new Set(botones).size).toBe(1);
+});
+
+test("opciones del cuestionario de 44 px o más", async ({ page }) => {
+  await page.goto("/CentroEducativo/Cuestionario/1");
+  const tamanos = await page.locator(".opcion").evaluateAll((els) => els.map((e) => [e.offsetWidth, e.offsetHeight]));
+  expect(tamanos.length).toBeGreaterThan(0);
+  for (const [ancho, alto] of tamanos) {
+    expect(ancho).toBeGreaterThanOrEqual(44);
+    expect(alto).toBeGreaterThanOrEqual(44);
+  }
+});

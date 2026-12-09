@@ -19,7 +19,10 @@
     </ul>
 </section>
 
-<partial name="_FiltroRiesgo" model="Model" />
+@if (Model.MostrarFiltros)
+{
+    <partial name="_FiltroRiesgo" model="Model" />
+}
 
 @if (Model.Especies.Count == 0)
 {
