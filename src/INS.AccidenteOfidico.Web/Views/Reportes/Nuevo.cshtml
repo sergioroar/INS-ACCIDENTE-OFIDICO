@@ -5,6 +5,7 @@
 @model ReporteNuevoVista
 @{
     ViewData["Title"] = "Reportar incidente";
+    ViewData["Descripcion"] = "Reporte un incidente con un animal venenoso. El reporte se guarda en el teléfono si no hay señal y se envía al volver la conexión.";
     var r = Model.Reporte;
     string? Error(string campo) =>
         ViewData.ModelState.TryGetValue(campo, out var e) && e.Errors.Count > 0 ? e.Errors[0].ErrorMessage : null;
