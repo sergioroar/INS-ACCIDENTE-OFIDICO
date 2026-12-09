@@ -25,7 +25,23 @@ CLASES = {
     "ReporteRepositorioTests": (2, 3), "ReportesTests": (2, 4), "SincronizacionTests": (2, 5),
     "SinConexionTests": (2, 6), "reporte.test.mjs": (2, 6),
 }
-EXCEPCIONES = {"PlantillaTests.Post_a_ruta_inexistente_devuelve_404_con_emergencias": (2, 5)}
+EXCEPCIONES = {
+    "PlantillaTests.Post_a_ruta_inexistente_devuelve_404_con_emergencias": (2, 5),
+    # Plan 2b (marca INS, organización e ilustraciones).
+    "PlantillaTests.Barra_govco_y_logo_ins_en_todas_las_paginas": ("2b", 1),
+    "PlantillaTests.Cada_pagina_tiene_meta_descripcion": ("2b", 1),
+    "PlantillaTests.Poppins_se_sirve_localmente": ("2b", 1),
+    "InicioTests.Inicio_tiene_acceso_a_reportar": ("2b", 2),
+    "EscorpionesAranasTests.Catalogo_vacio_no_muestra_filtros": ("2b", 2),
+    "SerpientesTests.Busqueda_sin_resultados_conserva_filtros": ("2b", 2),
+    "ReportesTests.Formulario_tiene_indicador_de_pasos": ("2b", 2),
+    "ReportesTests.Seccion_persona_es_plegable_y_llega_abierta": ("2b", 2),
+    "ReportesTests.Mis_reportes_vacio_muestra_mensaje_y_boton": ("2b", 2),
+    "SerpientesTests.Catalogo_muestra_ilustraciones_con_credito": ("2b", 3),
+    "SerpientesTests.Ficha_muestra_ilustracion_con_credito": ("2b", 3),
+    "SemillaTests.Imagenes_de_la_semilla_existen_en_wwwroot": ("2b", 3),
+    "SemillaTests.Semilla_completa_imagenes_en_bases_cargadas_antes": ("2b", 3),
+}
 
 # Historias sin pruebas todavía y filas que no salen de una prueba.
 PENDIENTES = [
@@ -88,11 +104,11 @@ def tabla(fecha, cobertura):
 
     filas = []
     for e in sorted(por_etiqueta, key=orden):
-        planes = sorted({p for p, _ in tareas[e]})
+        planes = sorted({p for p, _ in tareas[e]}, key=str)
         if len(planes) == 1:
             tarea = ", ".join(str(t) for t in sorted({t for _, t in tareas[e]}))
         else:
-            tarea = ", ".join(f"{p}.{t}" for p, t in sorted(tareas[e]))
+            tarea = ", ".join(f"{p}.{t}" for p, t in sorted(tareas[e], key=lambda pt: (str(pt[0]), pt[1])))
         plan = ", ".join(str(p) for p in planes)
         if e in NOTAS:
             plan += f" ({NOTAS[e]})"
@@ -104,7 +120,7 @@ def tabla(fecha, cobertura):
     filas.append("| RNF-16 | 1, 2 | 1.2, 2.6 | `.github/workflows/ci.yml` y `.github/workflows/e2e.yml` (JavaScript y Chromium 360 × 780) en cada cambio |")
     return (
         f"Generada con `herramientas/trazabilidad.py` a partir de las etiquetas `// HU-xx` y `// RNF-xx` de cada prueba "
-        f"al cierre del plan 2 ({fecha}). Todas las pruebas listadas pasan en CI. Cuando las pruebas de una historia "
+        f"al cierre del plan 2b ({fecha}). Todas las pruebas listadas pasan en CI. Cuando las pruebas de una historia "
         f"vienen de varios planes, la tarea se escribe como plan.tarea.\n\n"
         "| Historia | Plan | Tarea | Prueba |\n|---|---|---|---|\n" + "\n".join(filas) + "\n"
     )

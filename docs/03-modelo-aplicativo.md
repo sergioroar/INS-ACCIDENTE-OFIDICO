@@ -11,8 +11,10 @@
 
 1. **Emergencias siempre a la vista.** Los botones "Emergencias: 123" y "Línea Toxicológica INS: 018000 916012" están en todas las páginas, también en las de error, y quedan fijos al desplazarse (HU-02).
 2. **Funciona sin JavaScript.** Las páginas se generan en el servidor. El JavaScript solo pliega el menú en el teléfono (`menu.js`) y convierte en pestañas las secciones de la ficha de especie (`pestanas.js`); sin él, todo el contenido sigue visible.
-3. **Pensado para el teléfono.** Diseño desde 360 px de ancho, botones y enlaces de al menos 44 px de alto, tipografía del sistema y ningún recurso externo (RNF-13, RNF-14).
-4. **Contenido en validación visible.** Toda página con contenido aún no validado por la Dirección de Producción muestra "Contenido en validación por el INS" (HU-14).
+3. **Pensado para el teléfono.** Diseño desde 360 px de ancho, botones y enlaces de al menos 44 px de alto y ningún recurso externo (RNF-13, RNF-14). En el teléfono, logo, cuenta y menú van en una fila y la franja de emergencias en una línea.
+4. **Contenido en validación visible.** Toda página con contenido aún no validado por la Dirección de Producción muestra la nota "Contenido en validación por el INS." (HU-14).
+6. **Marca INS y GOV.CO.** Barra superior e inferior GOV.CO en todas las páginas (Resolución 1519 de 2020, Anexo 2), cabecera azul `#223A7B` con el logo del INS en negativo, tipografía Poppins servida desde el aplicativo y pie con los datos de contacto del INS. Colores del manual de identidad visual v07: azul `#223A7B`, verde `#2FB4A8` (solo acento), amarillo `#FEC707` (solo foco sobre fondos oscuros) y rojo `#D60F26` (emergencias). Por la Ley 2345 de 2023 el aplicativo no tiene logo propio: el ícono instalable es el isotipo del INS.
+7. **Accesibilidad verificada.** Cada cambio pasa axe (WCAG 2.1 AA, Resolución 1519 de 2020, Anexo 1) sin errores y sin desborde a 360 px en las pruebas e2e.
 5. **Sin datos de demostración.** El tablero y el mapa de incidentes del prototipo no se muestran hasta que haya datos reales (plan 3).
 
 ## 2. Mapa de navegación
@@ -114,7 +116,7 @@ Comportamiento ante datos inválidos:
 
 ### 4.1 Inicio (HU-01, HU-13)
 
-Mensaje de atención inmediata, cuatro accesos rápidos (Primeros auxilios, Identificar serpientes, Hospitales, Prevención), avisos vigentes con nivel, fecha, departamento y fuente, y enlaces al libro digital y al geovisor del INS.
+Mensaje de atención inmediata, cuatro accesos rápidos (Primeros auxilios, Identificar serpientes, Hospitales, Prevención), el botón "Reportar un incidente", avisos vigentes con nivel, fecha, departamento y fuente, y enlaces al libro digital y al geovisor del INS.
 
 | Escritorio | Teléfono |
 |---|---|
@@ -122,7 +124,7 @@ Mensaje de atención inmediata, cuatro accesos rápidos (Primeros auxilios, Iden
 
 ### 4.2 Catálogo de serpientes (HU-03)
 
-Escala de niveles de riesgo G1 a G5, buscador sin tildes ni mayúsculas, filtro por nivel y tarjetas con nombres comunes, nombre científico, nivel y departamentos.
+Escala de niveles de riesgo G1 a G5, buscador sin tildes ni mayúsculas, filtro por nivel y tarjetas con la ilustración de la especie, nombres comunes, nombre científico, nivel y departamentos. Las ilustraciones de cabeza son de Óscar A. Ramírez Ruiz y la fotografía de *M. mipartitus* es del mismo libro: INS (2024), *Mordeduras, venenos y serpientes venenosas de Colombia*, CC BY-NC-ND 4.0. Se muestran sin alterar (solo recorte y tamaño), con el crédito debajo.
 
 | Escritorio | Teléfono |
 |---|---|
@@ -130,13 +132,13 @@ Escala de niveles de riesgo G1 a G5, buscador sin tildes ni mayúsculas, filtro 
 
 ### 4.3 Ficha de especie (HU-04)
 
-Pestañas General (veneno, tamaño, actividad, identificación, síntomas), Hábitat (departamentos, hábitat, comportamiento, alimentación) y Seguridad (qué hacer si la encuentra y antiveneno), con enlaces a primeros auxilios y hospitales.
+Ilustración de la especie con su crédito y enlace a la licencia, y pestañas General (veneno, tamaño, actividad, identificación, síntomas), Hábitat (departamentos, hábitat, comportamiento, alimentación) y Seguridad (qué hacer si la encuentra y antiveneno), con enlaces a primeros auxilios y hospitales.
 
 ![Ficha de especie](capturas/escritorio-ficha-especie.png)
 
 ### 4.4 Escorpiones y arañas (HU-05, HU-06)
 
-Misma estructura del catálogo de serpientes con la escala Bajo, Moderado, Alto y Muy alto. Mientras la Dirección de Producción construye el catálogo, muestran el mensaje de catálogo vacío y conservan los filtros.
+Misma estructura del catálogo de serpientes con la escala Bajo, Moderado, Alto y Muy alto. Mientras la Dirección de Producción construye el catálogo, muestran el mensaje de catálogo en construcción, sin filtros. Una búsqueda sin resultados en cualquier catálogo sí conserva el filtro para corregirla.
 
 | Escorpiones | Arañas |
 |---|---|
@@ -200,7 +202,7 @@ Borrador para revisión de la Oficina Asesora Jurídica, versión 1.0. El texto 
 
 ### 4.13 Reportar incidente (HU-18 a HU-21)
 
-Primero el tipo de animal; según la respuesta aparecen solo las preguntas de ese animal. Departamento, municipio y hospital se filtran entre sí. Sin JavaScript, los botones "Mostrar preguntas de este animal" y "Cargar municipios" recargan la página con lo ya escrito. Con JavaScript esos botones se ocultan, las listas se llenan desde la API y aparece "Usar mi ubicación". Si al enviar no hay señal, el reporte queda guardado en el teléfono con el estado "Pendiente de envío".
+Un indicador con cuatro partes (Animal, Lugar, Gravedad, Persona) lleva a cada sección. Primero el tipo de animal; según la respuesta aparecen solo las preguntas de ese animal. Departamento, municipio y hospital se filtran entre sí. Sin JavaScript, los botones "Mostrar preguntas de este animal" y "Cargar municipios" recargan la página con lo ya escrito. Con JavaScript esos botones se ocultan, las listas se llenan desde la API y aparece "Usar mi ubicación". La sección de la persona afectada es opcional y se pliega cuando está vacía; sin JavaScript llega abierta. Si al enviar no hay señal, el reporte queda guardado en el teléfono con el estado "Pendiente de envío".
 
 ![Reportar incidente en teléfono](capturas/movil-nuevo-reporte.png)
 
@@ -212,7 +214,7 @@ Número del reporte, estado "Recibido", el recordatorio de que el reporte no ree
 
 ### 4.15 Mis reportes (HU-21, HU-22)
 
-Los reportes enviados, del más reciente al más antiguo, con su estado. Arriba, los guardados en el teléfono que todavía no se envían, con el botón "Enviar ahora".
+Los reportes enviados, del más reciente al más antiguo, con su estado. Sin reportes, un mensaje y el botón "Reportar un incidente". Arriba, los guardados en el teléfono que todavía no se envían, con el botón "Enviar ahora".
 
 ![Mis reportes con un reporte pendiente](capturas/movil-mis-reportes-pendiente.png)
 

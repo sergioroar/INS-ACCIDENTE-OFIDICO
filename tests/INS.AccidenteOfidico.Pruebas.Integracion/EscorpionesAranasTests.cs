@@ -12,7 +12,7 @@ public class EscorpionesAranasTests
     [Theory] // HU-05, HU-06, Foco de revisión 3
     [InlineData("/Escorpiones", "No se encontraron escorpiones", "Síntomas leves y localizados", "Causa síntomas locales importantes", "Puede causar síntomas graves")]
     [InlineData("/Aranas", "No se encontraron arañas", "Mordedura poco peligrosa", "Causa dolor y síntomas locales", "Puede causar necrosis y síntomas graves")]
-    public async Task Catalogo_vacio_muestra_mensaje_y_filtros(string ruta, string vacio, string bajo, string moderado, string alto)
+    public async Task Catalogo_vacio_muestra_mensaje_y_niveles(string ruta, string vacio, string bajo, string moderado, string alto)
     {
         var respuesta = await _fabrica.CreateClient().GetAsync(ruta);
         Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);

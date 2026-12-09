@@ -160,7 +160,7 @@ En `Development` se muestran los errores detallados. En los demás ambientes se 
 ### ADR-05. Sin CDN ni recursos externos
 
 - **Contexto.** El aplicativo se aloja en el datacenter del INS y debe funcionar aunque un tercero falle o lo bloquee el firewall.
-- **Decisión.** Ningún CSS, JavaScript, fuente o imagen se carga desde otro dominio. La tipografía es la del sistema. Una prueba de integración recorre todas las rutas públicas y falla si encuentra un recurso externo.
+- **Decisión.** Ningún CSS, JavaScript, fuente o imagen se carga desde otro dominio. Poppins, los logos y las ilustraciones se sirven desde `wwwroot` (ADR-14). Una prueba de integración recorre todas las rutas públicas y falla si encuentra un recurso externo.
 - **Consecuencias.** Las librerías de terceros, como Leaflet para el mapa del plan 3, se copian en `wwwroot/lib`.
 
 ### ADR-06. Cultura es-CO y texto sin entidades
@@ -210,6 +210,18 @@ En `Development` se muestran los errores detallados. En los demás ambientes se 
 - **Decisión.** `FormularioInvarianteFactory` reemplaza al proveedor de valores de formulario y lee con cultura invariante, como ya se leen la URL y el JSON. Las vistas escriben los decimales con cultura invariante.
 - **Consecuencias.** La interfaz sigue en `es-CO`; solo cambia cómo se leen los datos enviados.
 
+### ADR-14. Marca INS servida desde el aplicativo
+
+- **Contexto.** El manual de identidad visual del INS (v07) fija la tipografía Poppins y los colores institucionales; la Resolución 1519 de 2020 exige las barras GOV.CO y WCAG 2.1 AA; la Ley 2345 de 2023 prohíbe logos propios de programas.
+- **Decisión.** Poppins 400, 500, 600 y 700 en WOFF2 (`@fontsource/poppins` 5.3.1, SIL OFL) en `wwwroot/fonts`; logos del INS extraídos en vectores del manual; logo GOV.CO descargado una sola vez por `.github/workflows/recursos.yml`. El azul `#223A7B` es el color de fondo de la cabecera y los botones porque el verde `#2FB4A8` y el amarillo `#FEC707` no alcanzan contraste AA con texto blanco (2,56:1 y 1,57:1). El ícono instalable es el isotipo del INS.
+- **Consecuencias.** La fuente suma unos 8 kB por peso (31 kB los cuatro) y queda en la caché del service worker. Un cambio del manual se aplica en las variables de `sitio.css`.
+
+### ADR-15. Ilustraciones del libro del INS sin alterar
+
+- **Contexto.** INS (2024), *Mordeduras, venenos y serpientes venenosas de Colombia*, está bajo CC BY-NC-ND 4.0: permite reproducir con atribución y sin fines comerciales, pero no obras derivadas.
+- **Decisión.** De cada figura solo se toma la cabeza de la especie (recorte) y se cambia el tamaño a WebP de 400 y 800 px en `wwwroot/img/especies`; no se retoca el trazo. La semilla guarda `Imagen` y `CreditoImagen` por especie, y la tarjeta y la ficha muestran el crédito con el enlace a la licencia. La fotografía de *M. mipartitus* solo existe pequeña en el libro y no se amplía. Las imágenes de 400 px entran a la precarga del service worker.
+- **Consecuencias.** Una especie nueva necesita su figura del libro (u otra con licencia compatible), sus dos tamaños y su crédito en `serpientes.json`; `SemillaTests.Imagenes_de_la_semilla_existen_en_wwwroot` falla si falta el archivo o el crédito.
+
 ## 6. Calidad e integración continua
 
 | Control | Herramienta | Dónde |
@@ -221,6 +233,8 @@ En `Development` se muestran los errores detallados. En los demás ambientes se 
 | Migraciones y script SQL | `dotnet ef` | `.github/workflows/migracion.yml` |
 | Capturas de pantalla | Aplicativo publicado contra SQL Server real y Playwright | `.github/workflows/capturas.yml` |
 | Pruebas de JavaScript (RNF-16) | `node --test` sobre `formularioAObjeto` y `procesarCola` de `reporte.js` | `tests/js`, `.github/workflows/e2e.yml` |
+| Accesibilidad (Resolución 1519 de 2020, Anexo 1) | axe (`@axe-core/playwright`) con WCAG 2.1 AA, sin desborde a 360 px, cabecera en una fila y objetivos táctiles de 44 px | `tests/e2e/accesibilidad.spec.mjs` |
+| Auditoría de pantallas | Lighthouse y medidas de axe por página, con `[auditoria]` | `.github/workflows/auditoria.yml`, `docs/auditoria` |
 | Prueba de extremo a extremo sin conexión | Playwright con Chromium 360 × 780 contra el aplicativo publicado: consulta sin señal, registro, reporte guardado en el teléfono, sincronización. Con `[capturas]` sube las capturas con sesión a `docs/capturas` | `tests/e2e`, `.github/workflows/e2e.yml` |
 
 ## 7. Paquetes de terceros
@@ -241,5 +255,7 @@ Versiones fijadas en `Directory.Packages.props` (gestión central de paquetes).
 | Testcontainers.MsSql | 4.17.0 | MIT | SQL Server en contenedor para pruebas |
 | AngleSharp | 1.11.0 | MIT | Lectura del HTML en pruebas |
 | @playwright/test (npm, `tests/e2e`) | 1.65.2 | Apache-2.0 | Prueba de extremo a extremo |
+| @axe-core/playwright (npm, `tests/e2e`) | 4.14.1 | MPL-2.0 | Accesibilidad en las pruebas e2e |
+| Poppins (`@fontsource/poppins`, copiada en `wwwroot/fonts`) | 5.3.1 | SIL OFL 1.1 | Tipografía institucional del INS |
 
 Solo la plataforma, Microsoft.EntityFrameworkCore.SqlServer y Microsoft.AspNetCore.Identity.EntityFrameworkCore llegan al servidor de producción; los demás son de diseño o de prueba.
