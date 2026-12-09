@@ -14,11 +14,11 @@
 <body>
     <a class="saltar" href="#contenido">Ir al contenido</a>
     @* Barra superior GOV.CO, obligatoria en todas las páginas (Resolución 1519 de 2020, Anexo 2). *@
-    <div class="barra-govco">
+    <nav class="barra-govco" aria-label="Portal del Estado colombiano">
         <div class="barra-govco__contenido">
             <a href="https://www.gov.co/" rel="noopener" target="_blank"><img src="/img/marca/govco.png" alt="GOV.CO" width="98" height="30" /></a>
         </div>
-    </div>
+    </nav>
     <header class="encabezado">
         <div class="encabezado__barra">
             <a class="marca" href="/">
@@ -69,12 +69,12 @@
         </div>
     </footer>
     @* Barra inferior GOV.CO (Resolución 1519 de 2020, Anexo 2). *@
-    <div class="pie-govco">
+    <nav class="pie-govco" aria-label="Portal del Estado colombiano, pie de página">
         <div class="pie-govco__contenido">
             <a href="https://www.gov.co/" rel="noopener" target="_blank"><img src="/img/marca/govco.png" alt="GOV.CO" width="98" height="30" loading="lazy" /></a>
             <a href="https://www.gov.co/" rel="noopener" target="_blank">Conoce a GOV.CO</a>
         </div>
-    </div>
+    </nav>
     <script src="~/js/menu.js" asp-append-version="true"></script>
     <script src="~/js/registro-sw.js" asp-append-version="true"></script>
     @if (User.Identity?.IsAuthenticated == true)

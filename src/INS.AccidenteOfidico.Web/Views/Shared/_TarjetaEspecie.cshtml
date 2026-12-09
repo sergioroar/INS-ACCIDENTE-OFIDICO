@@ -1,5 +1,4 @@
 @model (INS.AccidenteOfidico.Aplicacion.Catalogo.EspecieResumenDto Especie, string Controlador, INS.AccidenteOfidico.Dominio.GrupoAnimal Grupo)
-@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Entorno
 @{
     var e = Model.Especie;
     var nombre = e.NombresComunes.Split(',')[0].Trim();
@@ -13,8 +12,8 @@
     else
     {
         <figure class="tarjeta-especie__ilustracion">
-            <img src="@imagen" srcset="@Ilustracion.SrcSet(Entorno.WebRootFileProvider, e.Imagen)" sizes="(min-width: 48rem) 22rem, 100vw"
-                 alt="@Ilustracion.TextoAlternativo(nombre, e.CreditoImagen)" width="400" height="200" loading="lazy" />
+            @* Solo la versión de 400 px: el catálogo pesa poco en datos móviles; la ficha ofrece la de 800. *@
+            <img src="@imagen" alt="@Ilustracion.TextoAlternativo(nombre, e.CreditoImagen)" width="400" height="200" loading="lazy" />
             <figcaption class="credito">@e.CreditoImagen</figcaption>
         </figure>
     }

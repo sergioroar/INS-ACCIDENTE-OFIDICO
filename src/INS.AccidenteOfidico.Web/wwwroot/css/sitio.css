@@ -231,7 +231,9 @@ span.nivel--bajo { background: var(--primario-claro); color: var(--primario); }
 .opciones { display: grid; gap: .4rem; }
 .opciones--tipo { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
 .opcion { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .25rem .6rem; border: 1px solid var(--borde); border-radius: 6px; background: #fff; cursor: pointer; }
-.opcion input { width: 1.2rem; height: 1.2rem; min-height: auto; margin: 0; flex: none; }
+.opcion input { width: 1.5rem; height: 1.5rem; min-height: auto; margin: 0; flex: none; }
+/* Casillas y radios de al menos 24 px (WCAG 2.2, 2.5.8), aunque su etiqueta ya dé un objetivo mayor. */
+input[type="checkbox"], input[type="radio"] { width: 1.5rem; height: 1.5rem; }
 .opcion:has(input:checked) { border-color: var(--primario); border-width: 2px; }
 .formulario .boton--secundario { justify-self: start; border: 2px solid var(--primario); }
 .formulario textarea { resize: vertical; }
