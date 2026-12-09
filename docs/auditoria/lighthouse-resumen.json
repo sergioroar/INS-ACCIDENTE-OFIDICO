@@ -18,9 +18,9 @@
     "buenasPracticas": 100,
     "seo": 100,
     "lcp": "0.9 s",
-    "cls": "0.014",
+    "cls": "0.01",
     "tbt": "0 ms",
-    "peso": "Total size was 83 KiB",
+    "peso": "Total size was 84 KiB",
     "fallas": []
   },
   {
@@ -32,7 +32,7 @@
     "lcp": "0.9 s",
     "cls": "0.028",
     "tbt": "0 ms",
-    "peso": "Total size was 68 KiB",
+    "peso": "Total size was 69 KiB",
     "fallas": []
   },
   {
@@ -56,7 +56,7 @@
     "lcp": "0.9 s",
     "cls": "0.028",
     "tbt": "0 ms",
-    "peso": "Total size was 84 KiB",
+    "peso": "Total size was 85 KiB",
     "fallas": []
   },
   {
@@ -66,7 +66,7 @@
     "buenasPracticas": 100,
     "seo": 100,
     "lcp": "1.7 s",
-    "cls": "0.002",
+    "cls": "0.011",
     "tbt": "0 ms",
     "peso": "Total size was 153 KiB",
     "fallas": []
@@ -80,7 +80,7 @@
     "lcp": "0.9 s",
     "cls": "0.003",
     "tbt": "0 ms",
-    "peso": "Total size was 511 KiB",
+    "peso": "Total size was 199 KiB",
     "fallas": []
   },
   {

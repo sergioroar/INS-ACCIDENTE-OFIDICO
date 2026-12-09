@@ -9,20 +9,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 73154,
+    "bytes": 73744,
     "solicitudes": 9,
     "h1": 1,
     "imagenes": 4,
     "alto": 2770,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "serpientes",
@@ -34,20 +26,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 120831,
+    "bytes": 120097,
     "solicitudes": 15,
     "h1": 1,
     "imagenes": 10,
     "alto": 4912,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "ficha",
@@ -59,20 +43,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 12092,
+    "bytes": 12192,
     "solicitudes": 12,
     "h1": 1,
     "imagenes": 5,
-    "alto": 2118,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "alto": 2130,
+    "axe": []
   },
   {
     "pagina": "escorpiones",
@@ -84,20 +60,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 6774,
+    "bytes": 6874,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 1524,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "aranas",
@@ -109,20 +77,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 6761,
+    "bytes": 6861,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 1546,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "primeros-auxilios",
@@ -134,20 +94,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 8932,
+    "bytes": 11432,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 3491,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "prevencion",
@@ -159,20 +111,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 9095,
+    "bytes": 9195,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 3545,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "hospitales",
@@ -186,20 +130,12 @@
     ],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 17325,
+    "bytes": 15325,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 4211,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "centro-ayuda",
@@ -211,20 +147,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 14218,
+    "bytes": 14018,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 5202,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "centro-educativo",
@@ -236,20 +164,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 8434,
+    "bytes": 8534,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 2272,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "articulo",
@@ -261,20 +181,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 8166,
+    "bytes": 8266,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 2583,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "cuestionario",
@@ -292,20 +204,12 @@
     ],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 11206,
-    "solicitudes": 10,
+    "bytes": 13406,
+    "solicitudes": 9,
     "h1": 1,
     "imagenes": 4,
     "alto": 2448,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "registro",
@@ -319,20 +223,12 @@
     ],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 8434,
-    "solicitudes": 10,
+    "bytes": 8534,
+    "solicitudes": 9,
     "h1": 1,
     "imagenes": 4,
     "alto": 1724,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "ingreso",
@@ -344,20 +240,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 6412,
-    "solicitudes": 10,
+    "bytes": 6512,
+    "solicitudes": 9,
     "h1": 1,
     "imagenes": 4,
     "alto": 1169,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "politica",
@@ -369,20 +257,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 10501,
+    "bytes": 8801,
     "solicitudes": 9,
     "h1": 1,
     "imagenes": 4,
     "alto": 3165,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "sin-conexion",
@@ -396,20 +276,12 @@
     ],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 6080,
+    "bytes": 6180,
     "solicitudes": 9,
     "h1": 1,
     "imagenes": 4,
     "alto": 1223,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "no-encontrado",
@@ -421,20 +293,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 6088,
+    "bytes": 6188,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 1019,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "reporte-nuevo",
@@ -452,20 +316,12 @@
     ],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 28567,
-    "solicitudes": 10,
+    "bytes": 28667,
+    "solicitudes": 11,
     "h1": 1,
     "imagenes": 4,
-    "alto": 3174,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "alto": 3201,
+    "axe": []
   },
   {
     "pagina": "mis-reportes",
@@ -477,20 +333,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 6711,
-    "solicitudes": 10,
+    "bytes": 6811,
+    "solicitudes": 11,
     "h1": 1,
     "imagenes": 4,
     "alto": 1105,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "inicio",
@@ -502,20 +350,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 73154,
+    "bytes": 73744,
     "solicitudes": 9,
     "h1": 1,
     "imagenes": 4,
     "alto": 1534,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "serpientes",
@@ -527,20 +367,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 144043,
+    "bytes": 143309,
     "solicitudes": 16,
     "h1": 1,
     "imagenes": 10,
     "alto": 2227,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "ficha",
@@ -552,20 +384,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 87784,
+    "bytes": 87884,
     "solicitudes": 12,
     "h1": 1,
     "imagenes": 5,
-    "alto": 1620,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "alto": 1632,
+    "axe": []
   },
   {
     "pagina": "escorpiones",
@@ -577,20 +401,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 6774,
+    "bytes": 6874,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 994,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "aranas",
@@ -602,20 +418,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 6761,
+    "bytes": 6861,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 994,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "primeros-auxilios",
@@ -627,20 +435,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 8932,
+    "bytes": 9032,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 1756,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "prevencion",
@@ -652,20 +452,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 9095,
+    "bytes": 9195,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 1782,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "hospitales",
@@ -679,20 +471,12 @@
     ],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 14925,
+    "bytes": 15025,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 1745,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "centro-ayuda",
@@ -704,20 +488,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 13918,
+    "bytes": 16718,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 2442,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "centro-educativo",
@@ -729,20 +505,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 10834,
+    "bytes": 8534,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 1351,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "articulo",
@@ -754,20 +522,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 8466,
+    "bytes": 8266,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 1756,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "cuestionario",
@@ -785,20 +545,12 @@
     ],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 11206,
+    "bytes": 11306,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 2057,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "registro",
@@ -812,20 +564,12 @@
     ],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 8434,
+    "bytes": 8534,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
-    "alto": 1399,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "alto": 1402,
+    "axe": []
   },
   {
     "pagina": "ingreso",
@@ -837,20 +581,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 6412,
+    "bytes": 6512,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 1009,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "politica",
@@ -862,20 +598,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 8401,
+    "bytes": 8501,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 1926,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "sin-conexion",
@@ -889,20 +617,12 @@
     ],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 6080,
+    "bytes": 6180,
     "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 966,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "no-encontrado",
@@ -914,20 +634,12 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 5788,
-    "solicitudes": 10,
+    "bytes": 8288,
+    "solicitudes": 9,
     "h1": 1,
     "imagenes": 4,
     "alto": 800,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   },
   {
     "pagina": "reporte-nuevo",
@@ -945,20 +657,12 @@
     ],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 28567,
-    "solicitudes": 11,
+    "bytes": 28667,
+    "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
-    "alto": 2469,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "alto": 2472,
+    "axe": []
   },
   {
     "pagina": "mis-reportes",
@@ -970,19 +674,11 @@
     "ejemplosPequenos": [],
     "cuerpo": 16,
     "fuentes": "Poppins, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-    "bytes": 6711,
-    "solicitudes": 11,
+    "bytes": 6811,
+    "solicitudes": 10,
     "h1": 1,
     "imagenes": 4,
     "alto": 848,
-    "axe": [
-      {
-        "regla": "region",
-        "impacto": "moderate",
-        "nodos": 2,
-        "ayuda": "All page content should be contained by landmarks",
-        "ejemplo": ".barra-govco"
-      }
-    ]
+    "axe": []
   }
 ]
