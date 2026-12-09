@@ -1,6 +1,7 @@
 @model IReadOnlyList<INS.AccidenteOfidico.Aplicacion.Avisos.AvisoDto>
 @{
     ViewData["Title"] = "Inicio";
+    ViewData["Descripcion"] = "Qué hacer ante una mordedura de serpiente o picadura de escorpión o araña en Colombia: primeros auxilios, especies y hospitales con antiveneno.";
 }
 <section class="portada">
     <h1>Prevención y orientación ante el accidente ofídico</h1>
@@ -14,6 +15,7 @@
     <a class="acceso" href="/Hospitales"><strong>Hospitales</strong><span>Dónde hay antiveneno</span></a>
     <a class="acceso" href="/Prevencion"><strong>Prevención</strong><span>Medidas en el campo y en el hogar</span></a>
 </nav>
+<p class="reportar"><a class="boton boton--reportar" href="/Reportes/Nuevo">Reportar un incidente</a> <span>Ayude al INS a conocer dónde ocurren los accidentes.</span></p>
 
 <partial name="_Avisos" model="Model" />
 

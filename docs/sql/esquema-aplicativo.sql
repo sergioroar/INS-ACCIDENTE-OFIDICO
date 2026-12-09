@@ -360,3 +360,370 @@ END;
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE TABLE [dbo].[AspNetRoles] (
+        [Id] int NOT NULL IDENTITY,
+        [Name] nvarchar(256) NULL,
+        [NormalizedName] nvarchar(256) NULL,
+        [ConcurrencyStamp] nvarchar(max) NULL,
+        CONSTRAINT [PK_AspNetRoles] PRIMARY KEY ([Id])
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE TABLE [dbo].[AspNetUsers] (
+        [Id] int NOT NULL IDENTITY,
+        [Nombre] nvarchar(max) NOT NULL,
+        [UserName] nvarchar(256) NULL,
+        [NormalizedUserName] nvarchar(256) NULL,
+        [Email] nvarchar(256) NULL,
+        [NormalizedEmail] nvarchar(256) NULL,
+        [EmailConfirmed] bit NOT NULL,
+        [PasswordHash] nvarchar(max) NULL,
+        [SecurityStamp] nvarchar(max) NULL,
+        [ConcurrencyStamp] nvarchar(max) NULL,
+        [PhoneNumber] nvarchar(max) NULL,
+        [PhoneNumberConfirmed] bit NOT NULL,
+        [TwoFactorEnabled] bit NOT NULL,
+        [LockoutEnd] datetimeoffset NULL,
+        [LockoutEnabled] bit NOT NULL,
+        [AccessFailedCount] int NOT NULL,
+        CONSTRAINT [PK_AspNetUsers] PRIMARY KEY ([Id])
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE TABLE [dbo].[AspNetRoleClaims] (
+        [Id] int NOT NULL IDENTITY,
+        [RoleId] int NOT NULL,
+        [ClaimType] nvarchar(max) NULL,
+        [ClaimValue] nvarchar(max) NULL,
+        CONSTRAINT [PK_AspNetRoleClaims] PRIMARY KEY ([Id]),
+        CONSTRAINT [FK_AspNetRoleClaims_AspNetRoles_RoleId] FOREIGN KEY ([RoleId]) REFERENCES [dbo].[AspNetRoles] ([Id]) ON DELETE CASCADE
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE TABLE [dbo].[AspNetUserClaims] (
+        [Id] int NOT NULL IDENTITY,
+        [UserId] int NOT NULL,
+        [ClaimType] nvarchar(max) NULL,
+        [ClaimValue] nvarchar(max) NULL,
+        CONSTRAINT [PK_AspNetUserClaims] PRIMARY KEY ([Id]),
+        CONSTRAINT [FK_AspNetUserClaims_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [dbo].[AspNetUsers] ([Id]) ON DELETE CASCADE
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE TABLE [dbo].[AspNetUserLogins] (
+        [LoginProvider] nvarchar(450) NOT NULL,
+        [ProviderKey] nvarchar(450) NOT NULL,
+        [ProviderDisplayName] nvarchar(max) NULL,
+        [UserId] int NOT NULL,
+        CONSTRAINT [PK_AspNetUserLogins] PRIMARY KEY ([LoginProvider], [ProviderKey]),
+        CONSTRAINT [FK_AspNetUserLogins_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [dbo].[AspNetUsers] ([Id]) ON DELETE CASCADE
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE TABLE [dbo].[AspNetUserRoles] (
+        [UserId] int NOT NULL,
+        [RoleId] int NOT NULL,
+        CONSTRAINT [PK_AspNetUserRoles] PRIMARY KEY ([UserId], [RoleId]),
+        CONSTRAINT [FK_AspNetUserRoles_AspNetRoles_RoleId] FOREIGN KEY ([RoleId]) REFERENCES [dbo].[AspNetRoles] ([Id]) ON DELETE CASCADE,
+        CONSTRAINT [FK_AspNetUserRoles_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [dbo].[AspNetUsers] ([Id]) ON DELETE CASCADE
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE TABLE [dbo].[AspNetUserTokens] (
+        [UserId] int NOT NULL,
+        [LoginProvider] nvarchar(450) NOT NULL,
+        [Name] nvarchar(450) NOT NULL,
+        [Value] nvarchar(max) NULL,
+        CONSTRAINT [PK_AspNetUserTokens] PRIMARY KEY ([UserId], [LoginProvider], [Name]),
+        CONSTRAINT [FK_AspNetUserTokens_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [dbo].[AspNetUsers] ([Id]) ON DELETE CASCADE
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE TABLE [dbo].[ConsentimientoDatos] (
+        [Id] int NOT NULL IDENTITY,
+        [IdUsuario] int NOT NULL,
+        [VersionPolitica] nvarchar(10) NOT NULL,
+        [FechaAceptacion] datetimeoffset NOT NULL,
+        [Ip] nvarchar(45) NOT NULL,
+        CONSTRAINT [PK_ConsentimientoDatos] PRIMARY KEY ([Id]),
+        CONSTRAINT [FK_ConsentimientoDatos_AspNetUsers_IdUsuario] FOREIGN KEY ([IdUsuario]) REFERENCES [dbo].[AspNetUsers] ([Id]) ON DELETE NO ACTION
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE TABLE [dbo].[Reporte] (
+        [Id] int NOT NULL IDENTITY,
+        [IdCliente] uniqueidentifier NOT NULL,
+        [TipoAnimal] nvarchar(20) NOT NULL,
+        [FechaIncidente] date NOT NULL,
+        [HoraIncidente] time NULL,
+        [CodigoDepartamento] nchar(2) NOT NULL,
+        [CodigoMunicipio] nchar(5) NOT NULL,
+        [AreaOcurrencia] nvarchar(20) NULL,
+        [Gravedad] nvarchar(20) NOT NULL,
+        [Latitud] float NULL,
+        [Longitud] float NULL,
+        [EdadPaciente] int NULL,
+        [Genero] nvarchar(20) NULL,
+        [ParteCuerpo] nvarchar(20) NULL,
+        [IdHospital] int NULL,
+        [HospitalOtro] nvarchar(200) NULL,
+        [Descripcion] nvarchar(1000) NULL,
+        [Estado] nvarchar(20) NOT NULL,
+        [IdReportante] int NOT NULL,
+        [FechaRecepcion] datetimeoffset NOT NULL,
+        CONSTRAINT [PK_Reporte] PRIMARY KEY ([Id]),
+        CONSTRAINT [FK_Reporte_AspNetUsers_IdReportante] FOREIGN KEY ([IdReportante]) REFERENCES [dbo].[AspNetUsers] ([Id]) ON DELETE NO ACTION,
+        CONSTRAINT [FK_Reporte_Departamento_CodigoDepartamento] FOREIGN KEY ([CodigoDepartamento]) REFERENCES [dbo].[Departamento] ([Codigo]) ON DELETE NO ACTION,
+        CONSTRAINT [FK_Reporte_Hospital_IdHospital] FOREIGN KEY ([IdHospital]) REFERENCES [dbo].[Hospital] ([Id]) ON DELETE NO ACTION,
+        CONSTRAINT [FK_Reporte_Municipio_CodigoMunicipio] FOREIGN KEY ([CodigoMunicipio]) REFERENCES [dbo].[Municipio] ([Codigo]) ON DELETE NO ACTION
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE TABLE [dbo].[ReporteArana] (
+        [IdReporte] int NOT NULL,
+        [Color] nvarchar(100) NULL,
+        [Tamano] nvarchar(20) NULL,
+        [Marcas] nvarchar(100) NULL,
+        [TipoTela] nvarchar(20) NULL,
+        [EspecieDeclarada] nvarchar(100) NULL,
+        CONSTRAINT [PK_ReporteArana] PRIMARY KEY ([IdReporte]),
+        CONSTRAINT [FK_ReporteArana_Reporte_IdReporte] FOREIGN KEY ([IdReporte]) REFERENCES [dbo].[Reporte] ([Id]) ON DELETE CASCADE
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE TABLE [dbo].[ReporteEscorpion] (
+        [IdReporte] int NOT NULL,
+        [ColorGeneral] nvarchar(100) NULL,
+        [ColorCola] nvarchar(100) NULL,
+        [ColorAguijon] nvarchar(100) NULL,
+        [Tamano] nvarchar(20) NULL,
+        [TenazasGrandes] bit NULL,
+        CONSTRAINT [PK_ReporteEscorpion] PRIMARY KEY ([IdReporte]),
+        CONSTRAINT [FK_ReporteEscorpion_Reporte_IdReporte] FOREIGN KEY ([IdReporte]) REFERENCES [dbo].[Reporte] ([Id]) ON DELETE CASCADE
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE TABLE [dbo].[ReporteOtro] (
+        [IdReporte] int NOT NULL,
+        [DescripcionAnimal] nvarchar(200) NULL,
+        [Color] nvarchar(100) NULL,
+        [Tamano] nvarchar(100) NULL,
+        CONSTRAINT [PK_ReporteOtro] PRIMARY KEY ([IdReporte]),
+        CONSTRAINT [FK_ReporteOtro_Reporte_IdReporte] FOREIGN KEY ([IdReporte]) REFERENCES [dbo].[Reporte] ([Id]) ON DELETE CASCADE
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE TABLE [dbo].[ReporteSerpiente] (
+        [IdReporte] int NOT NULL,
+        [ColorPatron] nvarchar(100) NULL,
+        [Tamano] nvarchar(20) NULL,
+        [EspecieDeclarada] nvarchar(100) NULL,
+        [GrupoDeclarado] nvarchar(20) NULL,
+        CONSTRAINT [PK_ReporteSerpiente] PRIMARY KEY ([IdReporte]),
+        CONSTRAINT [FK_ReporteSerpiente_Reporte_IdReporte] FOREIGN KEY ([IdReporte]) REFERENCES [dbo].[Reporte] ([Id]) ON DELETE CASCADE
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE INDEX [IX_AspNetRoleClaims_RoleId] ON [dbo].[AspNetRoleClaims] ([RoleId]);
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    EXEC(N'CREATE UNIQUE INDEX [RoleNameIndex] ON [dbo].[AspNetRoles] ([NormalizedName]) WHERE [NormalizedName] IS NOT NULL');
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE INDEX [IX_AspNetUserClaims_UserId] ON [dbo].[AspNetUserClaims] ([UserId]);
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE INDEX [IX_AspNetUserLogins_UserId] ON [dbo].[AspNetUserLogins] ([UserId]);
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE INDEX [IX_AspNetUserRoles_RoleId] ON [dbo].[AspNetUserRoles] ([RoleId]);
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE INDEX [EmailIndex] ON [dbo].[AspNetUsers] ([NormalizedEmail]);
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    EXEC(N'CREATE UNIQUE INDEX [UserNameIndex] ON [dbo].[AspNetUsers] ([NormalizedUserName]) WHERE [NormalizedUserName] IS NOT NULL');
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE INDEX [IX_ConsentimientoDatos_IdUsuario] ON [dbo].[ConsentimientoDatos] ([IdUsuario]);
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE INDEX [IX_Reporte_CodigoDepartamento] ON [dbo].[Reporte] ([CodigoDepartamento]);
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE INDEX [IX_Reporte_CodigoMunicipio] ON [dbo].[Reporte] ([CodigoMunicipio]);
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE UNIQUE INDEX [IX_Reporte_IdCliente] ON [dbo].[Reporte] ([IdCliente]);
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE INDEX [IX_Reporte_IdHospital] ON [dbo].[Reporte] ([IdHospital]);
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    CREATE INDEX [IX_Reporte_IdReportante] ON [dbo].[Reporte] ([IdReportante]);
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208185052_CuentasYReportes'
+)
+BEGIN
+    INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20261208185052_CuentasYReportes', N'10.0.15');
+END;
+
+COMMIT;
+GO
+
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261209023004_CreditoImagen'
+)
+BEGIN
+    ALTER TABLE [dbo].[Especie] ADD [CreditoImagen] nvarchar(300) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261209023004_CreditoImagen'
+)
+BEGIN
+    INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20261209023004_CreditoImagen', N'10.0.15');
+END;
+
+COMMIT;
+GO
+

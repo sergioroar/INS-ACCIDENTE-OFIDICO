@@ -12,7 +12,7 @@ public class EscorpionesAranasTests
     [Theory] // HU-05, HU-06, Foco de revisión 3
     [InlineData("/Escorpiones", "No se encontraron escorpiones", "Síntomas leves y localizados", "Causa síntomas locales importantes", "Puede causar síntomas graves")]
     [InlineData("/Aranas", "No se encontraron arañas", "Mordedura poco peligrosa", "Causa dolor y síntomas locales", "Puede causar necrosis y síntomas graves")]
-    public async Task Catalogo_vacio_muestra_mensaje_y_filtros(string ruta, string vacio, string bajo, string moderado, string alto)
+    public async Task Catalogo_vacio_muestra_mensaje_y_niveles(string ruta, string vacio, string bajo, string moderado, string alto)
     {
         var respuesta = await _fabrica.CreateClient().GetAsync(ruta);
         Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
@@ -25,8 +25,16 @@ public class EscorpionesAranasTests
         Assert.Contains(alto, niveles[2]);
         Assert.Contains("Muy alto", niveles[3]);
         Assert.Contains("Requiere atención médica inmediata", niveles[3]);
-        Assert.NotNull(doc.QuerySelector("form.filtro select#nivel"));
-        Assert.Equal(5, doc.QuerySelectorAll("select#nivel option").Length);
+    }
+
+    [Theory] // HU-05, HU-06, plan 2b tarea 2: sin especies no hay nada que filtrar
+    [InlineData("/Escorpiones")]
+    [InlineData("/Aranas")]
+    public async Task Catalogo_vacio_no_muestra_filtros(string ruta)
+    {
+        var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync(ruta));
+        Assert.NotNull(doc.QuerySelector(".catalogo__vacio"));
+        Assert.Null(doc.QuerySelector("form.filtro"));
     }
 
     [Theory] // HU-05, HU-06, Foco de revisión 3

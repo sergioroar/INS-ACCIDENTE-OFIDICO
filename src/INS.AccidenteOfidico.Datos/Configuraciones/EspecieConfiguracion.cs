@@ -21,6 +21,7 @@ public class EspecieConfiguracion : IEntityTypeConfiguration<Especie>
         b.Property(x => x.DescripcionActividad).HasMaxLength(200);
         b.Property(x => x.AntivenenoRecomendado).HasMaxLength(120);
         b.Property(x => x.Imagen).HasMaxLength(260);
+        b.Property(x => x.CreditoImagen).HasMaxLength(300);
         b.HasMany(x => x.Departamentos).WithOne().HasForeignKey(x => x.IdEspecie);
     }
 }

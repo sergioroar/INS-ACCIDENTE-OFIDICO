@@ -13,3 +13,6 @@ centro-educativo /CentroEducativo
 articulo /CentroEducativo/Articulo/campo
 cuestionario /CentroEducativo/Cuestionario/1
 no-encontrado /no-existe
+registro /Cuenta/Registro
+ingreso /Cuenta/Ingreso
+politica-datos /PoliticaDatos

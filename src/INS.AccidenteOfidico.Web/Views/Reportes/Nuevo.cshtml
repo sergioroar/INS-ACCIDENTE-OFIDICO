@@ -1,0 +1,293 @@
+@* Sin tag helpers: los atributos booleanos (checked, selected, hidden, disabled) se omiten cuando son falsos. *@
+@removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using System.Globalization
+@using INS.AccidenteOfidico.Dominio
+@model ReporteNuevoVista
+@{
+    ViewData["Title"] = "Reportar incidente";
+    ViewData["Descripcion"] = "Reporte un incidente con un animal venenoso. El reporte se guarda en el teléfono si no hay señal y se envía al volver la conexión.";
+    var r = Model.Reporte;
+    string? Error(string campo) =>
+        ViewData.ModelState.TryGetValue(campo, out var e) && e.Errors.Count > 0 ? e.Errors[0].ErrorMessage : null;
+    string? Num(double? v) => v?.ToString(CultureInfo.InvariantCulture);
+    var general = Error("");
+    var tipos = new[] { TipoAnimal.Serpiente, TipoAnimal.Escorpion, TipoAnimal.Arana, TipoAnimal.Otro };
+}
+<h1>Reportar un incidente con un animal venenoso</h1>
+<p class="introduccion">Si alguien fue mordido o picado, primero ve al hospital o llama al 123. Este reporte sirve para orientar e investigar; puedes llenarlo después.</p>
+
+<nav class="pasos-reporte" aria-label="Partes del reporte">
+    <ol>
+        <li><a href="#paso-animal">Animal</a></li>
+        <li><a href="#paso-lugar">Lugar</a></li>
+        <li><a href="#paso-gravedad">Gravedad</a></li>
+        <li><a href="#paso-persona">Persona</a></li>
+    </ol>
+</nav>
+
+<form method="post" action="/Reportes/Nuevo" class="formulario formulario--reporte" id="formulario-reporte" data-hoy="@Model.Hoy.ToString("yyyy-MM-dd")">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="IdCliente" value="@r.IdCliente" />
+    @if (general is not null)
+    {
+        <p class="formulario__resumen" role="alert">@general</p>
+    }
+
+    <fieldset class="formulario__grupo" id="paso-animal">
+        <legend>¿Qué animal fue?</legend>
+        <div class="opciones opciones--tipo">
+            @foreach (var t in tipos)
+            {
+                <label class="opcion"><input type="radio" name="TipoAnimal" value="@t" checked="@(r.TipoAnimal == t)" required /> @EtiquetasReporte.De(t)</label>
+            }
+        </div>
+        <span class="formulario__error" data-valmsg-for="TipoAnimal">@Error("TipoAnimal")</span>
+        <button type="submit" formmethod="get" formaction="/Reportes/Nuevo" formnovalidate class="boton boton--secundario solo-sin-js">Mostrar preguntas de este animal</button>
+    </fieldset>
+
+    <div class="formulario__fila">
+        <div class="formulario__campo">
+            <label for="FechaIncidente">Fecha del incidente</label>
+            <input type="date" id="FechaIncidente" name="FechaIncidente" value="@r.FechaIncidente?.ToString("yyyy-MM-dd")" min="@Model.Hoy.AddYears(-1).ToString("yyyy-MM-dd")" max="@Model.Hoy.ToString("yyyy-MM-dd")" required />
+            <span class="formulario__error" data-valmsg-for="FechaIncidente">@Error("FechaIncidente")</span>
+        </div>
+        <div class="formulario__campo">
+            <label for="HoraIncidente">Hora aproximada (opcional)</label>
+            <input type="time" id="HoraIncidente" name="HoraIncidente" value="@r.HoraIncidente?.ToString("HH:mm")" />
+        </div>
+    </div>
+
+    <fieldset class="formulario__grupo" id="paso-lugar">
+        <legend>¿Dónde ocurrió?</legend>
+        <div class="formulario__campo">
+            <label for="CodigoDepartamento">Departamento</label>
+            <select id="CodigoDepartamento" name="CodigoDepartamento" required>
+                <option value="">Elige el departamento</option>
+                @foreach (var d in Model.Departamentos)
+                {
+                    <option value="@d.Codigo" selected="@(d.Codigo == r.CodigoDepartamento)">@d.Nombre</option>
+                }
+            </select>
+            <span class="formulario__error" data-valmsg-for="CodigoDepartamento">@Error("CodigoDepartamento")</span>
+            <button type="submit" formmethod="get" formaction="/Reportes/Nuevo" formnovalidate class="boton boton--secundario solo-sin-js">Cargar municipios</button>
+        </div>
+        <div class="formulario__campo">
+            <label for="CodigoMunicipio">Municipio</label>
+            <select id="CodigoMunicipio" name="CodigoMunicipio" required>
+                <option value="">@(Model.Municipios.Count == 0 ? "Primero elige el departamento" : "Elige el municipio")</option>
+                @foreach (var m in Model.Municipios)
+                {
+                    <option value="@m.Codigo" selected="@(m.Codigo == r.CodigoMunicipio)">@m.Nombre</option>
+                }
+            </select>
+            <span class="formulario__error" data-valmsg-for="CodigoMunicipio">@Error("CodigoMunicipio")</span>
+        </div>
+        <div class="formulario__campo">
+            <label for="AreaOcurrencia">Área (opcional)</label>
+            <select id="AreaOcurrencia" name="AreaOcurrencia">
+                <option value="">Sin dato</option>
+                @foreach (var a in Enum.GetValues<AreaOcurrencia>())
+                {
+                    <option value="@a" selected="@(r.AreaOcurrencia == a)">@EtiquetasReporte.De(a)</option>
+                }
+            </select>
+        </div>
+        <div class="formulario__campo">
+            <input type="hidden" id="Latitud" name="Latitud" value="@Num(r.Latitud)" />
+            <input type="hidden" id="Longitud" name="Longitud" value="@Num(r.Longitud)" />
+            <button type="button" id="usar-ubicacion" class="boton boton--secundario" hidden>Usar mi ubicación</button>
+            <p id="estado-ubicacion" class="formulario__nota" aria-live="polite">@(r.Latitud is null ? "" : "Ubicación tomada del GPS.")</p>
+            <span class="formulario__error" data-valmsg-for="Latitud">@Error("Latitud")</span>
+        </div>
+    </fieldset>
+
+    <fieldset class="formulario__grupo" id="paso-gravedad">
+        <legend>¿Qué tan grave fue?</legend>
+        <div class="opciones">
+            @foreach (var g in Enum.GetValues<Gravedad>())
+            {
+                <label class="opcion"><input type="radio" name="Gravedad" value="@g" checked="@(r.Gravedad == g)" required /> @EtiquetasReporte.De(g)</label>
+            }
+        </div>
+        <span class="formulario__error" data-valmsg-for="Gravedad">@Error("Gravedad")</span>
+    </fieldset>
+
+    @* Un grupo por animal. Los que no corresponden van ocultos y deshabilitados: no se envían. *@
+    <fieldset class="formulario__grupo" data-tipo="Serpiente" hidden="@(r.TipoAnimal != TipoAnimal.Serpiente)" disabled="@(r.TipoAnimal != TipoAnimal.Serpiente)">
+        <legend>Sobre la serpiente</legend>
+        <div class="formulario__campo">
+            <label for="Serpiente_ColorPatron">Color y dibujo</label>
+            <input id="Serpiente_ColorPatron" name="Serpiente.ColorPatron" maxlength="100" value="@r.Serpiente?.ColorPatron" placeholder="Por ejemplo: café con rombos oscuros" />
+            <span class="formulario__error" data-valmsg-for="Serpiente.ColorPatron">@Error("Serpiente.ColorPatron")</span>
+        </div>
+        <p class="formulario__etiqueta">Tamaño aproximado</p>
+        <div class="opciones">
+            @foreach (var t in Enum.GetValues<TamanoSerpiente>())
+            {
+                <label class="opcion"><input type="radio" name="Serpiente.Tamano" value="@t" checked="@(r.Serpiente?.Tamano == t)" /> @EtiquetasReporte.De(t)</label>
+            }
+        </div>
+        <div class="formulario__campo">
+            <label for="Serpiente_EspecieDeclarada">Nombre común, si lo sabes</label>
+            <input id="Serpiente_EspecieDeclarada" name="Serpiente.EspecieDeclarada" maxlength="100" value="@r.Serpiente?.EspecieDeclarada" placeholder="Por ejemplo: talla X, cuatro narices" />
+        </div>
+        <div class="formulario__campo">
+            <label for="Serpiente_GrupoDeclarado">Grupo de riesgo, si lo sabes</label>
+            <select id="Serpiente_GrupoDeclarado" name="Serpiente.GrupoDeclarado">
+                <option value="">No sé</option>
+                @foreach (var n in new[] { NivelRiesgo.G1, NivelRiesgo.G2, NivelRiesgo.G3, NivelRiesgo.G4, NivelRiesgo.G5 })
+                {
+                    <option value="@n" selected="@(r.Serpiente?.GrupoDeclarado == n)">@EtiquetasReporte.De(n)</option>
+                }
+            </select>
+        </div>
+    </fieldset>
+
+    <fieldset class="formulario__grupo" data-tipo="Escorpion" hidden="@(r.TipoAnimal != TipoAnimal.Escorpion)" disabled="@(r.TipoAnimal != TipoAnimal.Escorpion)">
+        <legend>Sobre el escorpión</legend>
+        <div class="formulario__campo">
+            <label for="Escorpion_ColorGeneral">Color del cuerpo</label>
+            <input id="Escorpion_ColorGeneral" name="Escorpion.ColorGeneral" maxlength="100" value="@r.Escorpion?.ColorGeneral" />
+        </div>
+        <div class="formulario__campo">
+            <label for="Escorpion_ColorCola">Color de la cola</label>
+            <input id="Escorpion_ColorCola" name="Escorpion.ColorCola" maxlength="100" value="@r.Escorpion?.ColorCola" />
+        </div>
+        <div class="formulario__campo">
+            <label for="Escorpion_ColorAguijon">Color del aguijón</label>
+            <input id="Escorpion_ColorAguijon" name="Escorpion.ColorAguijon" maxlength="100" value="@r.Escorpion?.ColorAguijon" />
+        </div>
+        <p class="formulario__etiqueta">Tamaño aproximado</p>
+        <div class="opciones">
+            @foreach (var t in Enum.GetValues<TamanoEscorpion>())
+            {
+                <label class="opcion"><input type="radio" name="Escorpion.Tamano" value="@t" checked="@(r.Escorpion?.Tamano == t)" /> @EtiquetasReporte.De(t)</label>
+            }
+        </div>
+        <div class="formulario__campo">
+            <label for="Escorpion_TenazasGrandes">¿Tenía tenazas grandes?</label>
+            <select id="Escorpion_TenazasGrandes" name="Escorpion.TenazasGrandes">
+                <option value="">No sé</option>
+                <option value="true" selected="@(r.Escorpion?.TenazasGrandes == true)">Sí, grandes</option>
+                <option value="false" selected="@(r.Escorpion?.TenazasGrandes == false)">No, delgadas</option>
+            </select>
+        </div>
+    </fieldset>
+
+    <fieldset class="formulario__grupo" data-tipo="Arana" hidden="@(r.TipoAnimal != TipoAnimal.Arana)" disabled="@(r.TipoAnimal != TipoAnimal.Arana)">
+        <legend>Sobre la araña</legend>
+        <div class="formulario__campo">
+            <label for="Arana_Color">Color</label>
+            <input id="Arana_Color" name="Arana.Color" maxlength="100" value="@r.Arana?.Color" />
+        </div>
+        <p class="formulario__etiqueta">Tamaño aproximado, con las patas</p>
+        <div class="opciones">
+            @foreach (var t in Enum.GetValues<TamanoArana>())
+            {
+                <label class="opcion"><input type="radio" name="Arana.Tamano" value="@t" checked="@(r.Arana?.Tamano == t)" /> @EtiquetasReporte.De(t)</label>
+            }
+        </div>
+        <div class="formulario__campo">
+            <label for="Arana_Marcas">Marcas o manchas</label>
+            <input id="Arana_Marcas" name="Arana.Marcas" maxlength="100" value="@r.Arana?.Marcas" placeholder="Por ejemplo: forma de violín en el lomo" />
+        </div>
+        <div class="formulario__campo">
+            <label for="Arana_TipoTela">Tela</label>
+            <select id="Arana_TipoTela" name="Arana.TipoTela">
+                <option value="">Sin dato</option>
+                @foreach (var t in Enum.GetValues<TipoTela>())
+                {
+                    <option value="@t" selected="@(r.Arana?.TipoTela == t)">@EtiquetasReporte.De(t)</option>
+                }
+            </select>
+        </div>
+        <div class="formulario__campo">
+            <label for="Arana_EspecieDeclarada">Nombre común, si lo sabes</label>
+            <input id="Arana_EspecieDeclarada" name="Arana.EspecieDeclarada" maxlength="100" value="@r.Arana?.EspecieDeclarada" />
+        </div>
+    </fieldset>
+
+    <fieldset class="formulario__grupo" data-tipo="Otro" hidden="@(r.TipoAnimal != TipoAnimal.Otro)" disabled="@(r.TipoAnimal != TipoAnimal.Otro)">
+        <legend>Sobre el animal</legend>
+        <div class="formulario__campo">
+            <label for="Otro_DescripcionAnimal">¿Qué animal era?</label>
+            <input id="Otro_DescripcionAnimal" name="Otro.DescripcionAnimal" maxlength="200" value="@r.Otro?.DescripcionAnimal" required />
+            <span class="formulario__error" data-valmsg-for="Otro.DescripcionAnimal">@Error("Otro.DescripcionAnimal")</span>
+        </div>
+        <div class="formulario__campo">
+            <label for="Otro_Color">Color</label>
+            <input id="Otro_Color" name="Otro.Color" maxlength="100" value="@r.Otro?.Color" />
+        </div>
+        <div class="formulario__campo">
+            <label for="Otro_Tamano">Tamaño</label>
+            <input id="Otro_Tamano" name="Otro.Tamano" maxlength="100" value="@r.Otro?.Tamano" />
+        </div>
+    </fieldset>
+
+    @* Llega abierta para que sin JavaScript todo se vea; reporte.js la pliega si está vacía y sin errores. *@
+    <details class="plegable" id="paso-persona" open>
+    <summary>Sobre la persona afectada (opcional)</summary>
+    <fieldset class="formulario__grupo">
+        <legend class="visualmente-oculto">Sobre la persona afectada (opcional)</legend>
+        <div class="formulario__fila">
+            <div class="formulario__campo">
+                <label for="EdadPaciente">Edad</label>
+                <input type="number" id="EdadPaciente" name="EdadPaciente" min="0" max="110" inputmode="numeric" value="@r.EdadPaciente" />
+                <span class="formulario__error" data-valmsg-for="EdadPaciente">@Error("EdadPaciente")</span>
+            </div>
+            <div class="formulario__campo">
+                <label for="Genero">Género</label>
+                <select id="Genero" name="Genero">
+                    <option value="">Sin dato</option>
+                    @foreach (var g in Enum.GetValues<Genero>())
+                    {
+                        <option value="@g" selected="@(r.Genero == g)">@EtiquetasReporte.De(g)</option>
+                    }
+                </select>
+            </div>
+            <div class="formulario__campo">
+                <label for="ParteCuerpo">Parte del cuerpo</label>
+                <select id="ParteCuerpo" name="ParteCuerpo">
+                    <option value="">Sin dato</option>
+                    @foreach (var p in Enum.GetValues<ParteCuerpo>())
+                    {
+                        <option value="@p" selected="@(r.ParteCuerpo == p)">@EtiquetasReporte.De(p)</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="formulario__campo">
+            <label for="IdHospital">¿Dónde la atendieron?</label>
+            <select id="IdHospital" name="IdHospital">
+                <option value="">Todavía no la atienden o no sé</option>
+                @foreach (var h in Model.Hospitales)
+                {
+                    <option value="@h.Id" selected="@(r.IdHospital == h.Id)">@h.Nombre · @h.Municipio</option>
+                }
+                <option value="-1" selected="@(r.IdHospital == -1)">Otro (escribir)</option>
+            </select>
+            <span class="formulario__error" data-valmsg-for="IdHospital">@Error("IdHospital")</span>
+        </div>
+        <div class="formulario__campo" id="campo-hospital-otro">
+            <label for="HospitalOtro">Si elegiste «Otro», escribe el nombre</label>
+            <input id="HospitalOtro" name="HospitalOtro" maxlength="200" value="@r.HospitalOtro" />
+            <span class="formulario__error" data-valmsg-for="HospitalOtro">@Error("HospitalOtro")</span>
+        </div>
+        <div class="formulario__campo">
+            <label for="Descripcion">¿Qué pasó? (opcional)</label>
+            <textarea id="Descripcion" name="Descripcion" maxlength="1000" rows="4">@r.Descripcion</textarea>
+            <span class="formulario__error" data-valmsg-for="Descripcion">@Error("Descripcion")</span>
+        </div>
+    </fieldset>
+    </details>
+
+    <div class="formulario__campo formulario__campo--casilla">
+        <input type="checkbox" id="AutorizaDatos" name="AutorizaDatos" value="true" checked="@r.AutorizaDatos" required />
+        <label for="AutorizaDatos">Autorizo al INS a usar los datos de este reporte según la <a href="/PoliticaDatos">política de tratamiento de datos</a>.</label>
+    </div>
+    <span class="formulario__error" data-valmsg-for="AutorizaDatos">@Error("AutorizaDatos")</span>
+
+    <p id="estado-envio" class="formulario__nota" aria-live="polite"></p>
+    <button type="submit" class="boton">Enviar reporte</button>
+</form>
+

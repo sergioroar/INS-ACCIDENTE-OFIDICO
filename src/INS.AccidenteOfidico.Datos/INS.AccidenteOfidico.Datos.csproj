@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
@@ -11,5 +12,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Semilla\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Identidad\contrasenas-genericas.txt" LogicalName="INS.AccidenteOfidico.Datos.Identidad.contrasenas-genericas.txt" />
   </ItemGroup>
 </Project>

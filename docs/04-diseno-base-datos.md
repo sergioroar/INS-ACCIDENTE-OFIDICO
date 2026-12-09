@@ -6,7 +6,7 @@
 | Motor | SQL Server 2022 (esquema `dbo`), acceso con Entity Framework Core 10 |
 | Fuente de verdad | Las migraciones en `src/INS.AccidenteOfidico.Datos/Migraciones` |
 | Script entregable a OTIC | `docs/sql/esquema-aplicativo.sql` (idempotente, generado en CI) |
-| Estado | Plan 1, tareas 3, 7 y 10: modelo de contenidos públicos. Se amplía en los planes 2 y 3 |
+| Estado | Plan 1: modelo de contenidos públicos. Plan 2: cuentas, consentimiento y reportes (migración `CuentasYReportes`). Se amplía en el plan 3 |
 
 ## 1. Criterios de diseño
 
@@ -78,6 +78,29 @@ erDiagram
             datetimeoffset Publicado
             datetimeoffset VigenteHasta
             nvarchar Fuente }
+    AspNetUsers ||--o{ ConsentimientoDatos : acepta
+    AspNetUsers ||--o{ Reporte : envia
+    Departamento ||--o{ Reporte : "ocurre en"
+    Municipio ||--o{ Reporte : "ocurre en"
+    Hospital |o--o{ Reporte : "atiende"
+    Reporte ||--o| ReporteSerpiente : detalle
+    Reporte ||--o| ReporteEscorpion : detalle
+    Reporte ||--o| ReporteArana : detalle
+    Reporte ||--o| ReporteOtro : detalle
+    Reporte { int Id PK
+              uniqueidentifier IdCliente UK
+              nvarchar TipoAnimal
+              date FechaIncidente
+              nchar5 CodigoMunicipio FK
+              nvarchar Gravedad
+              nvarchar Estado
+              int IdReportante FK
+              datetimeoffset FechaRecepcion }
+    ConsentimientoDatos { int Id PK
+              int IdUsuario FK
+              nvarchar VersionPolitica
+              datetimeoffset FechaAceptacion
+              nvarchar Ip }
 ```
 
 `Aviso.CodigoDepartamento` es nulo cuando el aviso es nacional. No lleva llave foránea para que un aviso nacional no dependa de la tabla de geografía.
@@ -169,12 +192,70 @@ Todas las tablas de contenido tienen `PendienteValidacion bit NOT NULL`.
 
 `ContenidoPagina` guarda en JSON las páginas cuya estructura es fija pero cuyo texto edita la Dirección de Producción. El servicio `ContenidoService` las convierte en objetos tipados; el editor del plan 4 validará el JSON contra la misma estructura antes de guardar.
 
+### 3.5 Cuentas y consentimiento (plan 2)
+
+Tablas estándar de ASP.NET Core Identity con llave entera: `AspNetUsers`, `AspNetRoles`, `AspNetUserRoles`, `AspNetUserClaims`, `AspNetUserLogins`, `AspNetUserTokens`, `AspNetRoleClaims`.
+
+| Tabla | Columna | Tipo | Nulo | Descripción |
+|---|---|---|---|---|
+| AspNetUsers | UserName, PhoneNumber | nvarchar(256) | No | Celular de 10 dígitos que empieza por 3. Es el usuario |
+| | Nombre | nvarchar(max) | No | Nombre de quien reporta. Se cifra en el plan 5 (RNF-07) |
+| | PasswordHash | nvarchar(max) | Sí | Resumen PBKDF2 de Identity (formato v3). La contraseña nunca se guarda |
+| | LockoutEnd, AccessFailedCount | datetimeoffset, int | Sí, No | Bloqueo de 15 minutos tras 5 intentos fallidos |
+| ConsentimientoDatos | Id | int | No | Llave primaria |
+| | IdUsuario | int | No | Llave foránea a AspNetUsers (sin borrado en cascada) |
+| | VersionPolitica | nvarchar(10) | No | Versión aceptada, hoy `1.0` |
+| | FechaAceptacion | datetimeoffset | No | Momento de la aceptación, en UTC |
+| | Ip | nvarchar(45) | No | Dirección IP de la aceptación (cabe IPv6) |
+
+La cuenta y su consentimiento se crean en una sola transacción: los dos o ninguno.
+
+### 3.6 Reportes (plan 2)
+
+| Tabla | Columna | Tipo | Nulo | Descripción |
+|---|---|---|---|---|
+| Reporte | Id | int | No | Llave primaria. Es el número de reporte que ve la persona |
+| | IdCliente | uniqueidentifier | No | Identificador generado en el teléfono. Índice único `IX_Reporte_IdCliente`: un reporte reenviado se registra una sola vez |
+| | TipoAnimal | nvarchar(20) | No | `Serpiente`, `Escorpion`, `Arana`, `Otro` |
+| | FechaIncidente | date | No | No posterior a hoy en Bogotá ni anterior a un año |
+| | HoraIncidente | time | Sí | Hora aproximada |
+| | CodigoDepartamento, CodigoMunicipio | nchar(2), nchar(5) | No | DIVIPOLA; el municipio debe pertenecer al departamento |
+| | AreaOcurrencia | nvarchar(20) | Sí | `Cabecera`, `CentroPoblado`, `RuralDisperso` |
+| | Gravedad | nvarchar(20) | No | `Leve`, `Moderado`, `Grave`, `Fatal` |
+| | Latitud, Longitud | float | Sí | Del GPS; ambas o ninguna, dentro de Colombia continental e insular |
+| | EdadPaciente | int | Sí | 0 a 110 |
+| | Genero, ParteCuerpo | nvarchar(20) | Sí | Datos del paciente |
+| | IdHospital | int | Sí | Llave foránea a Hospital; nulo si la persona escribió otro |
+| | HospitalOtro | nvarchar(200) | Sí | Hospital que no está en el directorio |
+| | Descripcion | nvarchar(1000) | Sí | Relato libre |
+| | Estado | nvarchar(20) | No | `Recibido` al crearse; `EnVerificacion`, `Verificado` o `Descartado` en el plan 3 |
+| | IdReportante | int | No | Llave foránea a AspNetUsers |
+| | FechaRecepcion | datetimeoffset | No | Momento en que llegó al servidor, en UTC |
+| ReporteSerpiente | IdReporte | int | No | Llave primaria y foránea a Reporte |
+| | ColorPatron, EspecieDeclarada | nvarchar(100) | Sí | Lo que describe quien reporta |
+| | Tamano | nvarchar(20) | Sí | `Menor30`, `De30a100`, `Mayor100` |
+| | GrupoDeclarado | nvarchar(20) | Sí | `G1` a `G5`; nulo si no lo sabe |
+| ReporteEscorpion | IdReporte | int | No | Llave primaria y foránea a Reporte |
+| | ColorGeneral, ColorCola, ColorAguijon | nvarchar(100) | Sí | Colores observados |
+| | Tamano | nvarchar(20) | Sí | `Menor5`, `De5a10`, `Mayor10` |
+| | TenazasGrandes | bit | Sí | Nulo si no lo sabe |
+| ReporteArana | IdReporte | int | No | Llave primaria y foránea a Reporte |
+| | Color, Marcas, EspecieDeclarada | nvarchar(100) | Sí | Lo que describe quien reporta |
+| | Tamano | nvarchar(20) | Sí | `Menor2`, `De2a5`, `Mayor5` |
+| | TipoTela | nvarchar(20) | Sí | `Irregular`, `Circular`, `Embudo`, `SinTela`, `NoSabe` |
+| ReporteOtro | IdReporte | int | No | Llave primaria y foránea a Reporte |
+| | DescripcionAnimal | nvarchar(200) | Sí | Obligatoria en la aplicación cuando el tipo es `Otro` |
+| | Color, Tamano | nvarchar(100) | Sí | Lo que describe quien reporta |
+
+Cada reporte tiene a lo sumo un detalle, el de su tipo de animal. Las llaves foráneas a geografía, hospital y usuario no borran en cascada: un reporte nunca desaparece porque cambie un catálogo.
+
 ## 4. Ampliaciones previstas
 
 | Momento | Cambio |
 |---|---|
-| Plan 2 | Tablas de ASP.NET Core Identity, `Reporte`, `Auditoria`, `AceptacionPolitica` |
-| Plan 3 | Estados de verificación de reportes |
+| Plan 2 (hecho) | Tablas de ASP.NET Core Identity, `ConsentimientoDatos`, `Reporte` y sus cuatro detalles |
+| Plan 3 | `Verificacion` (estados de verificación de reportes) y `Auditoria` (RNF-06) |
+| Plan 5 | Cifrado de nombre y celular del reportante (RNF-07) |
 
 Cada cambio se entrega como una migración nueva y el script `docs/sql/esquema-aplicativo.sql` se regenera en CI.
 

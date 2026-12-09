@@ -1,0 +1,40 @@
+# Descarga una sola vez recursos oficiales de terceros y los guarda en el repositorio,
+# porque el aplicativo no carga nada desde CDN externos (RNF-14).
+# Se activa con [recursos] en el mensaje del commit.
+name: Recursos
+
+on:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  recursos:
+    if: contains(github.event.head_commit.message, '[recursos]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Logo GOV.CO (Portal Único del Estado Colombiano)
+        run: |
+          mkdir -p src/INS.AccidenteOfidico.Web/wwwroot/img/marca
+          curl -sfL https://cdn.www.gov.co/assets/images/logoGovCO.png -o /tmp/govco.png
+          file /tmp/govco.png
+          # 60 px de alto: el doble del tamaño en pantalla, para pantallas de alta densidad.
+          pip install --quiet pillow
+          python3 -c "
+          from PIL import Image
+          im = Image.open('/tmp/govco.png')
+          im = im.resize((round(im.width * 60 / im.height), 60), Image.LANCZOS)
+          im.save('src/INS.AccidenteOfidico.Web/wwwroot/img/marca/govco.png', optimize=True)
+          print(im.size)"
+      - name: Subir
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/INS.AccidenteOfidico.Web/wwwroot/img/marca
+          git commit -m "chore: logo GOV.CO descargado de cdn.www.gov.co" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done; exit 1

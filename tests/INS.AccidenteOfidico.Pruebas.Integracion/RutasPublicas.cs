@@ -18,6 +18,10 @@ public static class RutasPublicas
         "/CentroEducativo",
         "/CentroEducativo?pestana=cuestionarios",
         "/CentroEducativo/Articulo/campo",
+        "/Cuenta/Registro",
+        "/Cuenta/Ingreso",
+        "/PoliticaDatos",
+        "/SinConexion",
     ];
 
     public static TheoryData<string> Datos()

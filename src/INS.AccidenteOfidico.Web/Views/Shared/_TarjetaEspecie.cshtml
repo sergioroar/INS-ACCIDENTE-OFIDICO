@@ -5,7 +5,18 @@
     var imagen = string.IsNullOrWhiteSpace(e.Imagen) ? Etiquetas.ImagenGenerica(Model.Grupo) : e.Imagen;
 }
 <article class="tarjeta-especie">
-    <img src="@imagen" alt="@nombre" width="320" height="200" loading="lazy" />
+    @if (string.IsNullOrWhiteSpace(e.Imagen))
+    {
+        <img src="@imagen" alt="@nombre" width="320" height="200" loading="lazy" />
+    }
+    else
+    {
+        <figure class="tarjeta-especie__ilustracion">
+            @* Solo la versión de 400 px: el catálogo pesa poco en datos móviles; la ficha ofrece la de 800. *@
+            <img src="@imagen" alt="@Ilustracion.TextoAlternativo(nombre, e.CreditoImagen)" width="400" height="200" loading="lazy" />
+            <figcaption class="credito">@e.CreditoImagen</figcaption>
+        </figure>
+    }
     <div class="tarjeta-especie__cuerpo">
         <span class="nivel @Etiquetas.ClaseNivel(e.Nivel)">@Etiquetas.Nivel(e.Nivel)</span>
         <h3><a href="/@Model.Controlador/Detalle/@e.Id">@e.NombresComunes</a></h3>

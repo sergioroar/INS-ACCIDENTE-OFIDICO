@@ -63,4 +63,45 @@ public class SerpientesTests
         await using var db = _fabrica.CrearDbContext();
         return await db.Especies.Where(e => e.Slug == slug).Select(e => e.Id).SingleAsync();
     }
+
+    [Fact] // HU-03, plan 2b tarea 2: una búsqueda sin resultados conserva el filtro para corregirla
+    public async Task Busqueda_sin_resultados_conserva_filtros()
+    {
+        var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync("/Serpientes?q=zzzz"));
+        Assert.NotNull(doc.QuerySelector(".catalogo__vacio"));
+        Assert.Equal("zzzz", doc.QuerySelector("form.filtro input#q")!.GetAttribute("value"));
+    }
+
+    [Fact] // HU-03, plan 2b tarea 3: ilustraciones del libro del INS con crédito y licencia
+    public async Task Catalogo_muestra_ilustraciones_con_credito()
+    {
+        var cliente = _fabrica.CreateClient();
+        var doc = await Html.LeerAsync(await cliente.GetAsync("/Serpientes"));
+        var tarjetas = doc.QuerySelectorAll(".tarjeta-especie").ToArray();
+        Assert.Equal(6, tarjetas.Length);
+        foreach (var t in tarjetas)
+        {
+            var img = t.QuerySelector("img")!;
+            var src = img.GetAttribute("src")!;
+            Assert.StartsWith("/img/especies/", src);
+            Assert.EndsWith(".webp", src);
+            Assert.False(string.IsNullOrWhiteSpace(img.GetAttribute("alt")));
+            Assert.Equal(System.Net.HttpStatusCode.OK, (await cliente.GetAsync(src)).StatusCode);
+            Assert.Contains("CC BY-NC-ND 4.0", t.QuerySelector(".credito")!.TextContent);
+        }
+        // Las tarjetas usan solo la versión de 400 px: el catálogo pesa poco en datos móviles; la ficha ofrece la de 800.
+        Assert.All(tarjetas, t => Assert.Null(t.QuerySelector("img")!.GetAttribute("srcset")));
+    }
+
+    [Fact] // HU-04, plan 2b tarea 3
+    public async Task Ficha_muestra_ilustracion_con_credito()
+    {
+        var id = await IdAsync("bothrops-asper");
+        var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync($"/Serpientes/Detalle/{id}"));
+        var figura = doc.QuerySelector("figure.ficha__ilustracion")!;
+        Assert.Contains("bothrops-asper-800.webp", figura.QuerySelector("img")!.GetAttribute("srcset"));
+        var pie = figura.QuerySelector("figcaption")!;
+        Assert.Contains("Óscar A. Ramírez Ruiz", pie.TextContent);
+        Assert.NotNull(pie.QuerySelector("a[href='https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es']"));
+    }
 }

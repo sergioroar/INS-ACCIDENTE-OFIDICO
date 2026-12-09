@@ -1,0 +1,98 @@
+[
+  {
+    "pagina": "CentroAyuda",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0.005",
+    "tbt": "0 ms",
+    "peso": "Total size was 90 KiB",
+    "fallas": []
+  },
+  {
+    "pagina": "CentroEducativo",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0.01",
+    "tbt": "0 ms",
+    "peso": "Total size was 85 KiB",
+    "fallas": []
+  },
+  {
+    "pagina": "Cuenta-Registro",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0.027",
+    "tbt": "0 ms",
+    "peso": "Total size was 69 KiB",
+    "fallas": []
+  },
+  {
+    "pagina": "Hospitales",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0.026",
+    "tbt": "0 ms",
+    "peso": "Total size was 91 KiB",
+    "fallas": []
+  },
+  {
+    "pagina": "PrimerosAuxilios",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "peso": "Total size was 85 KiB",
+    "fallas": []
+  },
+  {
+    "pagina": "Serpientes-Detalle-1",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 100,
+    "lcp": "1.7 s",
+    "cls": "0.002",
+    "tbt": "0 ms",
+    "peso": "Total size was 154 KiB",
+    "fallas": []
+  },
+  {
+    "pagina": "Serpientes",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0.003",
+    "tbt": "0 ms",
+    "peso": "Total size was 200 KiB",
+    "fallas": []
+  },
+  {
+    "pagina": "inicio",
+    "rendimiento": 100,
+    "accesibilidad": 100,
+    "buenasPracticas": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0.03",
+    "tbt": "0 ms",
+    "peso": "Total size was 77 KiB",
+    "fallas": []
+  }
+]

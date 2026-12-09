@@ -1,8 +1,18 @@
 // Mejora progresiva: sin JavaScript las pestañas son enlaces a secciones visibles.
 (function () {
   document.querySelectorAll('[data-pestanas]').forEach(function (contenedor) {
-    var enlaces = Array.prototype.slice.call(contenedor.querySelectorAll('[role="tab"]'));
+    // Los roles ARIA se ponen aquí: sin JavaScript son enlaces a secciones visibles, no pestañas.
+    var lista = contenedor.querySelector('.pestanas__lista');
+    var enlaces = Array.prototype.slice.call(lista.querySelectorAll('a'));
     var paneles = enlaces.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    lista.setAttribute('role', 'tablist');
+    enlaces.forEach(function (a, i) {
+      a.parentElement.setAttribute('role', 'presentation');
+      a.setAttribute('role', 'tab');
+      if (!a.id) a.id = 'pestana-' + paneles[i].id;
+      paneles[i].setAttribute('role', 'tabpanel');
+      paneles[i].setAttribute('aria-labelledby', a.id);
+    });
     function activar(i, foco) {
       enlaces.forEach(function (a, j) {
         var activo = i === j;

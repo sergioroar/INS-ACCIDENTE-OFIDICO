@@ -25,4 +25,5 @@ public record EspecieDetalleDto(
     string? AntivenenoRecomendado,
     IReadOnlyList<string> PasosSiLaEncuentra,
     string? Imagen,
+    string? CreditoImagen,
     bool PendienteValidacion);
