@@ -68,4 +68,36 @@ public class PlantillaTests
         var doc = await Html.LeerAsync(respuesta);
         Assert.NotNull(doc.QuerySelector("a[href='tel:123']"));
     }
+
+    [Theory] // HU-02: identidad INS (manual v07) y barra GOV.CO (Res. 1519 de 2020, Anexo 2) en todas las páginas
+    [MemberData(nameof(RutasPublicas.Datos), MemberType = typeof(RutasPublicas))]
+    public async Task Barra_govco_y_logo_ins_en_todas_las_paginas(string ruta)
+    {
+        var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync(ruta));
+        var govco = doc.QuerySelector(".barra-govco a[href='https://www.gov.co/']");
+        Assert.NotNull(govco);
+        Assert.NotNull(govco.QuerySelector("img[alt='GOV.CO']"));
+        Assert.NotNull(doc.QuerySelector(".encabezado img[src^='/img/marca/logo-ins'][alt='Instituto Nacional de Salud']"));
+        Assert.NotNull(doc.QuerySelector(".pie-govco a[href='https://www.gov.co/']"));
+    }
+
+    [Theory] // HU-02: cada página se describe en buscadores (Lighthouse SEO)
+    [MemberData(nameof(RutasPublicas.Datos), MemberType = typeof(RutasPublicas))]
+    public async Task Cada_pagina_tiene_meta_descripcion(string ruta)
+    {
+        var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync(ruta));
+        var descripcion = doc.QuerySelector("meta[name='description']")?.GetAttribute("content");
+        Assert.False(string.IsNullOrWhiteSpace(descripcion), $"{ruta} no tiene meta descripción");
+        Assert.InRange(descripcion!.Length, 50, 170);
+    }
+
+    [Fact] // RNF-14: la tipografía del manual INS se sirve desde el aplicativo
+    public async Task Poppins_se_sirve_localmente()
+    {
+        var cliente = _fabrica.CreateClient();
+        var css = await cliente.GetStringAsync("/css/sitio.css");
+        Assert.Contains("font-family: \"Poppins\"", css);
+        foreach (var peso in new[] { 400, 500, 600, 700 })
+            Assert.Equal(HttpStatusCode.OK, (await cliente.GetAsync($"/fonts/poppins-latin-{peso}-normal.woff2")).StatusCode);
+    }
 }
