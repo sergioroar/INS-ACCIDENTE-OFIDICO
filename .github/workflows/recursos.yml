@@ -37,4 +37,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/INS.AccidenteOfidico.Web/wwwroot/img/marca
           git commit -m "chore: logo GOV.CO descargado de cdn.www.gov.co" || exit 0
-          git push
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done; exit 1
