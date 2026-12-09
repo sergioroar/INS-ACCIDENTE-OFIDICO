@@ -19,6 +19,15 @@ public class InicioTests
         Assert.NotNull(doc.QuerySelector("#contenido a[href='https://ofidismo.ins.gov.co/']"));
     }
 
+    [Fact] // HU-18, plan 2b tarea 2
+    public async Task Inicio_tiene_acceso_a_reportar()
+    {
+        var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync("/"));
+        var boton = doc.QuerySelector("#contenido a.boton--reportar[href='/Reportes/Nuevo']");
+        Assert.NotNull(boton);
+        Assert.Contains("Reportar un incidente", boton!.TextContent);
+    }
+
     [Fact] // HU-01
     public async Task Inicio_no_muestra_datos_de_demostracion()
     {

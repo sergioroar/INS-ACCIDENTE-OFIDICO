@@ -25,8 +25,16 @@ public class EscorpionesAranasTests
         Assert.Contains(alto, niveles[2]);
         Assert.Contains("Muy alto", niveles[3]);
         Assert.Contains("Requiere atención médica inmediata", niveles[3]);
-        Assert.NotNull(doc.QuerySelector("form.filtro select#nivel"));
-        Assert.Equal(5, doc.QuerySelectorAll("select#nivel option").Length);
+    }
+
+    [Theory] // HU-05, HU-06, plan 2b tarea 2: sin especies no hay nada que filtrar
+    [InlineData("/Escorpiones")]
+    [InlineData("/Aranas")]
+    public async Task Catalogo_vacio_no_muestra_filtros(string ruta)
+    {
+        var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync(ruta));
+        Assert.NotNull(doc.QuerySelector(".catalogo__vacio"));
+        Assert.Null(doc.QuerySelector("form.filtro"));
     }
 
     [Theory] // HU-05, HU-06, Foco de revisión 3

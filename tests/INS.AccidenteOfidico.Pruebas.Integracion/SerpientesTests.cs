@@ -63,4 +63,12 @@ public class SerpientesTests
         await using var db = _fabrica.CrearDbContext();
         return await db.Especies.Where(e => e.Slug == slug).Select(e => e.Id).SingleAsync();
     }
+
+    [Fact] // HU-03, plan 2b tarea 2: una búsqueda sin resultados conserva el filtro para corregirla
+    public async Task Busqueda_sin_resultados_conserva_filtros()
+    {
+        var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync("/Serpientes?q=zzzz"));
+        Assert.NotNull(doc.QuerySelector(".catalogo__vacio"));
+        Assert.Equal("zzzz", doc.QuerySelector("form.filtro input#q")!.GetAttribute("value"));
+    }
 }
