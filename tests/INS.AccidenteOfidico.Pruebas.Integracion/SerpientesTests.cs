@@ -89,11 +89,8 @@ public class SerpientesTests
             Assert.Equal(System.Net.HttpStatusCode.OK, (await cliente.GetAsync(src)).StatusCode);
             Assert.Contains("CC BY-NC-ND 4.0", t.QuerySelector(".credito")!.TextContent);
         }
-        var asper = tarjetas.Single(t => t.TextContent.Contains("Bothrops asper")).QuerySelector("img")!;
-        Assert.Contains("/img/especies/bothrops-asper-800.webp 800w", asper.GetAttribute("srcset"));
-        // La fotografía de la coral no tiene versión de 800 px: no se amplía.
-        var coral = tarjetas.Single(t => t.TextContent.Contains("Micrurus mipartitus")).QuerySelector("img")!;
-        Assert.DoesNotContain("800w", coral.GetAttribute("srcset") ?? "");
+        // Las tarjetas usan solo la versión de 400 px: el catálogo pesa poco en datos móviles; la ficha ofrece la de 800.
+        Assert.All(tarjetas, t => Assert.Null(t.QuerySelector("img")!.GetAttribute("srcset")));
     }
 
     [Fact] // HU-04, plan 2b tarea 3

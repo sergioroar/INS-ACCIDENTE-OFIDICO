@@ -100,4 +100,17 @@ public class PlantillaTests
         foreach (var peso in new[] { 400, 500, 600, 700 })
             Assert.Equal(HttpStatusCode.OK, (await cliente.GetAsync($"/fonts/poppins-latin-{peso}-normal.woff2")).StatusCode);
     }
+
+    [Theory] // HU-02, plan 2b: las barras GOV.CO quedan dentro de una región con nombre (axe "region")
+    [MemberData(nameof(RutasPublicas.Datos), MemberType = typeof(RutasPublicas))]
+    public async Task Barras_govco_son_regiones_con_nombre(string ruta)
+    {
+        var doc = await Html.LeerAsync(await _fabrica.CreateClient().GetAsync(ruta));
+        foreach (var barra in doc.QuerySelectorAll(".barra-govco, .pie-govco"))
+        {
+            Assert.Equal("NAV", barra.TagName);
+            Assert.False(string.IsNullOrWhiteSpace(barra.GetAttribute("aria-label")));
+        }
+        Assert.Equal(2, doc.QuerySelectorAll("nav.barra-govco, nav.pie-govco").Length);
+    }
 }
