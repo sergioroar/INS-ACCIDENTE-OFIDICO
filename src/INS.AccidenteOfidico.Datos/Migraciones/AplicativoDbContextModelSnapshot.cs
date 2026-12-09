@@ -326,6 +326,10 @@ namespace INS.AccidenteOfidico.Datos.Migraciones
                     b.Property<string>("Comportamiento")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("CreditoImagen")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
                     b.Property<string>("DescripcionActividad")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");

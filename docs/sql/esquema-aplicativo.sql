@@ -706,3 +706,24 @@ END;
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261209023004_CreditoImagen'
+)
+BEGIN
+    ALTER TABLE [dbo].[Especie] ADD [CreditoImagen] nvarchar(300) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261209023004_CreditoImagen'
+)
+BEGIN
+    INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20261209023004_CreditoImagen', N'10.0.15');
+END;
+
+COMMIT;
+GO
+
