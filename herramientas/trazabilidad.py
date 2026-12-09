@@ -41,6 +41,8 @@ EXCEPCIONES = {
     "SerpientesTests.Ficha_muestra_ilustracion_con_credito": ("2b", 3),
     "SemillaTests.Imagenes_de_la_semilla_existen_en_wwwroot": ("2b", 3),
     "SemillaTests.Semilla_completa_imagenes_en_bases_cargadas_antes": ("2b", 3),
+    "SinConexionTests.Precarga_del_service_worker_responde_200": ("2b", 3),
+    "PlantillaTests.Barras_govco_son_regiones_con_nombre": ("2b", 4),
 }
 
 # Historias sin pruebas todavía y filas que no salen de una prueba.

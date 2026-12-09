@@ -32,3 +32,10 @@ test("opciones del cuestionario de 44 px o más", async ({ page }) => {
     expect(alto).toBeGreaterThanOrEqual(44);
   }
 });
+
+test("enlaces de la página sin conexión de 44 px", async ({ page }) => {
+  await page.goto("/SinConexion");
+  const altos = await page.locator("#contenido .lista-enlaces a").evaluateAll((els) => els.map((e) => e.offsetHeight));
+  expect(altos.length).toBe(4);
+  for (const alto of altos) expect(alto).toBeGreaterThanOrEqual(44);
+});

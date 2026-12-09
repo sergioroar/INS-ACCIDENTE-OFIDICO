@@ -276,6 +276,10 @@ input[type="checkbox"], input[type="radio"] { width: 1.5rem; height: 1.5rem; }
 .plegable > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; padding: 0 .75rem; color: var(--primario); }
 .plegable > .formulario__grupo { border: 0; margin: 0; }
 
+/* Listas de enlaces sueltos (página sin conexión): cada enlace es un objetivo de 44 px. */
+.lista-enlaces { list-style: none; padding: 0; display: grid; gap: .25rem; }
+.lista-enlaces a { display: inline-flex; align-items: center; min-height: 44px; }
+
 /* Mis reportes sin reportes. */
 .reportes__vacio { padding: 1.25rem; background: #fff; border: 1px dashed var(--borde); border-radius: var(--radio); }
 

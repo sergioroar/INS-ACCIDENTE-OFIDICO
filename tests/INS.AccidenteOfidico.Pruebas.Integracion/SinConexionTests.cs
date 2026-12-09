@@ -55,4 +55,16 @@ public class SinConexionTests
         Assert.NotNull(doc.QuerySelector("meta[name='theme-color']"));
         Assert.NotNull(doc.QuerySelector("script[src^='/js/registro-sw.js']"));
     }
+
+    [Fact] // HU-15, plan 2b: si una ruta de la precarga no existe, cache.addAll falla y el aplicativo no funciona sin señal
+    public async Task Precarga_del_service_worker_responde_200()
+    {
+        var cliente = _fabrica.CreateClient();
+        var sw = await cliente.GetStringAsync("/sw.js");
+        var bloque = System.Text.RegularExpressions.Regex.Match(sw, @"const PRECARGA = \[(.*?)\];", System.Text.RegularExpressions.RegexOptions.Singleline).Groups[1].Value;
+        var rutas = System.Text.RegularExpressions.Regex.Matches(bloque, "\"([^\"]+)\"").Select(m => m.Groups[1].Value).ToArray();
+        Assert.Contains("/img/especies/bothrops-asper-400.webp", rutas);
+        foreach (var ruta in rutas)
+            Assert.True((await cliente.GetAsync(ruta)).IsSuccessStatusCode, ruta);
+    }
 }
