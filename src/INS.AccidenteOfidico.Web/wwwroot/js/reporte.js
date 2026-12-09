@@ -38,6 +38,14 @@
     return objeto;
   }
 
+  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+  /** "2026-12-08" → "8 de diciembre de 2026", como la confirmación del servidor. Sin Date: no se corre por la zona horaria. */
+  function fechaLarga(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    return m ? Number(m[3]) + " de " + MESES[Number(m[2]) - 1] + " de " + m[1] : "";
+  }
+
   /**
    * Intenta enviar cada reporte pendiente. `enviar(datos)` devuelve el código HTTP, o { codigo, errores }.
    * 200 y 201 lo quitan; 400 lo marca rechazado; 401 o un error de red lo dejan pendiente y detienen el envío.
@@ -76,7 +84,7 @@
   }
 
   if (typeof module === "object" && module.exports) {
-    module.exports = { formularioAObjeto: formularioAObjeto, procesarCola: procesarCola };
+    module.exports = { formularioAObjeto: formularioAObjeto, procesarCola: procesarCola, fechaLarga: fechaLarga };
   }
   if (typeof document === "undefined") return;
 
@@ -341,9 +349,11 @@
           li.className = "tarjeta-reporte";
           var rechazado = item.estado === "rechazado";
           li.innerHTML = "<span class='tarjeta-reporte__numero'></span><span></span><span class='estado'></span>";
-          li.children[0].textContent = "Guardado el " + new Date(item.guardado).toLocaleString("es-CO");
+          var guardado = new Date(item.guardado);
+          li.children[0].textContent = "Guardado el " + guardado.toLocaleDateString("es-CO", { day: "numeric", month: "long" }) +
+            ", " + guardado.toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" });
           var animales = { Serpiente: "Serpiente", Escorpion: "Escorpión", Arana: "Araña", Otro: "Otro animal" };
-          li.children[1].textContent = (animales[item.datos.tipoAnimal] || "Animal") + " · " + (item.datos.fechaIncidente || "");
+          li.children[1].textContent = (animales[item.datos.tipoAnimal] || "Animal") + " · " + fechaLarga(item.datos.fechaIncidente);
           li.children[2].textContent = rechazado ? "Rechazado: revisa los datos" : "Pendiente de envío";
           li.children[2].classList.add(rechazado ? "estado--descartado" : "estado--pendiente");
           lista.appendChild(li);

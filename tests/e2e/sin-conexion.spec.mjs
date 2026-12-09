@@ -36,6 +36,7 @@ test("consulta sin conexión y reporte guardado en el teléfono", async ({ page,
   await page.goto("/CentroEducativo");
   await expect(page.locator("h1")).toContainText("Sin conexión");
   await expect(page.locator("a[href='tel:123']").first()).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 0)); // la franja fija de emergencias queda arriba en la captura
   await page.screenshot({ path: `${capturas}/sin-conexion.png`, fullPage: true });
   await context.setOffline(false);
 
@@ -46,6 +47,7 @@ test("consulta sin conexión y reporte guardado en el teléfono", async ({ page,
   await page.locator("#Contrasena").fill("lluvia en la vereda");
   await page.locator("#ConfirmacionContrasena").fill("lluvia en la vereda");
   await page.locator("#AceptaPolitica").check();
+  await page.evaluate(() => window.scrollTo(0, 0)); // la franja fija de emergencias queda arriba en la captura
   await page.screenshot({ path: `${capturas}/registro.png`, fullPage: true });
   await page.getByRole("button", { name: "Crear cuenta" }).click();
   await expect(page).toHaveURL(/\/Reportes\/Nuevo/);
@@ -57,6 +59,7 @@ test("consulta sin conexión y reporte guardado en el teléfono", async ({ page,
 
   // 4. Reporte enviado sin señal: queda guardado en el teléfono.
   await llenarReporteSerpiente(page);
+  await page.evaluate(() => window.scrollTo(0, 0)); // la franja fija de emergencias queda arriba en la captura
   await page.screenshot({ path: `${capturas}/nuevo-reporte.png`, fullPage: true });
   await context.setOffline(true);
   await page.getByRole("button", { name: "Enviar reporte" }).click();
@@ -67,8 +70,13 @@ test("consulta sin conexión y reporte guardado en el teléfono", async ({ page,
   await context.setOffline(false);
   await page.goto("/Reportes");
   await expect(page.locator("#pendientes")).toBeVisible();
+  // El botón "Enviar ahora" usa la tipografía y el alto mínimo del resto de botones.
+  const boton = await page.locator("#enviar-ahora").evaluate((b) => [getComputedStyle(b).fontFamily, b.offsetHeight]);
+  expect(boton[0]).toContain("Poppins");
+  expect(boton[1]).toBeGreaterThanOrEqual(44);
   await expect(page.locator("#lista-pendientes li")).toHaveCount(1);
   await expect(page.locator("#lista-pendientes li")).toContainText("Pendiente de envío");
+  await page.evaluate(() => window.scrollTo(0, 0)); // la franja fija de emergencias queda arriba en la captura
   await page.screenshot({ path: `${capturas}/mis-reportes-pendiente.png`, fullPage: true });
 
   // 6. "Enviar ahora": el pendiente llega y aparece Recibido.
@@ -83,5 +91,6 @@ test("consulta sin conexión y reporte guardado en el teléfono", async ({ page,
   await page.getByRole("button", { name: "Enviar reporte" }).click();
   await expect(page).toHaveURL(/\/Reportes\/Recibido\/\d+/);
   await expect(page.locator("h1")).toContainText("Reporte número");
+  await page.evaluate(() => window.scrollTo(0, 0)); // la franja fija de emergencias queda arriba en la captura
   await page.screenshot({ path: `${capturas}/recibido.png`, fullPage: true });
 });

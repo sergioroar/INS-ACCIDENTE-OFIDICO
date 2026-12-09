@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { formularioAObjeto, procesarCola } = require("../../src/INS.AccidenteOfidico.Web/wwwroot/js/reporte.js");
+const { formularioAObjeto, procesarCola, fechaLarga } = require("../../src/INS.AccidenteOfidico.Web/wwwroot/js/reporte.js");
 
 // HU-19, HU-20, HU-21
 test("formularioAObjeto convierte vacíos a null, números, casillas y detalle anidado", () => {
@@ -94,4 +94,12 @@ test("procesarCola: los rechazados no se reintentan", async () => {
   const r = await procesarCola([rechazado], async () => { llamadas++; return 201; });
   assert.equal(llamadas, 0);
   assert.equal(r.pendientes[0].estado, "rechazado");
+});
+
+// HU-21, plan 2b: los pendientes muestran la fecha como el resto del aplicativo, no en formato ISO
+test("fechaLarga escribe la fecha del incidente en español sin correrla por zona horaria", () => {
+  assert.equal(fechaLarga("2026-12-08"), "8 de diciembre de 2026");
+  assert.equal(fechaLarga("2026-01-01"), "1 de enero de 2026");
+  assert.equal(fechaLarga(""), "");
+  assert.equal(fechaLarga(null), "");
 });
