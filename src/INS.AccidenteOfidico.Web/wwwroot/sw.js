@@ -1,6 +1,6 @@
 // Service worker del aplicativo (HU-15). Cambiar VERSION al publicar para renovar la caché.
 "use strict";
-const VERSION = "2026-12-08.4";
+const VERSION = "2026-12-08.5";
 const CACHE = "ofidismo-" + VERSION;
 
 // Lo esencial para orientar sin señal.
@@ -27,6 +27,12 @@ const PRECARGA = [
   "/img/serpiente-generica.svg",
   "/img/escorpion-generico.svg",
   "/img/arana-generica.svg",
+  "/img/especies/bothrops-asper-400.webp",
+  "/img/especies/bothrops-atrox-400.webp",
+  "/img/especies/crotalus-durissus-400.webp",
+  "/img/especies/lachesis-muta-400.webp",
+  "/img/especies/micrurus-mipartitus-400.webp",
+  "/img/especies/porthidium-nasutum-400.webp",
 ];
 
 // Datos personales o con sesión: nunca se guardan.

@@ -11,6 +11,7 @@ public record EspecieResumenDto(
     string DescripcionNivel,
     string Departamentos,
     string? Imagen,
+    string? CreditoImagen,
     bool PendienteValidacion);
 
 /// <summary>Definición de un nivel de riesgo, para las tarjetas que explican la escala.</summary>

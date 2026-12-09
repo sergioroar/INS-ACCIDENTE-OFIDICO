@@ -62,9 +62,22 @@ public static class CargadorSemilla
                     AntivenenoRecomendado = s.AntivenenoRecomendado,
                     PasosSiLaEncuentra = s.PasosSiLaEncuentra,
                     Imagen = s.Imagen,
+                    CreditoImagen = s.CreditoImagen,
                     PendienteValidacion = s.PendienteValidacion,
                     Departamentos = s.Departamentos.Select(c => new EspecieDepartamento { CodigoDepartamento = c }).ToList(),
                 });
+            }
+            await db.SaveChangesAsync(ct);
+        }
+        else
+        {
+            // Bases cargadas antes de las ilustraciones (plan 2b): completa imagen y crédito sin tocar lo que ya tenga.
+            var porSlug = Leer<List<EspecieJson>>(rutaSemilla, "serpientes.json").ToDictionary(s => s.Slug);
+            foreach (var e in await db.Especies.Where(e => e.Imagen == null).ToListAsync(ct))
+            {
+                if (!porSlug.TryGetValue(e.Slug, out var s) || s.Imagen is null) continue;
+                e.Imagen = s.Imagen;
+                e.CreditoImagen = s.CreditoImagen;
             }
             await db.SaveChangesAsync(ct);
         }
@@ -196,7 +209,7 @@ public static class CargadorSemilla
         string? TamanoPromedio, string? Actividad, string? DescripcionActividad, List<string> Sintomas,
         string? Identificacion, List<string> Departamentos, string? Habitat, string? Comportamiento,
         string? Alimentacion, string? AntivenenoRecomendado, List<string> PasosSiLaEncuentra, string? Imagen,
-        bool PendienteValidacion);
+        string? CreditoImagen, bool PendienteValidacion);
 
     private sealed record HospitalJson(
         string Nombre, string CodigoMunicipio, string Direccion, string Horario, int NivelAtencion,

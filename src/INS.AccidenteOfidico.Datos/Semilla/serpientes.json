@@ -49,7 +49,8 @@
       "Si está en su propiedad, contacte a las autoridades ambientales para su reubicación",
       "Recuerde: las serpientes no atacan, solo se defienden cuando se sienten amenazadas"
     ],
-    "imagen": null,
+    "imagen": "/img/especies/bothrops-asper-400.webp",
+    "creditoImagen": "Ilustración: Óscar A. Ramírez Ruiz. INS (2024), Mordeduras, venenos y serpientes venenosas de Colombia. CC BY-NC-ND 4.0",
     "pendienteValidacion": true
   },
   {
@@ -97,7 +98,8 @@
       "No nade en aguas desconocidas sin verificar primero",
       "Informe a las comunidades locales sobre los avistamientos"
     ],
-    "imagen": null,
+    "imagen": "/img/especies/bothrops-atrox-400.webp",
+    "creditoImagen": "Ilustración: Óscar A. Ramírez Ruiz. INS (2024), Mordeduras, venenos y serpientes venenosas de Colombia. CC BY-NC-ND 4.0",
     "pendienteValidacion": true
   },
   {
@@ -144,7 +146,8 @@
       "Use botas altas cuando camine en hojarasca",
       "Revise bien antes de levantar troncos o piedras"
     ],
-    "imagen": null,
+    "imagen": "/img/especies/micrurus-mipartitus-400.webp",
+    "creditoImagen": "Fotografía: INS (2024), Mordeduras, venenos y serpientes venenosas de Colombia, capítulo de serpientes coral, figura 1. CC BY-NC-ND 4.0",
     "pendienteValidacion": true
   },
   {
@@ -192,7 +195,8 @@
       "Aléjese con calma y avise a guías o autoridades locales",
       "Nunca la acorrale: déjele siempre una vía de escape"
     ],
-    "imagen": null,
+    "imagen": "/img/especies/lachesis-muta-400.webp",
+    "creditoImagen": "Ilustración: Óscar A. Ramírez Ruiz. INS (2024), Mordeduras, venenos y serpientes venenosas de Colombia. CC BY-NC-ND 4.0",
     "pendienteValidacion": true
   },
   {
@@ -241,7 +245,8 @@
       "No intente manipularla: su veneno neurotóxico es muy peligroso",
       "Mantenga una distancia segura de al menos 3 metros"
     ],
-    "imagen": null,
+    "imagen": "/img/especies/crotalus-durissus-400.webp",
+    "creditoImagen": "Ilustración: Óscar A. Ramírez Ruiz. INS (2024), Mordeduras, venenos y serpientes venenosas de Colombia. CC BY-NC-ND 4.0",
     "pendienteValidacion": true
   },
   {
@@ -285,7 +290,8 @@
       "Su mordedura, aunque menos grave, requiere atención médica",
       "No subestime a las serpientes pequeñas"
     ],
-    "imagen": null,
+    "imagen": "/img/especies/porthidium-nasutum-400.webp",
+    "creditoImagen": "Ilustración: Óscar A. Ramírez Ruiz. INS (2024), Mordeduras, venenos y serpientes venenosas de Colombia. CC BY-NC-ND 4.0",
     "pendienteValidacion": true
   }
 ]

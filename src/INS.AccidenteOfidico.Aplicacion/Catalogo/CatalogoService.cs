@@ -27,6 +27,7 @@ public class CatalogoService(IEspecieRepositorio repositorio) : ICatalogoService
                 niveles.GetValueOrDefault(e.Nivel, e.EtiquetaNivel),
                 string.Join(", ", NombresDepartamentos(e)),
                 e.Imagen,
+                e.CreditoImagen,
                 e.PendienteValidacion))
             .ToList();
     }
@@ -38,7 +39,7 @@ public class CatalogoService(IEspecieRepositorio repositorio) : ICatalogoService
             e.Id, e.Grupo, e.NombresComunes, e.NombreCientifico, e.Nivel, e.EtiquetaNivel, e.DescripcionRiesgo,
             e.TipoVeneno, e.DescripcionVeneno, e.TamanoPromedio, e.Actividad, e.DescripcionActividad,
             e.Sintomas, e.Identificacion, NombresDepartamentos(e).ToList(), e.Habitat, e.Comportamiento,
-            e.Alimentacion, e.AntivenenoRecomendado, e.PasosSiLaEncuentra, e.Imagen, e.PendienteValidacion);
+            e.Alimentacion, e.AntivenenoRecomendado, e.PasosSiLaEncuentra, e.Imagen, e.CreditoImagen, e.PendienteValidacion);
     }
 
     public async Task<IReadOnlyList<DefinicionNivelDto>> ListarNivelesAsync(GrupoAnimal grupo, CancellationToken ct) =>

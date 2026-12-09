@@ -1,4 +1,5 @@
 @model INS.AccidenteOfidico.Aplicacion.Catalogo.EspecieDetalleDto
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Entorno
 @{
     var nombre = Model.NombresComunes.FirstOrDefault() ?? Model.NombreCientifico;
     ViewData["Title"] = nombre;
@@ -8,7 +9,29 @@
 <p><a href="/@catalogo">← Volver al catálogo</a></p>
 <article class="ficha">
     <header class="ficha__encabezado">
-        <img src="@imagen" alt="@nombre" width="480" height="300" />
+        @if (string.IsNullOrWhiteSpace(Model.Imagen))
+        {
+            <img src="@imagen" alt="@nombre" width="480" height="300" />
+        }
+        else
+        {
+            var credito = Model.CreditoImagen ?? "";
+            var corte = credito.IndexOf(Ilustracion.Licencia, StringComparison.Ordinal);
+            <figure class="ficha__ilustracion">
+                <img src="@imagen" srcset="@Ilustracion.SrcSet(Entorno.WebRootFileProvider, Model.Imagen)" sizes="(min-width: 48rem) 40vw, 100vw"
+                     alt="@Ilustracion.TextoAlternativo(nombre, Model.CreditoImagen)" width="800" height="400" />
+                <figcaption class="credito">
+                    @if (corte < 0)
+                    {
+                        @credito
+                    }
+                    else
+                    {
+                        @(credito[..corte])<a href="@Ilustracion.UrlLicencia" rel="license noopener">@Ilustracion.Licencia</a>@(credito[(corte + Ilustracion.Licencia.Length)..])
+                    }
+                </figcaption>
+            </figure>
+        }
         <div>
             <span class="nivel @Etiquetas.ClaseNivel(Model.Nivel)">@Model.EtiquetaNivel</span>
             <h1>@string.Join(", ", Model.NombresComunes)</h1>

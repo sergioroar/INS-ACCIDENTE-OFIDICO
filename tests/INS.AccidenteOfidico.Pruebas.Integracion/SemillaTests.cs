@@ -50,4 +50,22 @@ public class SemillaTests
             Assert.Contains("CC BY-NC-ND 4.0", e.CreditoImagen);
         }
     }
+
+    [Fact] // HU-14, plan 2b tarea 3: una base cargada antes de las ilustraciones las recibe sin perder lo demás
+    public async Task Semilla_completa_imagenes_en_bases_cargadas_antes()
+    {
+        await using (var db = _fabrica.CrearDbContext())
+        {
+            var asper = await db.Especies.SingleAsync(e => e.Slug == "bothrops-asper");
+            asper.Imagen = null;
+            asper.CreditoImagen = null;
+            await db.SaveChangesAsync();
+            await CargadorSemilla.CargarAsync(db, _fabrica.RutaSemilla, default);
+        }
+        await using var otra = _fabrica.CrearDbContext();
+        var e = await otra.Especies.SingleAsync(e => e.Slug == "bothrops-asper");
+        Assert.Equal("/img/especies/bothrops-asper-400.webp", e.Imagen);
+        Assert.StartsWith("Ilustración: Óscar A. Ramírez Ruiz", e.CreditoImagen);
+        Assert.Equal(6, await otra.Especies.CountAsync());
+    }
 }
