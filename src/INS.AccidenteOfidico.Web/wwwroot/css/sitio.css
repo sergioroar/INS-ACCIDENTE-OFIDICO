@@ -95,7 +95,7 @@ button.boton--secundario { border: 2px solid var(--primario); }
   .boton-menu { display: none; }
   .menu { display: block; }
   .menu__lista { display: flex; flex-wrap: wrap; padding: 0 .5rem; }
-  .menu__enlace { padding: .6rem .6rem; font-size: .95rem; }
+  .menu__enlace { padding: .6rem .4rem; font-size: .875rem; }
   .marca__texto { font-size: 1rem; }
   .marca__logo { height: 57px; }
 }
@@ -260,6 +260,15 @@ input[type="checkbox"], input[type="radio"] { width: 1.5rem; height: 1.5rem; }
   .marca__texto, .boton-menu__texto { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; }
   .cuenta { gap: .25rem; }
   .boton-menu { min-width: 44px; justify-content: center; padding: .5rem; }
+}
+
+.encabezado__nombre { display: none; }
+@media (max-width: 30rem) {
+  .encabezado__nombre { display: block; margin: 0; padding: 0 1rem .5rem; font-size: .8rem; line-height: 1.3; color: #fff; }
+}
+/* Desde 1280 px el ancho útil pasa de 72 a 80rem: las 12 entradas del menú caben en una fila (con 72rem necesitaban dos). */
+@media (min-width: 80rem) {
+  .barra-govco__contenido, .encabezado__barra, .menu__lista, main, .pie__contenido, .pie-govco__contenido { max-width: 80rem; }
 }
 
 /* Inicio: reportar un incidente junto a los accesos. */

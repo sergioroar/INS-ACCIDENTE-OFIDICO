@@ -1,6 +1,6 @@
 // Service worker del aplicativo (HU-15). Cambiar VERSION al publicar para renovar la caché.
 "use strict";
-const VERSION = "2026-12-08.8";
+const VERSION = "2026-12-08.9";
 const CACHE = "ofidismo-" + VERSION;
 
 // Lo esencial para orientar sin señal.
